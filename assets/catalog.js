@@ -23,9 +23,26 @@ export function prepare(data, today = todayKorea()) {
 	}));
 }
 
+function parseSaved(raw) {
+	try {
+		const value = JSON.parse(raw);
+		return Array.isArray(value) ? [...new Set(value.filter(item => typeof item === 'string'))] : [];
+	} catch { return []; }
+}
+export function readSaved(storage) {
+	try { return parseSaved(storage.getItem('dev-welfare-office-saved')); } catch { return []; }
+}
+
+export function toggleSaved(storage, url) {
+	const saved = parseSaved(storage.getItem('dev-welfare-office-saved'));
+	const next = saved.includes(url) ? saved.filter(item => item !== url) : [...saved, url];
+	storage.setItem('dev-welfare-office-saved', JSON.stringify(next));
+	return next;
+}
+
 export function select(rows, state) {
 	const terms = (state.q || '').normalize().trim().toLowerCase().split(/\s+/).filter(Boolean);
-	const filtered = rows.filter(row => (!state.free || row.free) && terms.every(term => row.keywords.includes(term)) && (state.tab === 'all' || row.group === state.tab));
+	const filtered = rows.filter(row => (!state.free || row.free) && (!state.saved || (state.savedUrls || []).includes(row.url)) && terms.every(term => row.keywords.includes(term)) && (state.tab === 'all' || row.group === state.tab));
 	if (state.tab === 'all') return filtered.sort((a, b) => a.order - b.order || groups.indexOf(a.group) - groups.indexOf(b.group));
 	if (state.tab === 'events') return filtered.sort((a, b) => {
 		const rank = item => item.kind === 'directory' ? 2 : item.kind === 'recurring' ? 1 : 0;
@@ -38,7 +55,7 @@ export function select(rows, state) {
 export function parseState(search) {
 	const params = new URLSearchParams(search);
 	const tab = ['all', ...groups, 'news'].includes(params.get('tab')) ? params.get('tab') : 'all';
-	const result = { tab, q: params.get('q') || '', free: params.get('free') === '1' };
+	const result = { tab, q: params.get('q') || '', free: params.get('free') === '1', saved: params.get('saved') === '1' };
 	if (tab === 'news' && validDate(params.get('date'))) result.date = params.get('date');
 	return result;
 }
@@ -48,6 +65,7 @@ export function stateUrl(state) {
 	if (state.tab && state.tab !== 'all') params.set('tab', state.tab);
 	if (state.q) params.set('q', state.q);
 	if (state.free) params.set('free', '1');
+	if (state.saved) params.set('saved', '1');
 	if (state.tab === 'news' && validDate(state.date)) params.set('date', state.date);
 	return params.toString() ? '?' + params : './';
 }

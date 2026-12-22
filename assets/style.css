@@ -35,6 +35,7 @@ body {
 	font-variant-numeric: tabular-nums;
 }
 h1, h2, h3, p { margin: 0; }
+p { text-wrap: pretty; }
 h1, h2, h3 { line-height: 1.3; letter-spacing: -.045em; text-wrap: pretty; }
 h2 { font-size: 1.3125rem; font-weight: 800; }
 a, button, input { font: inherit; letter-spacing: inherit; color: inherit; }
@@ -204,4 +205,29 @@ footer { display: flex; align-items: center; justify-content: space-between; gap
 	.button > span, .tabs span, .cost span, .check span { display: block; text-box: trim-both cap alphabetic; }
 	.cost { gap: 10px; padding-block: 9px; }
 	.tabs button { row-gap: 9px; }
+}
+
+/* 별 단추(44px)가 줄 높이를 늘리지 않게 위아래로 9px씩 겹친다. */
+.title-line { display: flex; align-items: flex-start; margin-block: -9px; }
+.title-line h2 { flex: 1; min-width: 0; padding-block: 9px; }
+.star { flex: none; width: 44px; color: var(--accent); }
+/* 이웃한 제목과 비용 표시를 침범하지 않게 초점 테두리를 단추 안쪽에 그린다. */
+.star:focus-visible { outline-offset: -4px; box-shadow: none; }
+.star[aria-pressed="true"] svg { fill: var(--tab); }
+/* 목록 아래쪽에서 눌러도 보이게 화면 위에 붙인다. */
+#saved-status:not(:empty) { position: sticky; top: 8px; z-index: 3; margin-bottom: 8px; padding: 12px 16px; border: 1px solid var(--caution-line); border-radius: var(--radius); background: #fff0dc; color: var(--caution); font-size: var(--small); }
+html:has(#saved-status:not(:empty)) { scroll-padding-top: 96px; }
+.privacy { max-width: 42rem; margin-block: 32px; }
+.privacy section { margin-top: 24px; }
+.privacy h2 { margin-bottom: 8px; font-size: 1.125rem; }
+/* 문장 속 링크의 누름 높이(44px)가 줄 간격을 벌리지 않게 한다. */
+.privacy section a { margin: -10px; padding-inline: 10px; }
+.privacy section a:focus-visible { outline-offset: -10px; box-shadow: none; }
+.privacy > p:last-child { margin-top: 16px; }
+@media (max-width: 799px) {
+	.star { margin-right: -10px; }
+}
+@media (max-width: 650px) {
+	.check { white-space: nowrap; }
+	.count-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }

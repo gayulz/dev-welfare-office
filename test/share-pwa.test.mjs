@@ -12,6 +12,7 @@ test('자료 공유 주소는 한글과 특수문자를 보존하며 모든 자�
 	const rows = prepare(DATA, '1900-01-01');
 	for (const row of rows) {
 		const url = new URL(shareUrl({ tab: row.group, q: row.title }));
+		assert.equal(new URL(shareUrl({ tab: row.group, q: row.title, saved: true })).searchParams.has('saved'), false);
 		assert.equal(url.origin + url.pathname, 'https://gayulz.github.io/dev-welfare-office/');
 		assert.ok(select(rows, parseState(url.search)).some(found => found.title === row.title), row.title);
 	}
@@ -41,7 +42,7 @@ test('설치 정보와 이미지 크기 및 배포 파일을 확인한다', asyn
 		assert.equal(png.readUInt32BE(20), height, path);
 	}
 	const workflow = String(await read('.github/workflows/pages.yml'));
-	assert.match(workflow, /cp index\.html manifest\.webmanifest sw\.js _site\//);
+	assert.match(workflow, /cp index\.html privacy\.html manifest\.webmanifest sw\.js _site\//);
 	assert.match(workflow, /cp -R assets data _site\//);
 	assert.match(workflow, /site-version\/\$GITHUB_SHA/);
 });
@@ -82,4 +83,20 @@ test('검색은 글과 자료의 내용만 찾고 필드 이름과 링크 주소
 	for (const word of ['sources', 'https', 'title']) assert.equal(selectNews(news, word).length, 0, word);
 	assert.equal(selectNews(news, '"좋다" 출처').length, 1);
 	assert.equal(select(prepare(DATA), { tab: 'all', q: 'https' }).length, 0);
+});
+
+
+test('첫 화면과 개인정보처리방침을 각각 저장하고 오프라인에서 구분한다', async () => {
+	const handlers = {}, entries = new Map();
+	let offline = false;
+	const scope = 'https://example.com/dev-welfare-office/';
+	const keyOf = key => typeof key === 'string' ? key : key.url;
+	const cache = { put: async (key, value) => entries.set(keyOf(key), value), match: async key => entries.get(keyOf(key)) };
+	const context = { URL, self: { registration: { scope }, addEventListener: (name, fn) => { handlers[name] = fn; } }, caches: { open: async () => cache }, fetch: async request => { if (offline) throw Error('offline'); return { ok: true, page: request.url, clone() { return this; } }; } };
+	vm.runInNewContext(String(await read('sw.js')), context);
+	const visit = url => { let result; handlers.fetch({ request: { url, method: 'GET', mode: 'navigate' }, respondWith: value => { result = value; } }); return result; };
+	await visit(scope + '?tab=news'); await visit(scope + 'privacy.html');
+	offline = true;
+	assert.equal((await visit(scope + 'index.html?tab=events')).page, scope + '?tab=news');
+	assert.equal((await visit(scope + 'privacy.html')).page, scope + 'privacy.html');
 });

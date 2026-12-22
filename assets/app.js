@@ -1,11 +1,14 @@
 import { DATA } from '../data/resources.js?v=site-version';
-import { prepare, select, parseState, stateUrl, validNews, safeUrl, selectNews, openNewsDate } from './catalog.js?v=site-version';
+import { prepare, select, parseState, stateUrl, validNews, safeUrl, selectNews, openNewsDate, readSaved, toggleSaved } from './catalog.js?v=site-version';
 import { share, shareUrl } from './share.js?v=site-version';
 
 const rows = prepare(DATA);
 const get = id => document.getElementById(id);
 const search = get('search');
 const free = get('free');
+const saved = get('saved');
+let savedUrls;
+try { savedUrls = readSaved(localStorage); } catch { savedUrls = []; }
 const buttons = document.querySelectorAll('[data-group]');
 const media = matchMedia('(max-width: 799px)');
 let state = parseState(location.search);
@@ -29,6 +32,22 @@ function link(url, label) {
 function record(item, index) {
 	const el = get('record').content.firstElementChild.cloneNode(true);
 	el.dataset.kind = item.group;
+	el.dataset.url = item.url;
+	const star = el.querySelector('.star');
+	const updateStar = () => star.setAttribute('aria-pressed', String(savedUrls.includes(item.url)));
+	star.setAttribute('aria-label', item.title + ' 관심 저장');
+	updateStar();
+	star.addEventListener('click', () => {
+		try { savedUrls = toggleSaved(localStorage, item.url); }
+		catch { get('saved-status').textContent = '관심 목록을 저장하지 못했습니다. 브라우저 저장 설정을 확인해 주세요.'; return; }
+		get('saved-status').textContent = '';
+		if (state.saved && !savedUrls.includes(item.url)) {
+			const next = el.nextElementSibling?.querySelector('.star') || el.previousElementSibling?.querySelector('.star') || saved;
+			el.remove();
+			updateCounts();
+			next.focus();
+		} else { updateStar(); updateCounts(); }
+	});
 	el.classList.toggle('is-free', item.free);
 	for (const part of el.querySelectorAll('[data-key]')) {
 		const value = part.dataset.key === 'condition' && media.matches ? item.conditionMobile : item[part.dataset.key] || '';
@@ -126,27 +145,37 @@ function renderNews() {
 		list.append(details);
 	}
 }
+function updateCounts() {
+	const base = { ...state, tab: 'all', savedUrls };
+	const all = select(rows, base);
+	for (const button of buttons) {
+		const number = button.querySelector('.number');
+		if (number) number.textContent = button.dataset.group === 'all' ? all.length : all.filter(row => row.group === button.dataset.group).length;
+	}
+	if (state.tab !== 'news') {
+		const found = select(rows, { ...state, savedUrls });
+		get('count').textContent = found.length + '건';
+		get('empty').hidden = !!found.length;
+	}
+	get('empty-message').textContent = state.tab !== 'news' && state.saved && !savedUrls.length ? '별을 누르면 관심 자료가 여기에 모입니다.' : '검색어나 선택한 조건에 맞는 결과가 없습니다.';
+}
 function render() {
+	get('saved-status').textContent = '';
 	search.value = state.q;
 	free.checked = state.free;
+	saved.checked = state.saved;
 	const isNews = state.tab === 'news';
 	get('free-label').hidden = isNews;
+	get('saved-label').hidden = isNews;
 	search.placeholder = isNews ? '뉴스 제목과 내용 검색' : '자료명, 기관, 키워드 검색';
 	get('catalog').hidden = isNews;
 	get('news').hidden = !isNews;
 	get('empty').hidden = true;
-	const base = { ...state, tab: 'all' };
-	const all = select(rows, base);
-	for (const button of buttons) {
-		button.setAttribute('aria-pressed', String(button.dataset.group === state.tab));
-		const number = button.querySelector('.number');
-		if (number) number.textContent = button.dataset.group === 'all' ? all.length : all.filter(row => row.group === button.dataset.group).length;
-	}
+	for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.group === state.tab));
+	updateCounts();
 	if (isNews) { renderNews(); return; }
-	const found = select(rows, state);
-	get('count').textContent = found.length + '건';
+	const found = select(rows, { ...state, savedUrls });
 	get('list').replaceChildren(...found.map(record));
-	get('empty').hidden = !!found.length;
 }
 for (const button of buttons) button.addEventListener('click', () => {
 	if (state.tab === button.dataset.group) return;
@@ -155,8 +184,17 @@ for (const button of buttons) button.addEventListener('click', () => {
 	save(true); render();
 });
 search.addEventListener('input', () => { state.q = search.value; save(); render(); });
+saved.addEventListener('change', () => { state.saved = saved.checked; save(); render(); });
+window.addEventListener('storage', event => {
+	if (event.key !== 'dev-welfare-office-saved' && event.key !== null) return;
+	try { savedUrls = readSaved(localStorage); } catch { savedUrls = []; }
+	if (state.saved) { render(); return; }
+	// 목록이 그대로면 별과 숫자만 바꿔, 펼쳐 둔 상세와 초점을 지킨다.
+	for (const row of get('list').children) row.querySelector('.star').setAttribute('aria-pressed', String(savedUrls.includes(row.dataset.url)));
+	updateCounts();
+});
 free.addEventListener('change', () => { state.free = free.checked; save(); render(); });
-get('reset').addEventListener('click', () => { state = { tab: 'all', q: '', free: false }; save(true); render(); search.focus(); });
+get('reset').addEventListener('click', () => { state = { tab: 'all', q: '', free: false, saved: false }; save(true); render(); search.focus(); });
 window.addEventListener('popstate', () => { state = parseState(location.search); render(); });
 media.addEventListener('change', () => render());
 render();

@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { prepare, select, parseState, stateUrl, selectNews, openNewsDate } from '../assets/catalog.js';
+import { prepare, select, parseState, stateUrl, selectNews, openNewsDate, readSaved, toggleSaved } from '../assets/catalog.js';
 
 const data = {
 	benefits: [{ title: '지원 제도', provider: '기관', cost: '무료', tags: ['개발'] }],
@@ -30,8 +30,8 @@ test('검색어와 무료 조건을 함께 적용한다', () => {
 });
 test('주소 상태를 해석하고 잘못된 값은 기본값으로 처리한다', () => {
 	assert.equal(stateUrl({ tab: 'all', q: '', free: false }), './');
-	assert.deepEqual(parseState('?tab=bad&free=2&q=검색'), { tab: 'all', q: '검색', free: false });
-	assert.deepEqual(parseState(stateUrl({ tab: 'events', q: '한글 검색', free: true })), { tab: 'events', q: '한글 검색', free: true });
+	assert.deepEqual(parseState('?tab=bad&free=2&q=검색'), { tab: 'all', q: '검색', free: false, saved: false });
+	assert.deepEqual(parseState(stateUrl({ tab: 'events', q: '한글 검색', free: true })), { tab: 'events', q: '한글 검색', free: true, saved: false });
 });
 
 test('자격증은 접수 중, 다음 접수, 일정 없음 순서다', () => {
@@ -88,4 +88,24 @@ test('뉴스 날짜가 목록에 없으면 최신 글을 선택한다', () => {
 	assert.equal(openNewsDate(posts, '2026-12-23'), '2026-12-23');
 	assert.equal(openNewsDate(posts, '2026-12-01'), '2026-12-24');
 	assert.equal(openNewsDate([], '2026-12-01'), undefined);
+});
+
+
+test('관심 저장값을 해석하고 쓰기 직전에 다시 읽는다', () => {
+	let value = '{';
+	const storage = { getItem: () => value, setItem: (key, next) => { value = next; } };
+	assert.deepEqual(readSaved(storage), []);
+	value = '{}'; assert.deepEqual(readSaved(storage), []);
+	value = '["a","a","b",3]'; assert.deepEqual(readSaved(storage), ['a', 'b']);
+	assert.deepEqual(toggleSaved(storage, 'c'), ['a', 'b', 'c']);
+	storage.setItem = () => { throw Error('저장 실패'); };
+	assert.throws(() => toggleSaved(storage, 'a'));
+	assert.throws(() => toggleSaved({ getItem() { throw Error('읽기 실패'); }, setItem() { assert.fail('읽기 실패 후 덮어씀'); } }, 'a'));
+});
+
+test('관심 조건을 검색, 무료, 탭과 결합하고 주소에서 복원한다', () => {
+	const items = prepare({ benefits: [{ title: '개발 지원', cost: '무료', url: 'a' }, { title: '개발 유료', cost: '유료', url: 'b' }], learning: [{ title: '개발 학습', cost: '무료', url: 'c' }] });
+	const state = { tab: 'benefits', q: '개발', free: true, saved: true };
+	assert.deepEqual(parseState(stateUrl(state)), state);
+	assert.deepEqual(select(items, { ...state, savedUrls: ['a', 'b', 'c'] }).map(item => item.url), ['a']);
 });
