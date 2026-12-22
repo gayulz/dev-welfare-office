@@ -1,5 +1,6 @@
-import { DATA } from '../data/resources.js';
-import { prepare, select, parseState, stateUrl, validNews, safeUrl, selectNews, openNewsDate } from './catalog.js';
+import { DATA } from '../data/resources.js?v=site-version';
+import { prepare, select, parseState, stateUrl, validNews, safeUrl, selectNews, openNewsDate } from './catalog.js?v=site-version';
+import { share, shareUrl } from './share.js?v=site-version';
 
 const rows = prepare(DATA);
 const get = id => document.getElementById(id);
@@ -48,6 +49,9 @@ function record(item, index) {
 		return span;
 	}));
 	const detail = el.querySelector('.record-details');
+	const shareButton = el.querySelector('.share-record');
+	shareButton.setAttribute('aria-label', item.title + ' 공유');
+	shareButton.addEventListener('click', () => share(item.title, shareUrl({ tab: item.group, q: item.title })));
 	const toggle = el.querySelector('.toggle');
 	detail.id = 'detail-' + index;
 	detail.hidden = media.matches;
@@ -62,7 +66,7 @@ function record(item, index) {
 		toggle.setAttribute('aria-expanded', String(!detail.hidden));
 		updateToggle();
 	});
-	if (!media.matches) el.querySelector('.overview').append(el.querySelector('.schedule'), el.querySelector('[data-key="summary"]'), el.querySelector('.exam'));
+	if (!media.matches) el.querySelector('.overview').append(el.querySelector('.schedule'), el.querySelector('.exam'), el.querySelector('[data-key="summary"]'));
 	return el;
 }
 function renderNews() {
@@ -88,6 +92,11 @@ function renderNews() {
 		summary.textContent = `${post.date} ${post.title}`;
 		details.append(summary);
 		const intro = document.createElement('p'); intro.textContent = post.intro; details.append(intro);
+		const shareButton = document.createElement('button');
+		shareButton.type = 'button'; shareButton.className = 'share-record'; shareButton.textContent = '공유';
+		shareButton.setAttribute('aria-label', post.title + ' 공유');
+		shareButton.addEventListener('click', () => share(post.title, shareUrl({ tab: 'news', date: post.date })));
+		details.append(shareButton);
 		for (const item of post.items) {
 			const section = document.createElement('section');
 			const title = document.createElement('h3'); title.textContent = item.title;
@@ -136,7 +145,7 @@ window.addEventListener('popstate', () => { state = parseState(location.search);
 media.addEventListener('change', () => render());
 render();
 get('loading').hidden = true;
-fetch('data/news.json').then(response => { if (!response.ok) throw new Error(); return response.json(); }).then(data => {
+fetch('data/news.json', { cache: 'no-store' }).then(response => { if (!response.ok) throw new Error(); return response.json(); }).then(data => {
 	if (!validNews(data)) throw new Error();
 	news = data;
 }).catch(() => { newsFailed = true; }).finally(() => { newsLoaded = true; if (state.tab === 'news') render(); });

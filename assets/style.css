@@ -185,3 +185,13 @@ footer { padding-inline: 4px; }
 	header p { max-width: 15em; }
 	.reference { flex-wrap: wrap; }
 }
+.header-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.header-actions button, .share-record, dialog button, dialog a { border: 1px solid #7e9084; border-radius: 7px; padding: 0 10px; color: #234637; font-weight: 700; }
+.header-actions button:hover, .share-record:hover, dialog button:hover, dialog a:hover { background: #243f32; color: white; }
+.share-record { margin-top: 5px; }
+#offline { padding: 10px; background: #fff0dc; }
+dialog { max-width: min(440px, 90vw); border: 1px solid var(--ink); border-radius: 10px; padding: 20px; }
+dialog::backdrop { background: #0008; }
+#share-dialog label { display: block; margin-top: 12px; }
+#share-dialog input { display: block; width: 100%; min-height: 44px; }
+dialog p, dialog form { margin-top: 12px; }

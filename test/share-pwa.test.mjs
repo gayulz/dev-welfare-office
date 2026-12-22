@@ -1,0 +1,78 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import vm from 'node:vm';
+import { shareUrl } from '../assets/share.js';
+import { prepare, select, parseState } from '../assets/catalog.js';
+import { DATA } from '../data/resources.js';
+
+const read = path => readFile(new URL('../' + path, import.meta.url));
+
+test('자료 공유 주소는 한글과 특수문자를 보존하며 모든 자료를 찾는다', () => {
+	const rows = prepare(DATA, '1900-01-01');
+	for (const row of rows) {
+		const url = new URL(shareUrl({ tab: row.group, q: row.title }));
+		assert.equal(url.origin + url.pathname, 'https://gayulz.github.io/dev-welfare-office/');
+		assert.ok(select(rows, parseState(url.search)).some(found => found.title === row.title), row.title);
+	}
+	const title = '한글 & C++ / 개발? #1';
+	const state = parseState(new URL(shareUrl({ tab: 'learning', q: title })).search);
+	assert.equal(state.q, title);
+	assert.equal(select(prepare({ learning: [{ title }] }), state)[0].title, title);
+	assert.equal(new URL(shareUrl({ tab: 'news', date: '2026-12-23' })).searchParams.get('date'), '2026-12-23');
+});
+
+test('이용 조건 중간의 마침표를 제거한다', () => {
+	const row = prepare({ certificates: [{ title: '자격', kind: '국가.', target: '없습니다.', validity: '유효기간 3년' }] })[0];
+	assert.equal(row.condition, '국가 / 없습니다 / 유효기간 3년');
+});
+
+test('설치 정보와 이미지 크기 및 배포 파일을 확인한다', async () => {
+	const manifest = JSON.parse(await read('manifest.webmanifest'));
+	assert.equal(manifest.display, 'standalone');
+	assert.equal(manifest.lang, 'ko');
+	for (const key of ['name', 'short_name', 'start_url', 'scope', 'id', 'theme_color', 'background_color']) assert.ok(manifest[key]);
+	assert.ok(manifest.short_name.length <= 10);
+	assert.ok(manifest.icons.some(icon => icon.purpose === 'any'));
+	assert.ok(manifest.icons.some(icon => icon.purpose === 'maskable'));
+	for (const [path, width, height] of [...manifest.icons.map(icon => [icon.src, ...icon.sizes.split('x').map(Number)]), ['assets/apple-touch-icon.png', 180, 180], ['assets/share.png', 1200, 630]]) {
+		const png = await read(path);
+		assert.equal(png.readUInt32BE(16), width, path);
+		assert.equal(png.readUInt32BE(20), height, path);
+	}
+	const workflow = String(await read('.github/workflows/pages.yml'));
+	assert.match(workflow, /cp index\.html manifest\.webmanifest sw\.js _site\//);
+	assert.match(workflow, /cp -R assets data _site\//);
+	assert.match(workflow, /site-version\/\$GITHUB_SHA/);
+});
+
+test('서비스 워커는 범위 안의 GET만 처리하고 성공 응답만 저장한다', async () => {
+	const handlers = {};
+	const saved = [];
+	let response = { ok: true, clone() { return this; } };
+	let fail = false;
+	const context = { URL, self: { registration: { scope: 'https://example.com/dev-welfare-office/' }, addEventListener: (name, fn) => { handlers[name] = fn; } }, caches: { open: async () => ({ put: async (...args) => saved.push(args), match: async () => '오프라인 자료' }), match: async () => assert.fail('다른 프로젝트의 저장분까지 찾는다') }, fetch: async (request, options) => { assert.equal(options.cache, 'no-store'); if (fail) throw Error('offline'); return response; } };
+	vm.runInNewContext(String(await read('sw.js')), context);
+	const run = (url, method = 'GET', mode = 'cors') => {
+		let promise;
+		handlers.fetch({ request: { url, method, mode }, respondWith: value => { promise = value; } });
+		return promise;
+	};
+	assert.equal(run('https://other.com/dev-welfare-office/a'), undefined);
+	assert.equal(run('https://example.com/another/a'), undefined);
+	assert.equal(run('https://example.com/dev-welfare-office/a', 'POST'), undefined);
+	await run('https://example.com/dev-welfare-office/a');
+	assert.equal(saved.length, 1);
+	response = { ok: false };
+	await run('https://example.com/dev-welfare-office/b');
+	assert.equal(saved.length, 1);
+	fail = true;
+	assert.equal(await run('https://example.com/dev-welfare-office/?tab=news', 'GET', 'navigate'), '오프라인 자료');
+});
+
+test('서비스 워커가 미리 받는 파일은 실제로 있고 화면이 부르는 주소와 같다', async () => {
+	const list = vm.runInNewContext(String(await read('sw.js')) + ';shell', { URL, self: { registration: { scope: 'https://example.com/' }, addEventListener() {} } });
+	for (const path of list.slice(1)) await read(path.replace(/\?.*/, ''));
+	const code = String(await read('index.html')) + String(await read('assets/app.js'));
+	for (const [, path] of code.matchAll(/['"]([^'"]+\?v=site-version)['"]/g)) assert.ok(list.includes(path.replace('../', '').replace('./', 'assets/')), path);
+});

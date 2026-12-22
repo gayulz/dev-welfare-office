@@ -19,8 +19,9 @@ jobs:
       - name: 공개 파일 준비
         run: |
           mkdir -p _site
-          cp index.html _site/
+          cp index.html manifest.webmanifest sw.js _site/
           cp -R assets data _site/
+          sed -i "s/site-version/$GITHUB_SHA/g" _site/index.html _site/assets/app.js _site/sw.js
       - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
