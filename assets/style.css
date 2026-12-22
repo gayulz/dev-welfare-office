@@ -97,7 +97,7 @@ input::placeholder { color: var(--muted); opacity: 1; }
 #count { color: var(--ink); font-size: 1.125rem; }
 
 /* 표: 모든 칸의 첫 줄을 자료명과 같은 높이에서 시작한다. */
-.ruling, article { display: grid; grid-template-columns: 116px minmax(0, 1.2fr) minmax(0, 1fr) 120px 112px; column-gap: 20px; padding-inline: 12px; }
+.ruling, article { display: grid; grid-template-columns: 116px minmax(0, 1.2fr) minmax(0, 1fr) 120px 7rem; column-gap: 20px; padding-inline: 12px; }
 .ruling { padding-block: 10px; border-block: 1px solid var(--rule); background: #f6f7f3; color: var(--muted); font-size: var(--small); font-weight: 700; }
 .ruling span:nth-last-child(-n+2) { text-align: center; }
 article { grid-template-rows: auto 1fr; row-gap: 12px; align-items: start; padding-block: 20px; font-size: var(--small); }
@@ -158,7 +158,7 @@ footer { display: flex; align-items: center; justify-content: space-between; gap
 @media (max-width: 1040px) {
 	.page { width: 94%; }
 	.sheet { padding-inline: 16px; }
-	.ruling, article { grid-template-columns: 72px minmax(0, 1.4fr) minmax(0, 1fr) 112px 104px; column-gap: 16px; padding-inline: 4px; }
+	.ruling, article { grid-template-columns: 72px minmax(0, 1.4fr) minmax(0, 1fr) 112px 6.5rem; column-gap: 16px; padding-inline: 4px; }
 	.kind { flex-direction: column; gap: 4px; text-align: center; }
 	.ruling span:first-child { text-align: center; }
 }
@@ -207,6 +207,9 @@ footer { display: flex; align-items: center; justify-content: space-between; gap
 	.tabs button { row-gap: 9px; }
 }
 
+/* 켤 때마다 오류 문구가 스치지 않게, 5초가 지나도 스크립트가 숨기지 못했을 때만 보인다. */
+#loading { animation: show-loading 0s 5s both; }
+@keyframes show-loading { from { visibility: hidden; } }
 /* 별 단추(44px)가 줄 높이를 늘리지 않게 위아래로 9px씩 겹친다. */
 .title-line { display: flex; align-items: flex-start; margin-block: -9px; }
 .title-line h2 { flex: 1; min-width: 0; padding-block: 9px; }
