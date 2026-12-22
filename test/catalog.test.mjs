@@ -57,6 +57,8 @@ test('뉴스 주소의 날짜를 보존하고 잘못된 날짜는 무시한다',
 test('뉴스는 검색어를 모두 포함한 글만 최신순으로 보인다', () => {
 	const posts = [{ date: '2026-12-22', title: '개발 소식', intro: '무료 도구', items: [] }, { date: '2026-12-24', title: '개발 뉴스', intro: '무료 행사', items: [] }, { date: '2026-12-23', title: '유료 뉴스', intro: '개발', items: [] }];
 	assert.deepEqual(selectNews(posts, '개발 무료').map(post => post.date), ['2026-12-24', '2026-12-22']);
+	// 화면에 보이는 점 표기 날짜로도 찾는다
+	assert.deepEqual(selectNews(posts, '2026.12.24').map(post => post.date), ['2026-12-24']);
 });
 
 test('접수 시작일이 없으면 시작 여부를 추측하지 않는다', () => {
@@ -68,8 +70,9 @@ test('자격증 회차 이름과 시험 기간을 선택한 접수 일정과 함
 	const [row] = prepare({ certificates: [{ title: '자격증', rounds: [
 		{ name: '1회 필기', applyStart: '2027-01-18', applyEnd: '2027-01-21', examDate: '2027-02-12', examEnd: '2027-03-02' }
 	] }] }, '2026-12-22');
-	assert.equal(row.schedule, '다음 접수 1회 필기 2027.01.18 ~ 2027.01.21');
-	assert.equal(row.exam, '시험 2027.02.12 ~ 2027.03.02');
+	assert.equal(row.schedule, '다음 접수 1회 필기 2027.01.18\u00a0~\u00a02027.01.21');
+	assert.ok(row.keywords.includes('2027.02.12 ~ 2027.03.02'));
+	assert.equal(row.exam, '시험 2027.02.12\u00a0~\u00a02027.03.02');
 	const [single] = prepare({ certificates: [{ rounds: [{ name: '1회', applyStart: '2027-01-18', examDate: '2027-02-12', examEnd: '2027-02-12' }] }] }, '2026-12-22');
 	assert.equal(single.exam, '시험 2027.02.12');
 });
@@ -77,7 +80,7 @@ test('자격증 회차 이름과 시험 기간을 선택한 접수 일정과 함
 test('행사 모바일 조건에는 접힌 화면에 보이는 날짜를 반복하지 않는다', () => {
 	const [row] = prepare({ events: [{ startDate: '2027-01-01', place: '서울', applyBy: '2026-12-31' }] }, '2026-12-22');
 	assert.match(row.condition, /2027\.01\.01/);
-	assert.equal(row.conditionMobile, '서울 / 신청 마감 2026.12.31');
+	assert.equal(row.conditionMobile, '서울\u00a0/ 신청 마감 2026.12.31');
 });
 
 test('뉴스 날짜가 목록에 없으면 최신 글을 선택한다', () => {

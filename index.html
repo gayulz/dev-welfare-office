@@ -21,11 +21,11 @@
 	<a class="skip" href="#main">본문 바로가기</a>
 	<div class="page">
 		<header>
-			<div>
+			<div class="intro">
 				<h1>개발자 복지사무소</h1>
 				<p>개발자를 위한 지원 혜택, 무료 행사와 학습 자료, 자격증과 뉴스를 모은 개인 자료실입니다.</p>
-				<div class="header-actions"><button type="button" id="share-site">사이트 공유</button><button type="button" id="install" hidden>홈 화면에 설치</button></div>
 			</div>
+			<div class="actions"><button type="button" class="button" id="share-site"><span>사이트 공유</span></button><button type="button" class="button" id="install" hidden><span>홈 화면에 설치</span></button></div>
 			<svg class="desk" viewBox="0 0 360 172" aria-hidden="true" fill="none" stroke="#222820" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
 				<ellipse cx="190" cy="151" rx="150" ry="11" fill="#e5dec7" stroke="none"/>
 				<g transform="translate(277 46)">
@@ -73,28 +73,28 @@
 		<main id="main">
 			<p id="offline" role="status" hidden>오프라인입니다. 저장된 자료를 보여 드립니다.</p>
 			<div class="tabs" role="group" aria-label="자료 분류">
-				<button type="button" data-group="all" aria-pressed="false"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18v12H3zM6 5h12M9 2h6M9 12h6"/></svg>전체 <span class="number"></span></button>
-				<button type="button" data-group="benefits" aria-pressed="false"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8v11c0 .6.4 1 1 1h16c.6 0 1-.4 1-1V9c0-.6-.4-1-1-1H3c0-1.6.6-2.3 2-2.6L16 3v5"/><path d="M21 12h-5a2 2 0 0 0 0 4h5"/></svg>복지 지원 <span class="number"></span></button>
-				<button type="button" data-group="events" aria-pressed="false"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v5a2 2 0 0 0 0 4v5H3v-5a2 2 0 0 0 0-4V5Z"/><path d="M15 5v2m0 4v2m0 4v2M7 10h4m-4 4h2"/></svg>컨퍼런스 <span class="number"></span></button>
-				<button type="button" data-group="learning" aria-pressed="false"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6C9 4 6 4 2 4v14c4 0 7 0 10 2 3-2 6-2 10-2V4c-4 0-7 0-10 2Zm0 0v14"/></svg>무료 학습 <span class="number"></span></button>
-				<button type="button" data-group="certificates" aria-pressed="false"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h16v18H4zM8 8h8M8 12h8M8 16h5"/></svg>자격증 <span class="number"></span></button>
-				<button type="button" data-group="news" aria-pressed="false" class="news-tab"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h16v18H4zM7 7h4v4H7zM14 7h3M14 11h3M7 15h10M7 18h10"/></svg>개발자 뉴스</button>
+				<button type="button" data-group="all" aria-pressed="false"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18v12H3zM6 5h12M9 2h6M9 12h6"/></svg><span>전체</span> <span class="number"></span></button>
+				<button type="button" data-group="benefits" aria-pressed="false"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8v11c0 .6.4 1 1 1h16c.6 0 1-.4 1-1V9c0-.6-.4-1-1-1H3c0-1.6.6-2.3 2-2.6L16 3v5"/><path d="M21 12h-5a2 2 0 0 0 0 4h5"/></svg><span>복지 지원</span> <span class="number"></span></button>
+				<button type="button" data-group="events" aria-pressed="false"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v5a2 2 0 0 0 0 4v5H3v-5a2 2 0 0 0 0-4V5Z"/><path d="M15 5v2m0 4v2m0 4v2M7 10h4m-4 4h2"/></svg><span>컨퍼런스</span> <span class="number"></span></button>
+				<button type="button" data-group="learning" aria-pressed="false"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6C9 4 6 4 2 4v14c4 0 7 0 10 2 3-2 6-2 10-2V4c-4 0-7 0-10 2Zm0 0v14"/></svg><span>무료 학습</span> <span class="number"></span></button>
+				<button type="button" data-group="certificates" aria-pressed="false"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h16v18H4zM8 8h8M8 12h8M8 16h5"/></svg><span>자격증</span> <span class="number"></span></button>
+				<button type="button" data-group="news" aria-pressed="false" class="news-tab"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h16v18H4zM7 7h4v4H7zM14 7h3M14 11h3M7 15h10M7 18h10"/></svg><span>개발자 뉴스</span></button>
 			</div>
 			<div class="folder"><div class="sheet">
 				<div class="tools">
 					<label class="search"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.7" cy="10.7" r="7.2"/><path d="m16 16 5 5"/></svg><span class="sr">검색</span><input id="search" type="search" autocomplete="off" placeholder="자료명, 기관, 키워드 검색"></label>
-					<label class="check" id="free-label"><input id="free" type="checkbox">무료만 보기</label>
+					<label class="check" id="free-label"><input id="free" type="checkbox"><span>무료만 보기</span></label>
 					<p class="total" aria-live="polite">검색 결과 <strong id="count"></strong></p>
 				</div>
 				<p id="loading">자료를 불러오지 못했습니다. 스크립트 사용을 허용하고 다시 열어 주세요.</p>
-				<div id="catalog" hidden><div class="ruling" aria-hidden="true"><span>분류</span><span>자료명과 제공처</span><span>이용 조건</span><span>비용</span><span>확인일</span></div><div id="list"></div></div>
+				<div id="catalog" hidden><div class="ruling" aria-hidden="true"><span>분류</span><span>자료명과 제공처</span><span>이용 조건</span><span>비용</span><span>확인일과 링크</span></div><div id="list"></div></div>
 				<div id="news" hidden><p class="news-info">AI가 자료를 모아 정리한 글입니다. 자세한 내용은 출처의 원문을 확인해 주세요.</p><div id="news-list"></div></div>
-				<div id="empty" class="empty" hidden><strong>검색어나 선택한 조건에 맞는 결과가 없습니다.</strong><button type="button" id="reset">모든 조건 지우기</button></div>
+				<div id="empty" class="empty" hidden><strong>검색어나 선택한 조건에 맞는 결과가 없습니다.</strong><button type="button" class="button" id="reset"><span>모든 조건 지우기</span></button></div>
 			</div></div>
 		</main>
 		<footer>
 			<p>개발자 복지사무소는 개인이 운영하며 정부 기관과 관계가 없습니다.<br>신청 전 공식 페이지에서 비용과 조건을 다시 확인해 주세요.</p>
-			<a href="#top">맨 위로<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+			<a class="text-link" href="#top">맨 위로<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
 		</footer>
 	</div>
 	<template id="record">
@@ -108,36 +108,37 @@
 			<div class="overview">
 				<div class="title"><h2 data-key="title"></h2><span data-key="provider"></span></div>
 			</div>
+			<span class="cost" data-key="cost"></span>
 			<span class="schedule" data-key="schedule"></span>
-			<button type="button" class="toggle" aria-expanded="false">상세 보기</button>
+			<button type="button" class="toggle text-link" aria-expanded="false">상세 보기</button>
 			<div class="record-details" hidden>
-			<p data-key="summary"></p>
 			<p class="exam" data-key="exam"></p>
+			<p data-key="summary"></p>
 			<div class="terms">
 				<span data-key="label"></span><span data-key="condition"></span>
 			</div>
 			<p data-key="note"></p>
 			<div class="reference">
 				<span class="when"><b>확인일 </b><time data-key="checked"></time></span>
-				<a class="source" target="_blank" rel="noopener noreferrer">공식 링크<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 19 5M7 5h12v12"/></svg></a>
-				<button type="button" class="share-record">공유</button>
+				<div class="actions">
+					<a class="button source" target="_blank" rel="noopener noreferrer"><span>공식 링크</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 19 5M7 5h12v12"/></svg></a>
+					<button type="button" class="button share-record"><span>공유</span></button>
+				</div>
 			</div>
 			</div>
-			<span class="cost" data-key="cost"></span>
 		</article>
 	</template>
 	<dialog id="share-dialog" aria-labelledby="share-dialog-title">
 		<h2 id="share-dialog-title">공유하기</h2>
-		<a id="share-sms">문자로 보내기</a>
-		<button type="button" id="share-copy">링크 복사</button>
+		<div class="actions"><a class="button" id="share-sms"><span>문자로 보내기</span></a><button type="button" class="button" id="share-copy"><span>링크 복사</span></button></div>
 		<label>공유 주소 <input id="share-address" type="text" readonly></label>
 		<p id="share-status" role="status"></p>
-		<form method="dialog"><button>닫기</button></form>
+		<form method="dialog"><button class="button"><span>닫기</span></button></form>
 	</dialog>
 	<dialog id="install-dialog" aria-labelledby="install-dialog-title">
 		<h2 id="install-dialog-title">홈 화면에 설치</h2>
 		<p id="install-guide"></p>
-		<form method="dialog"><button>닫기</button></form>
+		<form method="dialog"><button class="button"><span>닫기</span></button></form>
 	</dialog>
 	<script type="module" src="assets/app.js?v=site-version"></script>
 </body>

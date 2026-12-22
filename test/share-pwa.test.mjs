@@ -24,7 +24,7 @@ test('자료 공유 주소는 한글과 특수문자를 보존하며 모든 자�
 
 test('이용 조건 중간의 마침표를 제거한다', () => {
 	const row = prepare({ certificates: [{ title: '자격', kind: '국가.', target: '없습니다.', validity: '유효기간 3년' }] })[0];
-	assert.equal(row.condition, '국가 / 없습니다 / 유효기간 3년');
+	assert.equal(row.condition, '국가\u00a0/ 없습니다\u00a0/ 유효기간 3년');
 });
 
 test('설치 정보와 이미지 크기 및 배포 파일을 확인한다', async () => {

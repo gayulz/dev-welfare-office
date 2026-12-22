@@ -13,12 +13,12 @@ export function prepare(data, today = todayKorea()) {
 			return Number(bOpen) - Number(aOpen) || (a.applyStart || '9999').localeCompare(b.applyStart || '9999');
 		});
 		const round = rounds[0];
-		const eventSchedule = item.startDate ? dateText(item.startDate) + (item.endDate && item.endDate !== item.startDate ? ' ~ ' + dateText(item.endDate) : '') : ({ recurring: '정기 행사', directory: '행사 모음' }[item.kind] || '일정 미발표');
-		const schedule = group === 'events' ? eventSchedule : group === 'certificates' ? (round && !round.applyStart ? `접수 시작일 미발표${round.name ? ' ' + round.name : ''} / 접수 마감 ${dateText(round.applyEnd)}` : round ? `${round.applyStart <= today ? '접수 중' : '다음 접수'}${round.name ? ' ' + round.name : ''} ${dateText(round.applyStart)}${round.applyEnd && round.applyEnd !== round.applyStart ? ' ~ ' + dateText(round.applyEnd) : ''}` : '다음 일정 미발표') : '';
-		const exam = group === 'certificates' && round?.examDate ? `시험 ${dateText(round.examDate)}${round.examEnd && round.examEnd !== round.examDate ? ' ~ ' + dateText(round.examEnd) : ''}` : '';
-		const condition = ({ benefits: [item.target], events: [schedule, item.place, item.applyBy && (item.applyBy < today ? '신청 마감 지남' : '신청 마감 ' + dateText(item.applyBy))], learning: [item.field, item.language, item.level], certificates: [item.kind, item.target, item.validity] }[group]).filter(Boolean).map((value, index, values) => index < values.length - 1 ? value.replace(/\.$/, '') : value).join(' / ') || '공식 페이지에서 확인';
-		const conditionMobile = group === 'events' ? [item.place, item.applyBy && (item.applyBy < today ? '신청 마감 지남' : '신청 마감 ' + dateText(item.applyBy))].filter(Boolean).join(' / ') : condition;
-		const keywords = [names[group], ...Object.entries(item).filter(([key, value]) => key !== 'url' && typeof value === 'string').map(([, value]) => value), ...(item.tags || []), condition, schedule].join(' ').normalize().toLowerCase();
+		const eventSchedule = item.startDate ? dateText(item.startDate) + (item.endDate && item.endDate !== item.startDate ? '\u00a0~ ' + dateText(item.endDate) : '') : ({ recurring: '정기 행사', directory: '행사 모음' }[item.kind] || '일정 미발표');
+		const schedule = group === 'events' ? eventSchedule : group === 'certificates' ? (round && !round.applyStart ? `접수 시작일 미발표${round.name ? ' ' + round.name : ''} / 접수 마감 ${dateText(round.applyEnd)}` : round ? `${round.applyStart <= today ? '접수 중' : '다음 접수'}${round.name ? ' ' + round.name : ''} ${dateText(round.applyStart)}${round.applyEnd && round.applyEnd !== round.applyStart ? '\u00a0~\u00a0' + dateText(round.applyEnd) : ''}` : '다음 일정 미발표') : '';
+		const exam = group === 'certificates' && round?.examDate ? `시험 ${dateText(round.examDate)}${round.examEnd && round.examEnd !== round.examDate ? '\u00a0~\u00a0' + dateText(round.examEnd) : ''}` : '';
+		const condition = ({ benefits: [item.target], events: [schedule, item.place, item.applyBy && (item.applyBy < today ? '신청 마감 지남' : '신청 마감 ' + dateText(item.applyBy))], learning: [item.field, item.language, item.level], certificates: [item.kind, item.target, item.validity] }[group]).filter(Boolean).map((value, index, values) => index < values.length - 1 ? value.replace(/\.$/, '') : value).join('\u00a0/ ') || '공식 페이지에서 확인';
+		const conditionMobile = group === 'events' ? [item.place, item.applyBy && (item.applyBy < today ? '신청 마감 지남' : '신청 마감 ' + dateText(item.applyBy))].filter(Boolean).join('\u00a0/ ') : condition;
+		const keywords = [names[group], ...Object.entries(item).filter(([key, value]) => key !== 'url' && typeof value === 'string').map(([, value]) => value), ...(item.tags || []), condition, schedule, exam].join(' ').replaceAll('\u00a0', ' ').normalize().toLowerCase();
 		return { ...item, order, group, category: names[group], label: labels[group], condition, conditionMobile, schedule, exam, checked: dateText(item.checkedAt), free: item.cost === '무료', keywords, roundStart: round?.applyStart || '', roundOpen: !!round?.applyStart && round.applyStart <= today };
 	}));
 }
@@ -62,7 +62,7 @@ export function safeUrl(value) {
 
 export function selectNews(news, query) {
 	const terms = query.normalize().trim().toLowerCase().split(/\s+/).filter(Boolean);
-	const text = post => [post.date, post.title, post.intro, ...post.items.flatMap(item => [item.title, item.body, ...item.sources.map(source => source.name)])].join(' ').normalize().toLowerCase();
+	const text = post => [post.date, dateText(post.date), post.title, post.intro, ...post.items.flatMap(item => [item.title, item.body, ...item.sources.map(source => source.name)])].join(' ').normalize().toLowerCase();
 	return news.filter(post => terms.every(term => text(post).includes(term))).sort((a, b) => b.date.localeCompare(a.date));
 }
 

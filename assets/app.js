@@ -7,7 +7,7 @@ const get = id => document.getElementById(id);
 const search = get('search');
 const free = get('free');
 const buttons = document.querySelectorAll('[data-group]');
-const media = matchMedia('(max-width: 719px)');
+const media = matchMedia('(max-width: 799px)');
 let state = parseState(location.search);
 let news = null;
 let newsFailed = false;
@@ -39,15 +39,15 @@ function record(item, index) {
 	const href = safeUrl(item.url);
 	if (href) {
 		source.href = href;
-		source.setAttribute('aria-label', item.title + ' 공식 페이지 열기 (새 창)');
+		source.setAttribute('aria-label', item.title + ' 공식 링크 (새 창)');
 	} else source.replaceWith(document.createTextNode('공식 링크 확인 필요'));
 	el.querySelector('.terms').hidden = media.matches && !item.conditionMobile;
 	const cost = el.querySelector('.cost');
-	cost.replaceChildren(...(item.cost || '').split(/(?<=,)\s+/).map(text => {
+	cost.replaceChildren(...(item.cost || '').split(/,\s+/).map(text => {
 		const span = document.createElement('span');
 		span.textContent = text;
 		return span;
-	}));
+	}).flatMap((span, index) => index ? [' ', span] : [span]));
 	const detail = el.querySelector('.record-details');
 	const shareButton = el.querySelector('.share-record');
 	shareButton.setAttribute('aria-label', item.title + ' 공유');
@@ -89,22 +89,32 @@ function renderNews() {
 		details.name = 'news-post';
 		details.open = post.date === opened;
 		const summary = document.createElement('summary');
-		summary.textContent = `${post.date} ${post.title}`;
+		summary.textContent = `${post.date.replaceAll('-', '.')} ${post.title}`;
 		details.append(summary);
-		const intro = document.createElement('p'); intro.textContent = post.intro; details.append(intro);
+		const content = document.createElement('div'); content.className = 'news-body';
+		const intro = document.createElement('p'); intro.textContent = post.intro; content.append(intro);
 		const shareButton = document.createElement('button');
-		shareButton.type = 'button'; shareButton.className = 'share-record'; shareButton.textContent = '공유';
+		shareButton.type = 'button'; shareButton.className = 'button';
+		const shareLabel = document.createElement('span'); shareLabel.textContent = '공유'; shareButton.append(shareLabel);
 		shareButton.setAttribute('aria-label', post.title + ' 공유');
 		shareButton.addEventListener('click', () => share(post.title, shareUrl({ tab: 'news', date: post.date })));
-		details.append(shareButton);
 		for (const item of post.items) {
 			const section = document.createElement('section');
 			const title = document.createElement('h3'); title.textContent = item.title;
 			const body = document.createElement('p'); body.textContent = item.body;
 			section.append(title, body);
-			for (const source of item.sources) section.append(link(source.url, source.name + ' 원문'));
-			details.append(section);
+			const sources = document.createElement('div'); sources.className = 'sources';
+			for (const source of item.sources) {
+				const original = link(source.url, source.name + ' 원문');
+				original.className = 'text-link';
+				sources.append(original);
+			}
+			section.append(sources);
+			content.append(section);
 		}
+		const actions = document.createElement('div'); actions.className = 'actions'; actions.append(shareButton);
+		content.append(actions);
+		details.append(content);
 		summary.addEventListener('click', () => {
 			if (!details.open && state.date !== post.date) { state.date = post.date; save(); }
 		});
