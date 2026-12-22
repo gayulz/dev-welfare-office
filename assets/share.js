@@ -20,7 +20,7 @@ export async function share(title, url) {
 
 if (typeof document !== 'undefined') {
 	const get = id => document.getElementById(id);
-	get('share-site').addEventListener('click', () => share('개발자 복지사무소', shareUrl()));
+	get('share-site').addEventListener('click', () => share('개발자 혜택서랍', shareUrl()));
 	get('share-copy').addEventListener('click', async () => {
 		const address = get('share-address');
 		try { await navigator.clipboard.writeText(address.value); get('share-status').textContent = '링크를 복사했습니다.'; }
