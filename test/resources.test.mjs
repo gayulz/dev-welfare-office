@@ -1,0 +1,49 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { DATA } from '../data/resources.js';
+import { validDate, safeUrl, validNews } from '../assets/catalog.js';
+
+function checkData(data) {
+	const titles = new Set();
+	for (const group of ['benefits', 'events', 'learning', 'certificates']) {
+		assert.ok(Array.isArray(data[group]), group);
+		for (const item of data[group]) {
+			for (const key of ['title', 'provider', 'summary', 'cost', 'url', 'checkedAt']) assert.ok(typeof item[key] === 'string' && item[key].trim(), `${group}: ${item.title} ${key}`);
+			for (const key of ({ benefits: ['target'], events: ['kind', 'place'], learning: ['field', 'language', 'level'], certificates: ['kind', 'target', 'validity'] })[group]) assert.ok(typeof item[key] === 'string' && item[key].trim(), `${item.title} ${key}`);
+			assert.equal(typeof item.note, 'string', item.title);
+			assert.ok(Array.isArray(item.tags), item.title);
+			assert.ok(safeUrl(item.url), item.title);
+			assert.ok(validDate(item.checkedAt), item.title);
+			assert.ok(!titles.has(item.title), item.title);
+			titles.add(item.title);
+			const checkText = value => {
+				if (typeof value === 'string') assert.doesNotMatch(value.replaceAll('AI·SW마에스트로', ''), /&(?:[a-z]+|#\d+|#x[0-9a-f]+);|®|�|[·ㆍ—–]/i, item.title);
+				else if (Array.isArray(value)) value.forEach(checkText);
+				else if (value && typeof value === 'object') Object.values(value).forEach(checkText);
+			};
+			checkText(item);
+			for (const key of ['startDate', 'endDate', 'applyBy']) if (item[key] != null) assert.ok(validDate(item[key]), `${item.title} ${key}`);
+			if (item.startDate && item.endDate) assert.ok(item.startDate <= item.endDate, item.title);
+			if (group === 'certificates') {
+				assert.ok(Array.isArray(item.rounds), item.title);
+				for (const round of item.rounds) {
+					assert.ok(typeof round.name === 'string' && round.name.trim());
+					for (const key of ['applyStart', 'applyEnd', 'examDate', 'examEnd']) if (round[key] != null) assert.ok(validDate(round[key]), `${item.title} ${key}`);
+					if (round.applyStart && round.applyEnd) assert.ok(round.applyStart <= round.applyEnd);
+					if (round.examDate && round.examEnd) assert.ok(round.examDate <= round.examEnd);
+				}
+			}
+		}
+	}
+}
+test('자료의 필수 값과 주소, 날짜, 중복, 표기 오류를 확인한다', () => checkData(DATA));
+test('합성 자료의 날짜 오류를 잡는다', () => {
+	const item = { title: '시험', provider: '기관', summary: '설명', cost: '무료', note: '안내', url: 'https://example.com', tags: [], checkedAt: '2026-12-22', kind: '정기', place: '온라인', startDate: '2026-12-24', endDate: '2026-12-23' };
+	assert.throws(() => checkData({ benefits: [], events: [item], learning: [], certificates: [] }));
+});
+test('뉴스 형식과 안전한 출처 주소를 검사한다', () => {
+	const post = { date: '2026-12-23', title: '뉴스', intro: '소개', items: [{ title: '소식', body: '본문', sources: [{ name: '출처', url: 'https://example.com' }] }] };
+	assert.equal(validNews([post]), true);
+	assert.equal(validNews([{ ...post, date: '2026-02-30' }]), false);
+	assert.equal(validNews([{ ...post, items: [{ ...post.items[0], sources: [{ name: '출처', url: 'javascript:alert(1)' }] }] }]), false);
+});

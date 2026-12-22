@@ -1,0 +1,142 @@
+import { DATA } from '../data/resources.js';
+import { prepare, select, parseState, stateUrl, validNews, safeUrl, selectNews, openNewsDate } from './catalog.js';
+
+const rows = prepare(DATA);
+const get = id => document.getElementById(id);
+const search = get('search');
+const free = get('free');
+const buttons = document.querySelectorAll('[data-group]');
+const media = matchMedia('(max-width: 719px)');
+let state = parseState(location.search);
+let news = null;
+let newsFailed = false;
+let newsLoaded = false;
+
+function save(push = false) {
+	history[push ? 'pushState' : 'replaceState'](null, '', stateUrl(state));
+}
+function link(url, label) {
+	const href = safeUrl(url);
+	if (!href) return document.createTextNode('공식 링크 확인 필요');
+	const a = document.createElement('a');
+	a.href = href;
+	a.target = '_blank';
+	a.rel = 'noopener noreferrer';
+	a.textContent = label;
+	return a;
+}
+function record(item, index) {
+	const el = get('record').content.firstElementChild.cloneNode(true);
+	el.dataset.kind = item.group;
+	el.classList.toggle('is-free', item.free);
+	for (const part of el.querySelectorAll('[data-key]')) {
+		const value = part.dataset.key === 'condition' && media.matches ? item.conditionMobile : item[part.dataset.key] || '';
+		part.textContent = value;
+		part.hidden = !value;
+	}
+	const source = el.querySelector('.source');
+	const href = safeUrl(item.url);
+	if (href) {
+		source.href = href;
+		source.setAttribute('aria-label', item.title + ' 공식 페이지 열기 (새 창)');
+	} else source.replaceWith(document.createTextNode('공식 링크 확인 필요'));
+	el.querySelector('.terms').hidden = media.matches && !item.conditionMobile;
+	const cost = el.querySelector('.cost');
+	cost.replaceChildren(...(item.cost || '').split(/(?<=,)\s+/).map(text => {
+		const span = document.createElement('span');
+		span.textContent = text;
+		return span;
+	}));
+	const detail = el.querySelector('.record-details');
+	const toggle = el.querySelector('.toggle');
+	detail.id = 'detail-' + index;
+	detail.hidden = media.matches;
+	toggle.setAttribute('aria-controls', detail.id);
+	const updateToggle = () => {
+		toggle.textContent = detail.hidden ? '상세 보기' : '상세 접기';
+		toggle.setAttribute('aria-label', item.title + ' ' + toggle.textContent);
+	};
+	updateToggle();
+	toggle.addEventListener('click', () => {
+		detail.hidden = !detail.hidden;
+		toggle.setAttribute('aria-expanded', String(!detail.hidden));
+		updateToggle();
+	});
+	if (!media.matches) el.querySelector('.overview').append(el.querySelector('.schedule'), el.querySelector('[data-key="summary"]'), el.querySelector('.exam'));
+	return el;
+}
+function renderNews() {
+	const list = get('news-list');
+	list.replaceChildren();
+	if (newsFailed) {
+		list.textContent = '뉴스를 불러오지 못했습니다. 잠시 후 다시 확인해 주세요.';
+		get('count').textContent = '확인 불가';
+		return;
+	}
+	if (!newsLoaded) { list.textContent = '뉴스를 불러오는 중입니다.'; get('count').textContent = ''; return; }
+	const posts = selectNews(news, state.q);
+	get('count').textContent = posts.length + '건';
+	if (!news.length) { list.textContent = '아직 올라온 글이 없습니다'; return; }
+	if (!posts.length) { get('empty').hidden = false; return; }
+	const opened = openNewsDate(posts, state.date);
+	for (const post of posts) {
+		const details = document.createElement('details');
+		details.className = 'news-post';
+		details.name = 'news-post';
+		details.open = post.date === opened;
+		const summary = document.createElement('summary');
+		summary.textContent = `${post.date} ${post.title}`;
+		details.append(summary);
+		const intro = document.createElement('p'); intro.textContent = post.intro; details.append(intro);
+		for (const item of post.items) {
+			const section = document.createElement('section');
+			const title = document.createElement('h3'); title.textContent = item.title;
+			const body = document.createElement('p'); body.textContent = item.body;
+			section.append(title, body);
+			for (const source of item.sources) section.append(link(source.url, source.name + ' 원문'));
+			details.append(section);
+		}
+		summary.addEventListener('click', () => {
+			if (!details.open && state.date !== post.date) { state.date = post.date; save(); }
+		});
+		list.append(details);
+	}
+}
+function render() {
+	search.value = state.q;
+	free.checked = state.free;
+	const isNews = state.tab === 'news';
+	get('free-label').hidden = isNews;
+	get('catalog').hidden = isNews;
+	get('news').hidden = !isNews;
+	get('empty').hidden = true;
+	const base = { ...state, tab: 'all' };
+	const all = select(rows, base);
+	for (const button of buttons) {
+		button.setAttribute('aria-pressed', String(button.dataset.group === state.tab));
+		const number = button.querySelector('.number');
+		if (number) number.textContent = button.dataset.group === 'all' ? all.length : all.filter(row => row.group === button.dataset.group).length;
+	}
+	if (isNews) { renderNews(); return; }
+	const found = select(rows, state);
+	get('count').textContent = found.length + '건';
+	get('list').replaceChildren(...found.map(record));
+	get('empty').hidden = !!found.length;
+}
+for (const button of buttons) button.addEventListener('click', () => {
+	if (state.tab === button.dataset.group) return;
+	state.tab = button.dataset.group;
+	delete state.date;
+	save(true); render();
+});
+search.addEventListener('input', () => { state.q = search.value; save(); render(); });
+free.addEventListener('change', () => { state.free = free.checked; save(); render(); });
+get('reset').addEventListener('click', () => { state = { tab: 'all', q: '', free: false }; save(true); render(); search.focus(); });
+window.addEventListener('popstate', () => { state = parseState(location.search); render(); });
+media.addEventListener('change', () => render());
+render();
+get('loading').hidden = true;
+fetch('data/news.json').then(response => { if (!response.ok) throw new Error(); return response.json(); }).then(data => {
+	if (!validNews(data)) throw new Error();
+	news = data;
+}).catch(() => { newsFailed = true; }).finally(() => { newsLoaded = true; if (state.tab === 'news') render(); });
