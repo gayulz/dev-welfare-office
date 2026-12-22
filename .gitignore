@@ -8,3 +8,12 @@ ARCHITECTURE.md
 .DS_Store
 node_modules/
 dist/
+
+# Android 로컬 및 빌드 결과
+android/.gradle/
+android/**/build/
+android/local.properties
+*.keystore
+*.jks
+*.apk
+*.aab
