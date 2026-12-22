@@ -29,7 +29,7 @@
         android:label="@string/appName"
         android:manageSpaceActivity="com.google.androidbrowserhelper.trusted.ManageDataLauncherActivity"
         android:supportsRtl="true"
-        android:theme="@android:style/Theme.Translucent.NoTitleBar">
+        android:theme="@style/AppTheme">
 
         <meta-data
             android:name="asset_statements"
@@ -116,10 +116,8 @@
                 <category android:name="android.intent.category.BROWSABLE"/>
                 <data android:scheme="https"
                     android:host="@string/hostName"
-                
-                    android:pathPrefix="/dev-welfare-office/"
-                
-                />
+                    android:pathPrefix="/dev-welfare-office/" />
+                <data android:path="/dev-welfare-office" />
             </intent-filter>
 
         </activity>

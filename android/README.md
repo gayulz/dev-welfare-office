@@ -15,6 +15,7 @@ Bubblewrap 1.28.1로 생성했다. 다시 생성하면 아래 수정이 사라�
 
 - 문을 닫은 저장소 `jcenter()`를 `mavenCentral()`로 바꿨다.
 - 쓰지 않는 바로 가기 생성과 알림 위임 서비스를 뺐다.
+- 시작 화면의 상태 막대 글자색을 정하는 `res/values/styles.xml`을 더하고, 끝 빗금이 없는 `/dev-welfare-office` 주소도 앱으로 열게 했다.
 - `enableSiteSettingsShortcut`은 끄지 않는다. 끄면 androidbrowserhelper 2.8.0이 없는 화면을 켜려다 앱이 시작하자마자 멈춘다.
 - `twa-manifest.json`의 `fullScopeUrl`이 앱으로 여는 링크 범위를 정한다. 같은 도메인의 다른 페이지까지 가져가지 않게 `/dev-welfare-office/`로 둔다.
 
