@@ -987,5 +987,6 @@ export const DATA = {
 			],
 			"checkedAt": "2026-12-22"
 		}
-	]
+	],
+	"certificates": []
 };
