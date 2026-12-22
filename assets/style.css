@@ -195,3 +195,14 @@ dialog::backdrop { background: #0008; }
 #share-dialog label { display: block; margin-top: 12px; }
 #share-dialog input { display: block; width: 100%; min-height: 44px; }
 dialog p, dialog form { margin-top: 12px; }
+.tabs:has([data-group="news"][aria-pressed="true"]) + .folder { border-top-right-radius: 0; }
+dialog > a, dialog > button { margin-top: 12px; }
+#share-dialog input { margin-top: 4px; padding: 0 12px; border: 1px solid #80867d; border-radius: 8px; }
+@media (max-width: 719px) {
+	.tabs { row-gap: 3px; }
+	.share-record { margin-top: 0; }
+	.when { margin-right: auto; }
+}
+@media (max-width: 650px) {
+	.total { display: flex; align-items: center; min-height: 44px; }
+}

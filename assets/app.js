@@ -108,6 +108,11 @@ function renderNews() {
 		summary.addEventListener('click', () => {
 			if (!details.open && state.date !== post.date) { state.date = post.date; save(); }
 		});
+		// 다른 글이 접히며 밀리거나 공유 주소로 열었을 때, 고른 글이 화면에 보이게 한다.
+		details.addEventListener('toggle', () => {
+			const top = details.getBoundingClientRect().top;
+			if (details.open && details.isConnected && state.date === post.date && document.activeElement !== search && (top < 0 || top > innerHeight / 2)) details.scrollIntoView();
+		});
 		list.append(details);
 	}
 }
@@ -116,6 +121,7 @@ function render() {
 	free.checked = state.free;
 	const isNews = state.tab === 'news';
 	get('free-label').hidden = isNews;
+	search.placeholder = isNews ? '뉴스 제목과 내용 검색' : '자료명, 기관, 키워드 검색';
 	get('catalog').hidden = isNews;
 	get('news').hidden = !isNews;
 	get('empty').hidden = true;

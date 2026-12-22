@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import vm from 'node:vm';
 import { shareUrl } from '../assets/share.js';
-import { prepare, select, parseState } from '../assets/catalog.js';
+import { prepare, select, selectNews, parseState } from '../assets/catalog.js';
 import { DATA } from '../data/resources.js';
 
 const read = path => readFile(new URL('../' + path, import.meta.url));
@@ -75,4 +75,11 @@ test('서비스 워커가 미리 받는 파일은 실제로 있고 화면이 부
 	for (const path of list.slice(1)) await read(path.replace(/\?.*/, ''));
 	const code = String(await read('index.html')) + String(await read('assets/app.js'));
 	for (const [, path] of code.matchAll(/['"]([^'"]+\?v=site-version)['"]/g)) assert.ok(list.includes(path.replace('../', '').replace('./', 'assets/')), path);
+});
+
+test('검색은 글과 자료의 내용만 찾고 필드 이름과 링크 주소는 찾지 않는다', () => {
+	const news = [{ date: '2026-12-22', title: '그는 "좋다"고 했다', intro: '소개', items: [{ title: '소식', body: '본문', sources: [{ name: '출처', url: 'https://example.com' }] }] }];
+	for (const word of ['sources', 'https', 'title']) assert.equal(selectNews(news, word).length, 0, word);
+	assert.equal(selectNews(news, '"좋다" 출처').length, 1);
+	assert.equal(select(prepare(DATA), { tab: 'all', q: 'https' }).length, 0);
 });

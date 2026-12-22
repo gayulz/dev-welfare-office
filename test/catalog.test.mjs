@@ -55,7 +55,7 @@ test('뉴스 주소의 날짜를 보존하고 잘못된 날짜는 무시한다',
 
 
 test('뉴스는 검색어를 모두 포함한 글만 최신순으로 보인다', () => {
-	const posts = [{ date: '2026-12-22', title: '개발 소식', intro: '무료 도구' }, { date: '2026-12-24', title: '개발 뉴스', intro: '무료 행사' }, { date: '2026-12-23', title: '유료 뉴스', intro: '개발' }];
+	const posts = [{ date: '2026-12-22', title: '개발 소식', intro: '무료 도구', items: [] }, { date: '2026-12-24', title: '개발 뉴스', intro: '무료 행사', items: [] }, { date: '2026-12-23', title: '유료 뉴스', intro: '개발', items: [] }];
 	assert.deepEqual(selectNews(posts, '개발 무료').map(post => post.date), ['2026-12-24', '2026-12-22']);
 });
 

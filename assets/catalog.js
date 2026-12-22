@@ -18,7 +18,7 @@ export function prepare(data, today = todayKorea()) {
 		const exam = group === 'certificates' && round?.examDate ? `시험 ${dateText(round.examDate)}${round.examEnd && round.examEnd !== round.examDate ? ' ~ ' + dateText(round.examEnd) : ''}` : '';
 		const condition = ({ benefits: [item.target], events: [schedule, item.place, item.applyBy && (item.applyBy < today ? '신청 마감 지남' : '신청 마감 ' + dateText(item.applyBy))], learning: [item.field, item.language, item.level], certificates: [item.kind, item.target, item.validity] }[group]).filter(Boolean).map((value, index, values) => index < values.length - 1 ? value.replace(/\.$/, '') : value).join(' / ') || '공식 페이지에서 확인';
 		const conditionMobile = group === 'events' ? [item.place, item.applyBy && (item.applyBy < today ? '신청 마감 지남' : '신청 마감 ' + dateText(item.applyBy))].filter(Boolean).join(' / ') : condition;
-		const keywords = [names[group], ...Object.values(item).filter(value => typeof value === 'string'), ...(item.tags || []), condition, schedule].join(' ').normalize().toLowerCase();
+		const keywords = [names[group], ...Object.entries(item).filter(([key, value]) => key !== 'url' && typeof value === 'string').map(([, value]) => value), ...(item.tags || []), condition, schedule].join(' ').normalize().toLowerCase();
 		return { ...item, order, group, category: names[group], label: labels[group], condition, conditionMobile, schedule, exam, checked: dateText(item.checkedAt), free: item.cost === '무료', keywords, roundStart: round?.applyStart || '', roundOpen: !!round?.applyStart && round.applyStart <= today };
 	}));
 }
@@ -62,7 +62,8 @@ export function safeUrl(value) {
 
 export function selectNews(news, query) {
 	const terms = query.normalize().trim().toLowerCase().split(/\s+/).filter(Boolean);
-	return news.filter(post => terms.every(term => JSON.stringify(post).normalize().toLowerCase().includes(term))).sort((a, b) => b.date.localeCompare(a.date));
+	const text = post => [post.date, post.title, post.intro, ...post.items.flatMap(item => [item.title, item.body, ...item.sources.map(source => source.name)])].join(' ').normalize().toLowerCase();
+	return news.filter(post => terms.every(term => text(post).includes(term))).sort((a, b) => b.date.localeCompare(a.date));
 }
 
 export function openNewsDate(posts, date) {
