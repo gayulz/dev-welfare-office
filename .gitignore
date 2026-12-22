@@ -1,0 +1,10 @@
+# AI 내부 문서 (global rule: docs-gitignore.md)
+docs/
+ARCHITECTURE.md
+.autopus/
+.claude/
+.codex/
+# 로컬 파일
+.DS_Store
+node_modules/
+dist/
