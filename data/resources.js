@@ -2412,6 +2412,26 @@ export const DATA = {
 			]
 		},
 		{
+			"title": "A Graduate Course in Applied Cryptography 0.6",
+			"provider": "Dan Boneh, Victor Shoup",
+			"summary": "대칭키와 공개키 암호부터 TLS, 영지식 증명까지 안전한 암호를 설계하는 원리를 다루는 대학원 교재입니다.",
+			"field": "보안, 암호학",
+			"language": "영어",
+			"level": "중급부터 고급",
+			"cost": "무료",
+			"note": "PDF(약 9MB, 1,130쪽)로 받습니다. 처음 읽을 때는 자세한 증명을 건너뛰어도 된다고 안내합니다. 2023년 1월판 초안이라 일부 절이 빠져 있습니다. 개방 라이선스 표시는 확인하지 못했습니다.",
+			"url": "https://toc.cryptobook.us/",
+			"tags": [
+				"보안",
+				"암호학",
+				"CS 기초"
+			],
+			"checkedAt": "2026-12-24",
+			"subs": [
+				"PDF와 전자책"
+			]
+		},
+		{
 			"title": "Protocol Explorer",
 			"subs": [
 				"체험형 학습"
