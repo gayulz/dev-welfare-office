@@ -323,6 +323,245 @@ export const DATA = {
 				"청년"
 			],
 			"checkedAt": "2026-12-22"
+		},
+		{
+			"title": "국가인적자원개발컨소시엄 훈련",
+			"provider": "고용노동부, 한국산업인력공단",
+			"summary": "훈련시설을 갖춘 기업과 기관이 협약을 맺은 중소기업 재직자에게 맞춤형 훈련을 제공합니다. 디지털 분야와 AI 특화 공동훈련센터도 있습니다.",
+			"target": "공동훈련센터 협약기업의 재직근로자(채용예정자 훈련도 있음)",
+			"cost": "본인 부담 안내 없음",
+			"note": "회사가 공동훈련센터와 협약을 맺어야 합니다. 본인과 회사의 부담액은 과정마다 확인해야 합니다.",
+			"url": "https://www.work24.go.kr/hr/a/a/1100/trnnCrsInf7.do?pageId=11",
+			"tags": [
+				"재직자",
+				"협약기업",
+				"AI"
+			],
+			"checkedAt": "2026-12-23",
+			"subs": [
+				"국비 재직자"
+			]
+		},
+		{
+			"title": "일학습병행",
+			"provider": "고용노동부, 한국산업인력공단",
+			"summary": "회사가 채용한 학습근로자가 일터 훈련과 사업장 밖 훈련을 함께 받고 국가 평가를 거쳐 자격을 얻는 제도입니다.",
+			"target": "학습기업이 학습근로자로 채용한 청년 등",
+			"cost": "본인 부담 안내 없음",
+			"note": "학습기업으로 참여하는 회사에 다녀야 합니다.",
+			"url": "https://www.hrdkorea.or.kr/1/1/2/4",
+			"tags": [
+				"재직자",
+				"자격",
+				"신입"
+			],
+			"checkedAt": "2026-12-23",
+			"subs": [
+				"국비 재직자"
+			]
+		},
+		{
+			"title": "STEP 온라인 직업훈련",
+			"provider": "고용노동부, 한국기술교육대학교 온라인평생교육원",
+			"summary": "기술, 공학, AI 분야의 공공 직업훈련 콘텐츠를 온라인으로 학습하는 플랫폼입니다. AI 기초와 산업별 AI 융합 과정 24개도 제공합니다.",
+			"target": "구직자, 재직자, 취업준비생 등 대한민국 국민 누구나",
+			"cost": "무료",
+			"note": "회원가입이 필요합니다.",
+			"url": "https://www.step.or.kr",
+			"tags": [
+				"재직자",
+				"구직자",
+				"온라인",
+				"AI"
+			],
+			"checkedAt": "2026-12-23",
+			"subs": [
+				"국비 재직자",
+				"국비 구직자"
+			]
+		},
+		{
+			"title": "K-Shield 재직자 정보보호 교육",
+			"provider": "한국인터넷진흥원(KISA)",
+			"summary": "KISA와 협약한 기업의 재직자에게 모의해킹, 침해사고 대응, 클라우드 보안 등의 전문 교육을 제공합니다.",
+			"target": "KISA와 협약을 체결한 기업에 재직 중이며 고용보험을 납부 중인 사람",
+			"cost": "일부 자기부담",
+			"note": "우선지원대상기업 재직자는 교육비가 없고 대규모기업 재직자는 20%를 냅니다. 공무원과 학생 등은 대상이 아닙니다.",
+			"url": "https://academy.kisa.or.kr/cont/programInfo/kShield.do",
+			"tags": [
+				"재직자",
+				"보안",
+				"협약기업"
+			],
+			"checkedAt": "2026-12-23",
+			"subs": [
+				"국비 재직자"
+			]
+		},
+		{
+			"title": "KOSTA 컨소시엄 재직자 무료과정",
+			"provider": "한국소프트웨어기술진흥협회(KOSTA)",
+			"summary": "국가인적자원개발컨소시엄으로 여는 SW와 AI 재직자 교육입니다. 2027년 상반기 무료과정 수강 안내가 올라와 있습니다.",
+			"target": "KOSTA 정회원인 대기업 또는 협약기업인 중소기업의 재직자",
+			"cost": "무료",
+			"note": "목록에서 굵게 표시한 과정만 무료입니다. 대기업은 정회원, 중소기업은 협약기업으로 가입해야 합니다.",
+			"url": "https://www.kosta.or.kr/edu3kosta",
+			"tags": [
+				"재직자",
+				"SW",
+				"AI"
+			],
+			"checkedAt": "2026-12-23",
+			"subs": [
+				"국비 재직자"
+			]
+		},
+		{
+			"title": "삼성청년SW·AI아카데미(SSAFY)",
+			"provider": "삼성, 고용노동부 후원",
+			"summary": "1년 동안 SW와 AI를 배우는 청년 교육입니다. 교육생에게 월 100만원의 교육지원금을 지급합니다.",
+			"target": "29세 이하 미취업자",
+			"cost": "무료",
+			"note": "17기 모집은 2026년 11월에 끝났고 다음 모집 일정은 확인하지 못했습니다. 재직자는 지원이 제한됩니다.",
+			"url": "https://www.ssafy.com/ksp/servlet/swp.content.controller.SwpContentServlet?p_process=select-content-view&p_menu_cd=M0306&p_content_cd=C0306",
+			"tags": [
+				"청년",
+				"SW",
+				"AI",
+				"지원금"
+			],
+			"checkedAt": "2026-12-23",
+			"subs": [
+				"국비 구직자"
+			]
+		},
+		{
+			"title": "한국폴리텍대학 하이테크과정 (2027학년도)",
+			"provider": "한국폴리텍대학",
+			"summary": "반도체, 인공지능, 로봇 등 신산업 분야를 10개월 동안 배우는 고숙련 과정입니다. 교육비가 무료이고 훈련수당도 지급합니다.",
+			"target": "만 39세 이하의 초대졸 이상 미취업자와 경력 보유자",
+			"cost": "무료",
+			"note": "2027학년도 모집은 2026년 11월 1일부터 2027년 3월 중순까지입니다. 접수 마감과 학과, 지원 자격은 캠퍼스마다 다릅니다.",
+			"url": "https://ipsi.kopo.ac.kr/poly/m_94/content.do",
+			"tags": [
+				"청년",
+				"AI",
+				"훈련수당"
+			],
+			"checkedAt": "2026-12-23",
+			"subs": [
+				"국비 구직자"
+			]
+		},
+		{
+			"title": "이어드림스쿨",
+			"provider": "중소벤처기업부, 중소벤처기업진흥공단",
+			"summary": "청년에게 AI 교육을 하고 취업까지 연계하는 과정입니다. 2026년에는 전국 5개 권역에서 300명을 뽑았습니다.",
+			"target": "학력과 전공에 관계없이 39세 이하 청년(2026년 6기 기준)",
+			"cost": "무료",
+			"note": "2026년 6기 모집은 끝났고 2027년 일정은 확인하지 못했습니다.",
+			"url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156752963",
+			"tags": [
+				"청년",
+				"AI",
+				"취업연계"
+			],
+			"checkedAt": "2026-12-23",
+			"subs": [
+				"국비 구직자"
+			]
+		},
+		{
+			"title": "코디세이 AI 올인원 과정",
+			"provider": "이노베이션아카데미(과학기술정보통신부, 서울시)",
+			"summary": "강의, 교재, 학비 없이 동료학습과 프로젝트로 AI와 SW를 배우는 과정입니다. 기준을 충족하면 월 100만 원의 장학금을 지급합니다.",
+			"target": "2007년 3월 30일 이전 출생자 또는 고졸 이상(2026년 1기 기준)",
+			"cost": "무료",
+			"note": "2026년 모집은 끝났고 2027년 일정은 확인하지 못했습니다. 학비 없음 문구는 2025년 보도자료 기준입니다.",
+			"url": "https://codyssey.kr",
+			"tags": [
+				"AI",
+				"SW",
+				"장학금"
+			],
+			"checkedAt": "2026-12-23",
+			"subs": [
+				"국비 구직자"
+			]
+		},
+		{
+			"title": "차세대 보안리더 양성 BoB",
+			"provider": "과학기술정보통신부, 한국인터넷진흥원(KISA)",
+			"summary": "보안 전문가 멘토링과 프로젝트로 최고급 정보보호 인재를 기르는 과정입니다. 15기는 2026년 7월부터 2027년 2월까지 진행합니다.",
+			"target": "대한민국 국적의 만 15세 이상 학생, 비재직자(15기 기준)",
+			"cost": "본인 부담 안내 없음",
+			"note": "15기 모집은 끝났고 다음 일정은 확인하지 못했습니다.",
+			"url": "https://www.kisa.or.kr/401/form?postSeq=3643",
+			"tags": [
+				"보안",
+				"멘토링",
+				"비재직"
+			],
+			"checkedAt": "2026-12-23",
+			"subs": [
+				"국비 구직자"
+			]
+		},
+		{
+			"title": "화이트햇 스쿨",
+			"provider": "과학기술정보통신부, 한국인터넷진흥원(KISA)",
+			"summary": "온오프라인 교육과 과제형 프로젝트, 멘토링으로 중급 정보보호 전문가를 기르는 과정입니다.",
+			"target": "대한민국 국적의 만 15세 이상 만 26세 이하 학생, 비재직자(4기 기준)",
+			"cost": "본인 부담 안내 없음",
+			"note": "4기 모집은 끝났고 다음 일정은 확인하지 못했습니다.",
+			"url": "https://www.kisa.or.kr/401/form?postSeq=3642",
+			"tags": [
+				"보안",
+				"청년",
+				"비재직"
+			],
+			"checkedAt": "2026-12-23",
+			"subs": [
+				"국비 구직자"
+			]
+		},
+		{
+			"title": "K-Shield 주니어 기초 (온라인 7차)",
+			"provider": "한국인터넷진흥원(KISA)",
+			"summary": "정보보호개론, 네트워크, 운영체제 기초를 온라인으로 배우는 입문 과정입니다. 수료하면 17기 선발에서 가산점을 받습니다.",
+			"target": "사이버보안 분야 입문을 희망하는 만 19~34세 청년",
+			"applyStart": "2026-11-01",
+			"applyBy": "2026-12-27",
+			"cost": "무료",
+			"note": "이번 회차 접수는 2026년 12월 27일에 끝납니다. 교육은 12월 29일까지이므로 남은 수강 기간이 짧습니다.",
+			"url": "https://academy.kisa.or.kr/edu/apply/applyEduDetail.do?APPLY=04&SQ=10439",
+			"tags": [
+				"보안",
+				"온라인",
+				"청년"
+			],
+			"checkedAt": "2026-12-23",
+			"subs": [
+				"국비 구직자"
+			]
+		},
+		{
+			"title": "K-뉴딜 아카데미",
+			"provider": "고용노동부",
+			"summary": "대기업 등이 설계한 직무훈련과 멘토링에 미취업 청년이 참여하는 사업입니다. AI와 반도체 외에 여러 분야가 있으며 훈련수당을 지급합니다.",
+			"target": "미취업 청년(재학생 등 일부 제외)",
+			"cost": "일부 자기부담",
+			"note": "훈련비 지원 범위는 전액 또는 일부로 과정마다 다릅니다. 개발 분야가 아닌 과정도 있으며 2027년 모집 일정은 확인하지 못했습니다.",
+			"url": "https://moelyouth.work24.go.kr/",
+			"tags": [
+				"청년",
+				"AI",
+				"훈련수당"
+			],
+			"checkedAt": "2026-12-23",
+			"subs": [
+				"국비 구직자"
+			]
 		}
 	],
 	"events": [
@@ -697,6 +936,248 @@ export const DATA = {
 				"다시 보기"
 			],
 			"checkedAt": "2026-12-22"
+		},
+		{
+			"title": "월간 해커톤: HUMAN IN THE LOOP",
+			"provider": "데이콘",
+			"summary": "AI를 활용해 대회 서비스와 대회 운영을 개선하는 아이디어를 기획부터 프로토타입까지 만드는 해커톤입니다.",
+			"kind": "upcoming",
+			"startDate": "2026-12-02",
+			"endDate": "2027-01-29",
+			"applyBy": "2027-01-04",
+			"place": "온라인",
+			"cost": "참가비 안내 없음",
+			"note": "1인 팀만 참가합니다. 총상금 100만 원. 접수 마감은 2027년 1월 4일 오전 10시입니다.",
+			"url": "https://daker.ai/public/hackathons/dacon-human-in-the-loop-2026",
+			"tags": [
+				"해커톤",
+				"AI",
+				"바이브코딩"
+			],
+			"checkedAt": "2026-12-23",
+			"subs": [
+				"해커톤"
+			]
+		},
+		{
+			"title": "AI Co-Scientist Challenge Korea 2027 (AI 연구동료 경진대회)",
+			"provider": "과학기술정보통신부",
+			"summary": "AI로 지정 과학 문제를 풀거나(트랙1) 연구용 AI 에이전트를 개발하는(트랙2) 경진대회입니다.",
+			"kind": "upcoming",
+			"startDate": "2026-12-11",
+			"endDate": "2027-03-05",
+			"applyBy": "2027-01-07",
+			"place": "온라인",
+			"cost": "참가비 안내 없음",
+			"note": "접수 마감은 2027년 1월 7일 18시입니다. 트랙1은 팀 대표 자격 제한이 있습니다. 총상금 3,200만 원(트랙1 1,200만 원, 트랙2 2,000만 원). 트랙2는 접수 페이지가 따로 있습니다.",
+			"url": "https://aifactory.space/ko/competitions/9332",
+			"tags": [
+				"AI",
+				"과학",
+				"에이전트"
+			],
+			"checkedAt": "2026-12-23",
+			"subs": [
+				"공모전"
+			]
+		},
+		{
+			"title": "제3회 컴투스 글로벌 게임개발 공모전 '컴:온'",
+			"provider": "컴투스",
+			"summary": "모바일, PC, 웹 기반의 창작 게임을 일반 부문과 AI 부문으로 나눠 뽑는 공모전입니다.",
+			"kind": "upcoming",
+			"startDate": null,
+			"endDate": null,
+			"applyBy": "2027-02-25",
+			"place": "온라인 접수",
+			"cost": "참가비 안내 없음",
+			"note": "만 14세 이상 개인 또는 10인 이내 팀. 총상금 4,000만 원. 접수는 PC에서만 합니다.",
+			"url": "https://contest.com2us.com/",
+			"tags": [
+				"게임",
+				"AI",
+				"공모전"
+			],
+			"checkedAt": "2026-12-23",
+			"subs": [
+				"공모전"
+			]
+		},
+		{
+			"title": "AICD Global Hackathon 2027: App + Agent (한국 예선)",
+			"provider": "AI Community Days",
+			"summary": "앱과 그 앱의 AI 에이전트를 만들어 온라인으로 시연하는 국제 해커톤의 한국 예선입니다.",
+			"kind": "upcoming",
+			"startDate": "2027-02-08",
+			"endDate": "2027-02-21",
+			"applyBy": "2027-01-05",
+			"place": "온라인",
+			"cost": "무료",
+			"note": "2~5인 팀이며 발표 언어는 영어입니다. 학생과 직장인 누구나 참가합니다. 접수 마감은 2027년 1월 5일(UTC 기준 표기일 수 있어 한국 시간 마감 시각은 확인이 필요합니다).",
+			"url": "https://aicommunitydays.ai/hackathon/south-korea",
+			"tags": [
+				"해커톤",
+				"AI",
+				"국제"
+			],
+			"checkedAt": "2026-12-23",
+			"subs": [
+				"해커톤"
+			]
+		},
+		{
+			"title": "Speed Demon II: Golden Gate Grand Prix",
+			"provider": "Hackathon Raptors",
+			"summary": "AI 에이전트를 활용해 느린 언어의 실행 속도를 높이는 48시간 온라인 해커톤입니다.",
+			"kind": "upcoming",
+			"startDate": "2027-01-30",
+			"endDate": "2027-01-31",
+			"applyBy": "2027-01-29",
+			"place": "온라인",
+			"cost": "무료",
+			"note": "만 18세 이상, 1~4명 팀. 등록 양식과 규칙은 영어입니다. 접수 마감은 2027년 1월 29일 23:59(한국 시간)입니다. 상금 표기 금액에는 보너스가 함께 들어 있으므로 규칙에서 현금 상금을 확인해야 합니다.",
+			"url": "https://speeddemon.dev/2027/kr/",
+			"tags": [
+				"해커톤",
+				"AI 에이전트",
+				"성능"
+			],
+			"checkedAt": "2026-12-23",
+			"subs": [
+				"해커톤"
+			]
+		},
+		{
+			"title": "제1회 키움증권 AI 트레이딩 에이전트 해커톤",
+			"provider": "키움증권",
+			"summary": "키움 REST API로 스스로 매매하는 AI 에이전트를 만드는 해커톤입니다.",
+			"kind": "upcoming",
+			"startDate": "2027-02-13",
+			"endDate": "2027-02-14",
+			"applyBy": "2027-01-22",
+			"place": "서류 온라인, 본선 장소 미확인",
+			"cost": "참가비 안내 없음",
+			"note": "국내 대학(원) 재학생과 휴학생만 참가합니다. 총상금 1,000만 원. 본선 진출 시 키움증권 계정이 필요합니다.",
+			"url": "https://openapi.kiwoom.com/m/hackathon/hackathonIntro",
+			"tags": [
+				"해커톤",
+				"AI 에이전트",
+				"금융"
+			],
+			"checkedAt": "2026-12-23",
+			"subs": [
+				"해커톤"
+			]
+		},
+		{
+			"title": "DEEPX NPU Physical AI Challenge 2027",
+			"provider": "딥엑스",
+			"summary": "AI 반도체(NPU)로 실제 기기에서 작동하는 AI를 만드는 경진대회이며 본선 팀에는 개발키트를 줍니다.",
+			"kind": "upcoming",
+			"startDate": "2027-01-22",
+			"endDate": "2027-03-18",
+			"applyBy": "2027-01-08",
+			"place": "온라인 접수, 현장 심사 장소 미확인",
+			"cost": "참가비 안내 없음",
+			"note": "국내외 대학(원)생 대상. 총상금 4,000만 원. 접수는 2026년 12월 28일부터 2027년 1월 8일 18시까지입니다.",
+			"url": "https://challenge.deepx.ai/",
+			"tags": [
+				"AI",
+				"임베디드",
+				"NPU"
+			],
+			"checkedAt": "2026-12-23",
+			"subs": [
+				"공모전"
+			]
+		},
+		{
+			"title": "범정부 공공데이터·AI 활용 창업경진대회",
+			"provider": "행정안전부",
+			"summary": "공공데이터와 AI를 활용한 아이디어 기획 또는 제품과 서비스 개발을 겨루는 창업경진대회입니다.",
+			"kind": "recurring",
+			"startDate": null,
+			"endDate": null,
+			"applyBy": null,
+			"place": "기관별 예선",
+			"cost": "참가비 안내 없음",
+			"note": "다음 회차 일정은 아직 확인되지 않았습니다. 기관별 예선을 거쳐 통합본선에 갑니다.",
+			"url": "https://www.data.go.kr/suc/startup.do",
+			"tags": [
+				"공공데이터",
+				"AI",
+				"창업"
+			],
+			"checkedAt": "2026-12-23",
+			"subs": [
+				"공모전"
+			]
+		},
+		{
+			"title": "빅콘테스트",
+			"provider": "과학기술정보통신부, 한국정보통신진흥협회",
+			"summary": "기업 데이터를 바탕으로 문제를 푸는 AI와 빅데이터 경진대회입니다.",
+			"kind": "recurring",
+			"startDate": null,
+			"endDate": null,
+			"applyBy": null,
+			"place": "미정",
+			"cost": "참가비 안내 없음",
+			"note": "2026년 제14회는 끝났고 다음 일정은 아직 없습니다. 2026년 대상은 대학(원)생과 일반인, 최대 4명 팀이었습니다.",
+			"url": "https://www.bigcontest.or.kr",
+			"tags": [
+				"데이터",
+				"AI",
+				"공모전"
+			],
+			"checkedAt": "2026-12-23",
+			"subs": [
+				"공모전"
+			]
+		},
+		{
+			"title": "데이콘 대회 목록",
+			"provider": "데이콘",
+			"summary": "AI와 데이터 경진대회를 모아 보고 참가할 수 있는 플랫폼입니다.",
+			"kind": "directory",
+			"startDate": null,
+			"endDate": null,
+			"applyBy": null,
+			"place": "온라인",
+			"cost": "대회마다 다름",
+			"note": "대회마다 참가 자격과 마감이 다릅니다.",
+			"url": "https://dacon.io/competitions",
+			"tags": [
+				"데이터",
+				"AI",
+				"대회 모음"
+			],
+			"checkedAt": "2026-12-23",
+			"subs": [
+				"공모전"
+			]
+		},
+		{
+			"title": "DAKER 해커톤",
+			"provider": "데이콘",
+			"summary": "AI 바이브코딩 해커톤을 모아 보고 참가하는 플랫폼입니다.",
+			"kind": "directory",
+			"startDate": null,
+			"endDate": null,
+			"applyBy": null,
+			"place": "온라인",
+			"cost": "대회마다 다름",
+			"note": "대회마다 참가 자격과 마감이 다릅니다.",
+			"url": "https://daker.ai/public/hackathons",
+			"tags": [
+				"해커톤",
+				"바이브코딩",
+				"대회 모음"
+			],
+			"checkedAt": "2026-12-23",
+			"subs": [
+				"해커톤"
+			]
 		}
 	],
 	"learning": [
@@ -1179,6 +1660,756 @@ export const DATA = {
 				"문제 풀이"
 			],
 			"checkedAt": "2026-12-22"
+		},
+		{
+			"title": "EE415 Operating Systems (2025년 가을)",
+			"provider": "KAIST 원유집 교수",
+			"summary": "OSTEP 교재를 바탕으로 프로세스, 메모리, 파일 시스템을 다루고 Pintos 실습을 하는 학부 운영체제 과목입니다. 공식 강의 유튜브 채널이 연결되어 있습니다.",
+			"field": "운영체제",
+			"language": "영어",
+			"level": "중급",
+			"cost": "무료",
+			"note": "채널의 영상에는 2022년과 2024년에 올린 것이 섞여 있습니다. 2025년 학기 강의 녹화는 아닙니다. C/C++와 자료구조 선수 지식이 필요합니다.",
+			"url": "https://oslab.kaist.ac.kr/ee415_2025_fall/",
+			"tags": [
+				"운영체제",
+				"Pintos",
+				"KAIST"
+			],
+			"checkedAt": "2026-12-23",
+			"subs": [
+				"대학 강의"
+			]
+		},
+		{
+			"title": "CS431 Concurrent Programming",
+			"provider": "KAIST 강지훈 교수",
+			"summary": "Rust로 잠금 기반 및 무잠금 동시성 자료구조를 배우는 과목입니다. 저장소와 공식 연구실 유튜브 재생목록이 공개되어 있습니다.",
+			"field": "동시성 프로그래밍",
+			"language": "영어",
+			"level": "고급",
+			"cost": "무료",
+			"note": "저장소 안내의 수업 시간과 과제 서버는 KAIST 수강생용입니다. 저장소에 적힌 학기는 2024년 봄이며, 재생목록에는 2020년에 올린 강의 영상(CS492C 표기 포함)이 있습니다.",
+			"url": "https://github.com/kaist-cp/cs431",
+			"tags": [
+				"동시성",
+				"Rust",
+				"KAIST"
+			],
+			"checkedAt": "2026-12-23",
+			"subs": [
+				"대학 강의"
+			]
+		},
+		{
+			"title": "CS492(D) Diffusion Models and Their Applications (2024년 가을)",
+			"provider": "KAIST 성민혁 교수",
+			"summary": "확산 모델의 원리와 응용을 다루는 과목으로 강의 영상, 슬라이드, 프로그래밍 과제를 공개합니다.",
+			"field": "AI",
+			"language": "영어",
+			"level": "고급",
+			"cost": "무료",
+			"note": "딥러닝 기초와 PyTorch 경험이 필요합니다. 과제 제출과 채점은 수강생 대상입니다.",
+			"url": "https://mhsung.github.io/kaist-cs492d-fall-2024/",
+			"tags": [
+				"AI",
+				"확산 모델",
+				"KAIST"
+			],
+			"checkedAt": "2026-12-23",
+			"subs": [
+				"대학 강의"
+			]
+		},
+		{
+			"title": "CS479 Machine Learning for 3D Data (2025년 봄)",
+			"provider": "KAIST 성민혁 교수",
+			"summary": "점군, 메시, 신경망 렌더링 등 3차원 데이터를 위한 기계학습을 다루며 강의 영상과 과제 자료를 공개합니다.",
+			"field": "AI",
+			"language": "영어",
+			"level": "고급",
+			"cost": "무료",
+			"note": "딥러닝 기초와 PyTorch 경험이 필요합니다.",
+			"url": "https://mhsung.github.io/kaist-cs479-spring-2025/",
+			"tags": [
+				"AI",
+				"3D",
+				"KAIST"
+			],
+			"checkedAt": "2026-12-23",
+			"subs": [
+				"대학 강의"
+			]
+		},
+		{
+			"title": "Machine Learning for Visual Understanding (온라인 공개판)",
+			"provider": "서울대학교 데이터사이언스대학원 이준석 교수",
+			"summary": "신경망 기초부터 CNN, 트랜스포머, 영상 분석까지 다루며 한국어와 영어 강의 영상, 강의 노트를 공개합니다.",
+			"field": "컴퓨터 비전",
+			"language": "한국어, 영어판 영상 별도",
+			"level": "중급",
+			"cost": "무료",
+			"note": "2021년판 녹화입니다. 페이지에 학기 중에는 영상이 비공개가 될 수 있다고 적혀 있습니다. 2026-12-23에는 영상이 재생 가능 상태였습니다.",
+			"url": "https://vip.snu.ac.kr/viplab/courses/mlvu_online_2021/index.html",
+			"tags": [
+				"AI",
+				"컴퓨터 비전",
+				"서울대"
+			],
+			"checkedAt": "2026-12-23",
+			"subs": [
+				"대학 강의"
+			]
+		},
+		{
+			"title": "Representation Learning (2025년 봄)",
+			"provider": "서울대학교 이원종 교수 연구실",
+			"summary": "일반화, 최적화, 신경망 구조, 표현 학습 등 딥러닝의 이론적 주제를 다루는 대학원 강의의 영상과 슬라이드를 공개합니다.",
+			"field": "AI",
+			"language": "한국어",
+			"level": "고급",
+			"cost": "무료",
+			"note": "대학원 과목이라 기계학습 기초가 있어야 따라가기 쉽습니다.",
+			"url": "https://drl.snu.ac.kr/lectures/representation-learning-spring-2025",
+			"tags": [
+				"AI",
+				"딥러닝",
+				"서울대"
+			],
+			"checkedAt": "2026-12-23",
+			"subs": [
+				"대학 강의"
+			]
+		},
+		{
+			"title": "다변량 데이터 분석 (Multivariate Data Analysis)",
+			"provider": "고려대학교 Pilsung Kang 교수(강의 당시)",
+			"summary": "회귀, 로지스틱 회귀, 차원 축소 등 데이터 분석 방법을 강의 슬라이드와 한국어 영상으로 배웁니다.",
+			"field": "데이터",
+			"language": "한국어",
+			"level": "중급",
+			"cost": "무료",
+			"note": "영상은 DSBA 연구실 공식 유튜브 채널(현재 채널 이름은 서울대학교 산업공학과)에 있습니다. 실습은 R을 씁니다. 저장소의 과제와 마감일은 지난 학기용입니다.",
+			"url": "https://github.com/pilsung-kang/multivariate-data-analysis",
+			"tags": [
+				"데이터 분석",
+				"통계",
+				"고려대"
+			],
+			"checkedAt": "2026-12-23",
+			"subs": [
+				"대학 강의"
+			]
+		},
+		{
+			"title": "Business Analytics (IME654)",
+			"provider": "고려대학교 Pilsung Kang 교수(강의 당시)",
+			"summary": "차원 축소, 커널 방법, 이상 탐지, 앙상블 등 기계학습 기법을 강의 노트와 유튜브 영상으로 다룹니다.",
+			"field": "데이터",
+			"language": "한국어",
+			"level": "고급",
+			"cost": "무료",
+			"note": "대학원 과목입니다. 영상은 DSBA 연구실 공식 유튜브 채널에 있습니다. 저장소의 공지와 과제는 지난 학기용입니다.",
+			"url": "https://github.com/pilsung-kang/Business-Analytics-IME654-",
+			"tags": [
+				"데이터 분석",
+				"머신러닝",
+				"고려대"
+			],
+			"checkedAt": "2026-12-23",
+			"subs": [
+				"대학 강의"
+			]
+		},
+		{
+			"title": "비정형 데이터 분석 (Text Analytics)",
+			"provider": "고려대학교 Pilsung Kang 교수(강의 당시)",
+			"summary": "텍스트 전처리, 표현, 분류, 언어 모델 등 텍스트 분석을 강의 슬라이드와 영상으로 배웁니다.",
+			"field": "자연어 처리",
+			"language": "한국어",
+			"level": "중급",
+			"cost": "무료",
+			"note": "2021년 봄 자료까지 있습니다. 최신 LLM 내용은 따로 보셔야 합니다.",
+			"url": "https://github.com/pilsung-kang/text-analytics",
+			"tags": [
+				"AI",
+				"자연어 처리",
+				"고려대"
+			],
+			"checkedAt": "2026-12-23",
+			"subs": [
+				"대학 강의"
+			]
+		},
+		{
+			"title": "6.006 Introduction to Algorithms (2020년 봄)",
+			"provider": "MIT, Erik Demaine, Jason Ku, Justin Solomon 교수진",
+			"summary": "자료구조와 알고리즘 설계를 강의 영상, 노트, 문제와 풀이로 배우는 학부 과목입니다.",
+			"field": "알고리즘",
+			"language": "영어",
+			"level": "중급",
+			"cost": "무료",
+			"note": "파이썬과 이산수학 기초가 필요합니다.",
+			"url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/",
+			"tags": [
+				"알고리즘",
+				"자료구조",
+				"MIT"
+			],
+			"checkedAt": "2026-12-23",
+			"subs": [
+				"대학 강의"
+			]
+		},
+		{
+			"title": "6.100L Introduction to CS and Programming using Python (2022년 가을)",
+			"provider": "MIT, Ana Bell",
+			"summary": "프로그래밍 경험이 거의 없는 사람을 대상으로 파이썬과 계산적 사고를 가르치는 과목입니다.",
+			"field": "프로그래밍",
+			"language": "영어",
+			"level": "입문",
+			"cost": "무료",
+			"note": "",
+			"url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/",
+			"tags": [
+				"파이썬",
+				"입문",
+				"MIT"
+			],
+			"checkedAt": "2026-12-23",
+			"subs": [
+				"대학 강의"
+			]
+		},
+		{
+			"title": "6.858 Computer Systems Security (2014년 가을)",
+			"provider": "MIT OpenCourseWare",
+			"summary": "위협 모델, 공격 기법, 운영체제와 웹 보안 등 안전한 시스템 설계를 다룹니다.",
+			"field": "보안",
+			"language": "영어",
+			"level": "고급",
+			"cost": "무료",
+			"note": "2014년 강의라 최신 공격 사례는 빠져 있습니다.",
+			"url": "https://ocw.mit.edu/courses/6-858-computer-systems-security-fall-2014/",
+			"tags": [
+				"보안",
+				"시스템",
+				"MIT"
+			],
+			"checkedAt": "2026-12-23",
+			"subs": [
+				"대학 강의"
+			]
+		},
+		{
+			"title": "The Missing Semester of Your CS Education (2026)",
+			"provider": "MIT, Anish, Jon, Jose",
+			"summary": "셸, 편집기, Git, 디버깅, AI 코딩 도구 등 학교에서 잘 가르치지 않는 개발 도구 사용법을 배웁니다.",
+			"field": "개발 도구",
+			"language": "영어, 한국어 번역 페이지 있음",
+			"level": "입문부터 중급",
+			"cost": "무료",
+			"note": "번역 페이지는 원문보다 내용이 늦을 수 있습니다.",
+			"url": "https://missing.csail.mit.edu/",
+			"tags": [
+				"개발 도구",
+				"Git",
+				"MIT"
+			],
+			"checkedAt": "2026-12-23",
+			"subs": [
+				"대학 강의"
+			]
+		},
+		{
+			"title": "6.5840 Distributed Systems (2026년 봄)",
+			"provider": "MIT",
+			"summary": "MapReduce, Raft, 분산 트랜잭션 등을 논문 읽기와 Go 실습으로 배우는 대학원 과목의 일정, 노트, 실습 자료를 공개합니다.",
+			"field": "분산 시스템",
+			"language": "영어",
+			"level": "고급",
+			"cost": "무료",
+			"note": "이번 학기 일정 페이지에서 강의 영상 링크는 확인하지 못했습니다. 컴퓨터 시스템 선수 지식이 필요합니다.",
+			"url": "https://pdos.csail.mit.edu/6.824/schedule.html",
+			"tags": [
+				"분산 시스템",
+				"Go",
+				"MIT"
+			],
+			"checkedAt": "2026-12-23",
+			"subs": [
+				"대학 강의"
+			]
+		},
+		{
+			"title": "CS231n Deep Learning for Computer Vision",
+			"provider": "Stanford, Fei-Fei Li, Ehsan Adeli 외",
+			"summary": "이미지 분류부터 생성 모델까지 컴퓨터 비전 딥러닝을 노트와 과제로 배웁니다. 이전 학기 강의 영상은 유튜브에 있습니다.",
+			"field": "컴퓨터 비전",
+			"language": "영어",
+			"level": "중급",
+			"cost": "무료",
+			"note": "2026년 봄 영상은 수강생 전용입니다. 공개 영상은 이전 학기 것입니다.",
+			"url": "https://cs231n.stanford.edu/",
+			"tags": [
+				"AI",
+				"컴퓨터 비전",
+				"Stanford"
+			],
+			"checkedAt": "2026-12-23",
+			"subs": [
+				"대학 강의"
+			]
+		},
+		{
+			"title": "CS224N Natural Language Processing with Deep Learning",
+			"provider": "Stanford, Diyi Yang, Yejin Choi 교수",
+			"summary": "딥러닝 기반 자연어 처리와 LLM을 강의 자료와 과제로 배웁니다. 2024년 강의 영상이 유튜브에 공개되어 있습니다.",
+			"field": "자연어 처리",
+			"language": "영어",
+			"level": "중급",
+			"cost": "무료",
+			"note": "최신 학기 영상은 수강생 전용입니다. 같은 이름의 전문 과정(XCS224N)은 유료입니다.",
+			"url": "https://web.stanford.edu/class/cs224n/",
+			"tags": [
+				"AI",
+				"자연어 처리",
+				"Stanford"
+			],
+			"checkedAt": "2026-12-23",
+			"subs": [
+				"대학 강의"
+			]
+		},
+		{
+			"title": "CS 61B Data Structures (2026년 봄)",
+			"provider": "UC Berkeley, Josh Hug, Kay Ousterhout",
+			"summary": "Java로 자료구조와 알고리즘을 배우며 슬라이드, 강의 영상, 토론 문제를 공개합니다.",
+			"field": "자료구조",
+			"language": "영어",
+			"level": "초급부터 중급",
+			"cost": "무료",
+			"note": "자동 채점과 질문 게시판은 수강생용일 수 있습니다. Java를 처음 쓰면 첫 주 자료부터 보세요.",
+			"url": "https://sp26.datastructur.es/",
+			"tags": [
+				"자료구조",
+				"Java",
+				"Berkeley"
+			],
+			"checkedAt": "2026-12-23",
+			"subs": [
+				"대학 강의"
+			]
+		},
+		{
+			"title": "생활코딩 WEB2 JavaScript",
+			"provider": "생활코딩",
+			"summary": "HTML을 익힌 사람이 JavaScript로 웹페이지를 움직이는 방법을 배우는 강좌입니다.",
+			"field": "JavaScript",
+			"language": "한국어",
+			"level": "입문",
+			"cost": "무료",
+			"note": "웹으로 읽고 영상으로 봅니다. 라이선스는 CC BY입니다.",
+			"url": "https://opentutorials.org/course/3085",
+			"tags": [
+				"JavaScript",
+				"웹",
+				"입문"
+			],
+			"checkedAt": "2026-12-23",
+			"subs": [
+				"학습 사이트"
+			]
+		},
+		{
+			"title": "web.dev HTML 알아보기",
+			"provider": "Google",
+			"summary": "HTML의 구조와 요소를 장별로 익히는 한국어 과정입니다.",
+			"field": "웹",
+			"language": "한국어",
+			"level": "입문부터 중급",
+			"cost": "무료",
+			"note": "웹으로 읽습니다. 본문은 CC BY 4.0, 코드 샘플은 Apache 2.0입니다. 마지막 업데이트가 2022-09-08로 표시되어 있습니다. 비용 문구는 따로 없고 로그인 없이 읽히는 공개 문서입니다.",
+			"url": "https://web.dev/learn/html/welcome?hl=ko",
+			"tags": [
+				"HTML",
+				"웹",
+				"접근성"
+			],
+			"checkedAt": "2026-12-23",
+			"subs": [
+				"학습 사이트"
+			]
+		},
+		{
+			"title": "Spring Guides",
+			"provider": "Spring",
+			"summary": "REST 서비스 만들기 같은 주제를 짧은 실습으로 따라 하는 공식 가이드 모음입니다.",
+			"field": "Java, Spring",
+			"language": "영어",
+			"level": "초급부터 중급",
+			"cost": "무료",
+			"note": "웹으로 읽습니다. 코드는 ASLv2, 글은 CC BY-ND입니다. 연계된 Spring Academy의 유료 여부는 확인하지 않았습니다.",
+			"url": "https://spring.io/guides",
+			"tags": [
+				"Spring",
+				"Java",
+				"백엔드"
+			],
+			"checkedAt": "2026-12-23",
+			"subs": [
+				"학습 사이트"
+			]
+		},
+		{
+			"title": "파이썬 자습서",
+			"provider": "Python Software Foundation",
+			"summary": "파이썬의 문법과 자료 구조를 차례로 설명하는 공식 문서의 한국어판입니다.",
+			"field": "Python",
+			"language": "한국어",
+			"level": "초급",
+			"cost": "무료",
+			"note": "웹으로 읽습니다. 문서는 PSF 라이선스 버전 2, 예제 코드는 Zero Clause BSD입니다. 다른 언어를 아는 사람을 대상으로 하며 처음 프로그래밍하는 사람용은 아닙니다.",
+			"url": "https://docs.python.org/ko/3/tutorial/",
+			"tags": [
+				"Python",
+				"공식 문서"
+			],
+			"checkedAt": "2026-12-23",
+			"subs": [
+				"학습 사이트"
+			]
+		},
+		{
+			"title": "Exercism",
+			"provider": "Exercism",
+			"summary": "여러 언어의 연습 문제를 풀고 자동 피드백과 멘토링을 받는 사이트입니다.",
+			"field": "프로그래밍 연습",
+			"language": "영어",
+			"level": "입문부터 중급",
+			"cost": "무료",
+			"note": "웹에서 풉니다. 가입이 필요합니다. 콘텐츠 라이선스는 확인하지 않았습니다.",
+			"url": "https://exercism.org/",
+			"tags": [
+				"코딩 연습",
+				"멘토링",
+				"비영리"
+			],
+			"checkedAt": "2026-12-23",
+			"subs": [
+				"학습 사이트"
+			]
+		},
+		{
+			"title": "USACO Guide",
+			"provider": "CP Initiative",
+			"summary": "자료 구조와 알고리즘을 단계별 로드맵과 문제로 익히는 사이트입니다.",
+			"field": "알고리즘",
+			"language": "영어",
+			"level": "초급부터 고급",
+			"cost": "무료",
+			"note": "웹으로 읽습니다. 미국 정보올림피아드 기준으로 구성되어 있습니다.",
+			"url": "https://usaco.guide/",
+			"tags": [
+				"알고리즘",
+				"자료 구조"
+			],
+			"checkedAt": "2026-12-23",
+			"subs": [
+				"학습 사이트"
+			]
+		},
+		{
+			"title": "CodingBat",
+			"provider": "Nick Parlante",
+			"summary": "Java와 Python의 짧은 문제를 브라우저에서 바로 풀어 보는 연습 사이트입니다.",
+			"field": "Java, Python",
+			"language": "영어",
+			"level": "입문",
+			"cost": "무료",
+			"note": "설치 없이 웹에서 풉니다.",
+			"url": "https://codingbat.com/about.html",
+			"tags": [
+				"Java",
+				"Python",
+				"문제 풀이"
+			],
+			"checkedAt": "2026-12-23",
+			"subs": [
+				"학습 사이트"
+			]
+		},
+		{
+			"title": "W3Schools",
+			"provider": "W3Schools",
+			"summary": "HTML, CSS, JavaScript, SQL 등을 예제를 바로 실행하며 익히는 사이트입니다.",
+			"field": "웹, SQL",
+			"language": "영어",
+			"level": "입문",
+			"cost": "무료",
+			"note": "튜토리얼은 무료입니다. PLUS 등 유료 상품이 따로 있습니다.",
+			"url": "https://www.w3schools.com/",
+			"tags": [
+				"웹",
+				"SQL",
+				"예제"
+			],
+			"checkedAt": "2026-12-23",
+			"subs": [
+				"학습 사이트"
+			]
+		},
+		{
+			"title": "Pro Git 2판 한국어판",
+			"provider": "Scott Chacon, Ben Straub / Apress",
+			"summary": "Git의 기초부터 내부 구조까지 다루는 책입니다.",
+			"field": "Git",
+			"language": "한국어",
+			"level": "입문부터 고급",
+			"cost": "무료",
+			"note": "git-scm.com에서 웹으로 읽습니다. CC BY-NC-SA 3.0입니다. 한국어판의 PDF 제공은 확인하지 않았습니다.",
+			"url": "https://git-scm.com/book/ko/v2",
+			"tags": [
+				"Git",
+				"버전 관리"
+			],
+			"checkedAt": "2026-12-23",
+			"subs": [
+				"PDF와 전자책"
+			]
+		},
+		{
+			"title": "Dive into Deep Learning 한국어판",
+			"provider": "Aston Zhang, Zachary C. Lipton, Mu Li, Alexander J. Smola",
+			"summary": "딥러닝의 원리를 실행 가능한 코드와 함께 배우는 책입니다.",
+			"field": "딥러닝",
+			"language": "한국어",
+			"level": "초급부터 고급",
+			"cost": "무료",
+			"note": "웹으로 읽거나 PDF(PyTorch판 75MB)를 받습니다. 본문은 CC BY-SA 4.0입니다. 뒤쪽 일부는 개편 중이라고 안내합니다.",
+			"url": "https://ko.d2l.ai/",
+			"tags": [
+				"딥러닝",
+				"PyTorch",
+				"AI"
+			],
+			"checkedAt": "2026-12-23",
+			"subs": [
+				"PDF와 전자책"
+			]
+		},
+		{
+			"title": "소프트웨어 개발 보안 가이드(2021.12.29)",
+			"provider": "한국인터넷진흥원",
+			"summary": "SW 개발 단계에서 보안약점을 막는 방법을 정리한 안내서입니다.",
+			"field": "보안",
+			"language": "한국어",
+			"level": "중급",
+			"cost": "무료",
+			"note": "PDF와 HWPX로 받습니다. 공공누리 출처표시 조건입니다. 2021년 12월판입니다.",
+			"url": "https://www.kisa.or.kr/2060204/form?postSeq=5",
+			"tags": [
+				"보안",
+				"시큐어코딩",
+				"KISA"
+			],
+			"checkedAt": "2026-12-23",
+			"subs": [
+				"PDF와 전자책"
+			]
+		},
+		{
+			"title": "Python 시큐어코딩 가이드(2023년 개정본)",
+			"provider": "한국인터넷진흥원",
+			"summary": "Python 코드의 보안약점과 안전한 작성 방법을 다루는 안내서입니다.",
+			"field": "보안",
+			"language": "한국어",
+			"level": "중급",
+			"cost": "무료",
+			"note": "PDF로 받습니다. 공공누리 출처표시, 상업적 이용금지, 변경금지 조건입니다.",
+			"url": "https://www.kisa.or.kr/2060204/form?postSeq=13",
+			"tags": [
+				"보안",
+				"Python",
+				"시큐어코딩"
+			],
+			"checkedAt": "2026-12-23",
+			"subs": [
+				"PDF와 전자책"
+			]
+		},
+		{
+			"title": "JavaScript 시큐어코딩 가이드(2023년 개정본)",
+			"provider": "과학기술정보통신부, 한국인터넷진흥원",
+			"summary": "JavaScript로 개발할 때 적용할 보안 코딩 방법을 다루는 안내서입니다.",
+			"field": "보안",
+			"language": "한국어",
+			"level": "중급",
+			"cost": "무료",
+			"note": "PDF로 받습니다. 영리 목적 활용은 안 되고 인용할 때 출처를 밝혀야 합니다.",
+			"url": "https://www.boho.or.kr/kr/bbs/view.do?bbsId=B0000127&menuNo=205021&nttId=71003",
+			"tags": [
+				"보안",
+				"JavaScript",
+				"시큐어코딩"
+			],
+			"checkedAt": "2026-12-23",
+			"subs": [
+				"PDF와 전자책"
+			]
+		},
+		{
+			"title": "The Rust Programming Language 한국어판",
+			"provider": "Rust 팀, 한국어 번역 rust-kr",
+			"summary": "Rust의 소유권 등 핵심 개념을 처음부터 설명하는 공식 입문서의 번역본입니다.",
+			"field": "Rust",
+			"language": "한국어",
+			"level": "초급부터 중급",
+			"cost": "무료",
+			"note": "웹으로 읽습니다. 원작자의 동의로 번역했다고 밝히고 있습니다. 번역 저장소는 Apache-2.0과 MIT 라이선스를 표시합니다.",
+			"url": "https://doc.rust-kr.org/",
+			"tags": [
+				"Rust",
+				"시스템 프로그래밍"
+			],
+			"checkedAt": "2026-12-23",
+			"subs": [
+				"PDF와 전자책"
+			]
+		},
+		{
+			"title": "Think Python 3판",
+			"provider": "Allen B. Downey",
+			"summary": "프로그래밍이 처음인 사람을 위한 파이썬 입문서입니다.",
+			"field": "Python",
+			"language": "영어",
+			"level": "입문",
+			"cost": "무료",
+			"note": "웹으로 읽고 노트북으로 실습합니다. CC BY-NC-SA 4.0입니다.",
+			"url": "https://allendowney.github.io/ThinkPython/",
+			"tags": [
+				"Python",
+				"입문서"
+			],
+			"checkedAt": "2026-12-23",
+			"subs": [
+				"PDF와 전자책"
+			]
+		},
+		{
+			"title": "Eloquent JavaScript 4판",
+			"provider": "Marijn Haverbeke",
+			"summary": "JavaScript와 프로그래밍의 기초를 연습 문제와 함께 다루는 책입니다.",
+			"field": "JavaScript",
+			"language": "영어",
+			"level": "입문부터 중급",
+			"cost": "무료",
+			"note": "웹으로 읽거나 PDF, EPUB으로 받습니다. CC BY-NC이며 코드는 MIT로도 볼 수 있습니다.",
+			"url": "https://eloquentjavascript.net/",
+			"tags": [
+				"JavaScript",
+				"웹"
+			],
+			"checkedAt": "2026-12-23",
+			"subs": [
+				"PDF와 전자책"
+			]
+		},
+		{
+			"title": "Operating Systems: Three Easy Pieces 1.10",
+			"provider": "Remzi H. Arpaci-Dusseau, Andrea C. Arpaci-Dusseau",
+			"summary": "가상화, 동시성, 영속성을 중심으로 운영체제를 설명하는 교재입니다.",
+			"field": "운영체제",
+			"language": "영어",
+			"level": "중급",
+			"cost": "무료",
+			"note": "장별 PDF를 무료로 받습니다. 한 파일로 묶은 PDF는 유료(10달러)입니다. 개방 라이선스 표시는 확인하지 못했습니다.",
+			"url": "https://pages.cs.wisc.edu/~remzi/OSTEP/",
+			"tags": [
+				"운영체제",
+				"CS 기초"
+			],
+			"checkedAt": "2026-12-23",
+			"subs": [
+				"PDF와 전자책"
+			]
+		},
+		{
+			"title": "Structure and Interpretation of Computer Programs",
+			"provider": "Harold Abelson, Gerald Jay Sussman, Julie Sussman / MIT Press",
+			"summary": "Scheme으로 추상화와 프로그램 설계의 원리를 배우는 고전 교재입니다.",
+			"field": "컴퓨터 과학",
+			"language": "영어",
+			"level": "중급부터 고급",
+			"cost": "무료",
+			"note": "출판사 사이트에서 웹으로 읽습니다. CC BY-SA 4.0입니다. PDF 제공은 확인하지 않았습니다.",
+			"url": "https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/index.html",
+			"tags": [
+				"CS 기초",
+				"프로그램 설계"
+			],
+			"checkedAt": "2026-12-23",
+			"subs": [
+				"PDF와 전자책"
+			]
+		},
+		{
+			"title": "Automate the Boring Stuff with Python",
+			"provider": "Al Sweigart",
+			"summary": "파일, 엑셀, 웹 작업을 파이썬으로 자동화하는 방법을 다루는 책입니다.",
+			"field": "Python, 업무 자동화",
+			"language": "영어",
+			"level": "입문",
+			"cost": "무료",
+			"note": "웹으로 무료로 읽습니다. 저자 사이트는 Creative Commons 라이선스라고 안내합니다. 출판사 구매본과 영상 강좌는 별도입니다.",
+			"url": "https://automatetheboringstuff.com/",
+			"tags": [
+				"Python",
+				"자동화"
+			],
+			"checkedAt": "2026-12-23",
+			"subs": [
+				"PDF와 전자책"
+			]
+		},
+		{
+			"title": "Site Reliability Engineering",
+			"provider": "Google / O'Reilly Media",
+			"summary": "Google이 서비스를 안정적으로 운영하는 원칙과 방법을 정리한 책입니다.",
+			"field": "운영, SRE",
+			"language": "영어",
+			"level": "중급부터 고급",
+			"cost": "무료",
+			"note": "웹으로 읽습니다. CC BY-NC-ND 4.0입니다.",
+			"url": "https://sre.google/sre-book/table-of-contents/",
+			"tags": [
+				"SRE",
+				"DevOps",
+				"운영"
+			],
+			"checkedAt": "2026-12-23",
+			"subs": [
+				"PDF와 전자책"
+			]
+		},
+		{
+			"title": "Competitive Programmer's Handbook",
+			"provider": "Antti Laaksonen",
+			"summary": "알고리즘 문제 풀이에 필요한 기법을 정리한 전자책입니다.",
+			"field": "알고리즘",
+			"language": "영어",
+			"level": "초급부터 고급",
+			"cost": "무료",
+			"note": "PDF로 받습니다. 개방 라이선스 이름은 배포 페이지에서 확인하지 못했습니다.",
+			"url": "https://cses.fi/book/index.php",
+			"tags": [
+				"알고리즘",
+				"문제 풀이"
+			],
+			"checkedAt": "2026-12-23",
+			"subs": [
+				"PDF와 전자책"
+			]
 		}
 	],
 	"certificates": [
@@ -1564,6 +2795,876 @@ export const DATA = {
 					"examDate": "2027-11-27",
 					"examEnd": "2027-11-27"
 				}
+			]
+		},
+		{
+			"title": "SQL 개발자(SQLD)",
+			"provider": "한국데이터산업진흥원",
+			"summary": "데이터 모델링 이해와 SQL 작성 능력을 검정하는 필기 시험입니다.",
+			"kind": "국가공인 민간자격",
+			"target": "응시 자격 제한이 없습니다.",
+			"validity": "합격일부터 2년이며 보수교육 이수 후 영구 전환",
+			"rounds": [],
+			"cost": "50,000원",
+			"note": "2027년 일정은 아직 발표되지 않았습니다. 접수 시간은 첫날 10:00부터 마감일 17:59:59까지입니다.",
+			"url": "https://www.dataq.or.kr/www/sub/a_04.do",
+			"tags": [
+				"SQL",
+				"데이터베이스",
+				"개발자"
+			],
+			"checkedAt": "2026-12-23",
+			"subs": [
+				"국가공인"
+			]
+		},
+		{
+			"title": "SQL 전문가(SQLP)",
+			"provider": "한국데이터산업진흥원",
+			"summary": "SQL 고급 활용과 튜닝 능력까지 검정하는 SQL 전문가 자격입니다.",
+			"kind": "국가공인 민간자격",
+			"target": "학사 이상, 전문학사 후 실무 2년, 고졸 후 실무 4년, SQL 개발자나 데이터아키텍처 자격 보유 등 한 가지를 갖춰야 합니다.",
+			"validity": "합격일부터 2년이며 보수교육 이수 후 영구 전환",
+			"rounds": [],
+			"cost": "100,000원",
+			"note": "2027년 일정은 아직 발표되지 않았습니다. 접수 시간은 첫날 10:00부터 마감일 17:59:59까지입니다.",
+			"url": "https://www.dataq.or.kr/www/sub/a_03.do",
+			"tags": [
+				"SQL",
+				"튜닝",
+				"데이터베이스"
+			],
+			"checkedAt": "2026-12-23",
+			"subs": [
+				"국가공인"
+			]
+		},
+		{
+			"title": "데이터분석 준전문가(ADsP)",
+			"provider": "한국데이터산업진흥원",
+			"summary": "데이터 이해와 분석 기획, 데이터 분석의 기초를 검정하는 자격입니다.",
+			"kind": "국가공인 민간자격",
+			"target": "응시 자격 제한이 없습니다.",
+			"validity": "유효기간 표기 없음",
+			"rounds": [],
+			"cost": "50,000원",
+			"note": "2027년 일정은 아직 발표되지 않았습니다. 접수 시간은 첫날 10:00부터 마감일 17:59:59까지입니다.",
+			"url": "https://www.dataq.or.kr/www/sub/a_06.do",
+			"tags": [
+				"데이터분석",
+				"통계"
+			],
+			"checkedAt": "2026-12-23",
+			"subs": [
+				"국가공인"
+			]
+		},
+		{
+			"title": "데이터분석 전문가(ADP)",
+			"provider": "한국데이터산업진흥원",
+			"summary": "데이터 처리와 분석, 시각화 능력을 필기와 실기로 검정하는 전문가 자격입니다.",
+			"kind": "국가공인 민간자격",
+			"target": "학력과 실무 경력 기준을 갖추거나 데이터분석 준전문가 자격이 있어야 합니다. 실기는 필기 합격자만 응시합니다.",
+			"validity": "유효기간 표기 없음",
+			"rounds": [],
+			"cost": "필기 80,000원, 실기 70,000원",
+			"note": "2027년 일정은 아직 발표되지 않았습니다. 접수 시간은 첫날 10:00부터 마감일 17:59:59까지입니다.",
+			"url": "https://www.dataq.or.kr/www/sub/a_05.do",
+			"tags": [
+				"데이터분석",
+				"전문가"
+			],
+			"checkedAt": "2026-12-23",
+			"subs": [
+				"국가공인"
+			]
+		},
+		{
+			"title": "데이터아키텍처 준전문가(DAsP)",
+			"provider": "한국데이터산업진흥원",
+			"summary": "데이터 아키텍처와 데이터 모델링의 기본 지식을 검정하는 자격입니다. 국가공인이 아닌 등록 민간자격으로 표기돼 있습니다.",
+			"kind": "등록 민간자격",
+			"target": "응시 자격 제한이 없습니다.",
+			"validity": "유효기간 표기 없음",
+			"rounds": [],
+			"cost": "50,000원",
+			"note": "2027년 일정은 아직 발표되지 않았습니다. 접수 시간은 첫날 10:00부터 마감일 17:59:59까지입니다.",
+			"url": "https://www.dataq.or.kr/www/sub/a_02.do",
+			"tags": [
+				"데이터아키텍처",
+				"모델링"
+			],
+			"checkedAt": "2026-12-23",
+			"subs": [
+				"민간"
+			]
+		},
+		{
+			"title": "데이터아키텍처 전문가(DAP)",
+			"provider": "한국데이터산업진흥원",
+			"summary": "데이터 표준화와 모델링, 데이터베이스 설계, 품질 관리 능력을 검정하는 전문가 자격입니다.",
+			"kind": "국가공인 민간자격",
+			"target": "학력과 정보처리 실무 경력 기준이나 관련 자격 보유 기준 중 하나를 갖춰야 합니다.",
+			"validity": "합격일부터 2년이며 보수교육 이수 후 영구 전환",
+			"rounds": [],
+			"cost": "100,000원",
+			"note": "2027년 일정은 아직 발표되지 않았습니다. 접수 시간은 첫날 10:00부터 마감일 17:59:59까지입니다.",
+			"url": "https://www.dataq.or.kr/www/sub/a_01.do",
+			"tags": [
+				"데이터아키텍처",
+				"모델링",
+				"전문가"
+			],
+			"checkedAt": "2026-12-23",
+			"subs": [
+				"국가공인"
+			]
+		},
+		{
+			"title": "리눅스마스터 1급",
+			"provider": "한국정보통신진흥협회(KAIT)",
+			"summary": "리눅스 서버 운영과 네트워크 서비스 관리 능력을 1차 필기와 2차 필기 및 실기로 검정합니다.",
+			"kind": "국가공인 민간자격",
+			"target": "1차는 응시 자격 제한이 없습니다. 2차는 1차 합격자가 성적 공개일부터 2년 안에 응시합니다.",
+			"validity": "유효기간 표기 없음",
+			"rounds": [
+				{
+					"name": "1회 1차",
+					"applyStart": "2027-01-25",
+					"applyEnd": "2027-02-05",
+					"examDate": "2027-03-13",
+					"examEnd": "2027-03-13"
+				},
+				{
+					"name": "1회 2차",
+					"applyStart": "2027-04-05",
+					"applyEnd": "2027-04-16",
+					"examDate": "2027-05-08",
+					"examEnd": "2027-05-08"
+				},
+				{
+					"name": "2회 1차",
+					"applyStart": "2027-08-02",
+					"applyEnd": "2027-08-13",
+					"examDate": "2027-09-04",
+					"examEnd": "2027-09-04"
+				},
+				{
+					"name": "2회 2차",
+					"applyStart": "2027-10-04",
+					"applyEnd": "2027-10-15",
+					"examDate": "2027-11-13",
+					"examEnd": "2027-11-13"
+				}
+			],
+			"cost": "1차 55,000원, 2차 77,000원",
+			"note": "일정의 연도는 2027년 회차(2701회, 2702회) 표기를 따랐습니다. 자격증 발급 수수료는 따로 냅니다.",
+			"url": "https://www.ihd.or.kr/introducesubject1.do",
+			"tags": [
+				"리눅스",
+				"서버",
+				"국가공인"
+			],
+			"checkedAt": "2026-12-23",
+			"subs": [
+				"국가공인"
+			]
+		},
+		{
+			"title": "리눅스마스터 2급",
+			"provider": "한국정보통신진흥협회(KAIT)",
+			"summary": "리눅스 기본 명령어와 설치, 운영 관리 능력을 검정하는 자격입니다.",
+			"kind": "국가공인 민간자격",
+			"target": "1차는 응시 자격 제한이 없습니다. 2차는 1차 합격자가 성적 공개일부터 2년 안에 응시합니다.",
+			"validity": "유효기간 표기 없음",
+			"rounds": [
+				{
+					"name": "1회 1차",
+					"applyStart": "2026-12-28",
+					"applyEnd": "2027-01-08",
+					"examDate": "2027-01-30",
+					"examEnd": "2027-01-30"
+				},
+				{
+					"name": "1회 2차",
+					"applyStart": "2027-02-01",
+					"applyEnd": "2027-02-12",
+					"examDate": "2027-03-13",
+					"examEnd": "2027-03-13"
+				},
+				{
+					"name": "2회 1차",
+					"applyStart": "2027-04-05",
+					"applyEnd": "2027-04-16",
+					"examDate": "2027-05-01",
+					"examEnd": "2027-05-01"
+				},
+				{
+					"name": "2회 2차",
+					"applyStart": "2027-05-03",
+					"applyEnd": "2027-05-14",
+					"examDate": "2027-06-12",
+					"examEnd": "2027-06-12"
+				},
+				{
+					"name": "3회 1차",
+					"applyStart": "2027-07-05",
+					"applyEnd": "2027-07-16",
+					"examDate": "2027-07-31",
+					"examEnd": "2027-07-31"
+				},
+				{
+					"name": "3회 2차",
+					"applyStart": "2027-08-02",
+					"applyEnd": "2027-08-13",
+					"examDate": "2027-09-04",
+					"examEnd": "2027-09-04"
+				},
+				{
+					"name": "4회 1차",
+					"applyStart": "2027-10-04",
+					"applyEnd": "2027-10-15",
+					"examDate": "2027-10-30",
+					"examEnd": "2027-10-30"
+				},
+				{
+					"name": "4회 2차",
+					"applyStart": "2027-11-01",
+					"applyEnd": "2027-11-12",
+					"examDate": "2027-12-11",
+					"examEnd": "2027-12-11"
+				}
+			],
+			"cost": "1차 22,000원, 2차 44,000원",
+			"note": "1차는 온라인 시험입니다. 2027년 1회 1차 접수는 2026년 12월 28일에 시작합니다.",
+			"url": "https://www.ihd.or.kr/guidecert1.do",
+			"tags": [
+				"리눅스",
+				"입문",
+				"국가공인"
+			],
+			"checkedAt": "2026-12-23",
+			"subs": [
+				"국가공인"
+			]
+		},
+		{
+			"title": "네트워크관리사 2급",
+			"provider": "한국정보통신자격협회(ICQA)",
+			"summary": "네트워크 구축과 운영, 패킷 분석 등 기초 이론과 실무 능력을 필기와 실기로 검정합니다.",
+			"kind": "국가공인 민간자격",
+			"target": "필기는 응시 자격 제한이 없습니다. 실기는 필기 합격일부터 2년 이내에 응시합니다.",
+			"validity": "유효기간 표기 없음",
+			"rounds": [],
+			"cost": "필기 43,000원, 실기 78,000원",
+			"note": "2027년 일정은 아직 발표되지 않았습니다. 1급은 국가공인이 아닌 등록 민간자격입니다.",
+			"url": "https://www.icqa.or.kr/cn/page/network",
+			"tags": [
+				"네트워크",
+				"국가공인"
+			],
+			"checkedAt": "2026-12-23",
+			"subs": [
+				"국가공인"
+			]
+		},
+		{
+			"title": "정보통신기사",
+			"provider": "한국방송통신전파진흥원(KCA)",
+			"summary": "정보통신설비와 정보시스템의 설계, 시공, 감리, 운용 능력을 검정하는 기사 자격입니다.",
+			"kind": "국가기술자격",
+			"target": "기사 응시 자격이 필요합니다. 관련학과 대학 졸업(예정)자, 실무 경력 4년 등 여러 경로가 있습니다.",
+			"validity": "유효기간 표기 없음",
+			"rounds": [
+				{
+					"name": "1회 필기",
+					"applyStart": "2027-01-25",
+					"applyEnd": "2027-01-28",
+					"examDate": "2027-02-10",
+					"examEnd": "2027-03-05"
+				},
+				{
+					"name": "1회 실기",
+					"applyStart": "2027-03-15",
+					"applyEnd": "2027-03-18",
+					"examDate": "2027-04-10",
+					"examEnd": "2027-04-25"
+				},
+				{
+					"name": "2회 필기",
+					"applyStart": "2027-05-10",
+					"applyEnd": "2027-05-14",
+					"examDate": "2027-05-24",
+					"examEnd": "2027-06-14"
+				},
+				{
+					"name": "2회 실기",
+					"applyStart": "2027-06-21",
+					"applyEnd": "2027-06-24",
+					"examDate": "2027-07-24",
+					"examEnd": "2027-08-06"
+				},
+				{
+					"name": "4회 필기",
+					"applyStart": "2027-08-30",
+					"applyEnd": "2027-09-02",
+					"examDate": "2027-09-13",
+					"examEnd": "2027-10-08"
+				},
+				{
+					"name": "4회 실기",
+					"applyStart": "2027-10-18",
+					"applyEnd": "2027-10-21",
+					"examDate": "2027-11-13",
+					"examEnd": "2027-11-28"
+				}
+			],
+			"cost": "필기 19,400원, 실기 22,600원",
+			"note": "큐넷이 아니라 KCA 누리집(cq.or.kr)에서 접수합니다. 2027년 정기 1회, 2회, 4회에 시행합니다.",
+			"url": "https://www.cq.or.kr/qh_quagm01_003.do?itemCde=02",
+			"tags": [
+				"정보통신",
+				"네트워크",
+				"기사"
+			],
+			"checkedAt": "2026-12-23",
+			"subs": [
+				"국가기술"
+			]
+		},
+		{
+			"title": "사무자동화산업기사",
+			"provider": "한국산업인력공단",
+			"summary": "사무자동화 시스템과 프로그래밍, 네트워크 지식을 검정하는 산업기사 자격입니다.",
+			"kind": "국가기술자격",
+			"target": "산업기사 응시 자격이 필요합니다. 관련학과 전문대 졸업(예정)자, 실무 경력 2년 등 여러 경로가 있습니다.",
+			"validity": "유효기간 표기 없음",
+			"rounds": [
+				{
+					"name": "1회 필기",
+					"applyStart": "2027-01-18",
+					"applyEnd": "2027-01-21",
+					"examDate": "2027-02-12",
+					"examEnd": "2027-03-02"
+				},
+				{
+					"name": "1회 실기",
+					"applyStart": "2027-03-22",
+					"applyEnd": "2027-03-25",
+					"examDate": "2027-04-17",
+					"examEnd": "2027-05-04"
+				},
+				{
+					"name": "2회 필기",
+					"applyStart": "2027-04-12",
+					"applyEnd": "2027-04-15",
+					"examDate": "2027-05-07",
+					"examEnd": "2027-05-26"
+				},
+				{
+					"name": "2회 실기",
+					"applyStart": "2027-06-15",
+					"applyEnd": "2027-06-18",
+					"examDate": "2027-07-10",
+					"examEnd": "2027-07-28"
+				},
+				{
+					"name": "3회 필기",
+					"applyStart": "2027-07-20",
+					"applyEnd": "2027-07-23",
+					"examDate": "2027-08-13",
+					"examEnd": "2027-09-01"
+				},
+				{
+					"name": "3회 실기",
+					"applyStart": "2027-09-21",
+					"applyEnd": "2027-09-24",
+					"examDate": "2027-10-30",
+					"examEnd": "2027-11-19"
+				}
+			],
+			"cost": "필기 19,400원, 실기 31,000원",
+			"note": "실기는 작업형입니다. 큐넷에서 접수합니다. 필기와 실기는 따로 접수하며 첫날 10시부터 마지막 날 18시까지입니다.",
+			"url": "https://www.q-net.or.kr/crf005.do?id=crf00503&jmCd=2193",
+			"tags": [
+				"사무자동화",
+				"산업기사"
+			],
+			"checkedAt": "2026-12-23",
+			"subs": [
+				"국가기술"
+			]
+		},
+		{
+			"title": "정보관리기술사",
+			"provider": "한국산업인력공단",
+			"summary": "정보시스템의 설계와 정보의 분석, 관리에 관한 전문 지식을 필기와 면접으로 검정하는 최상위 자격입니다.",
+			"kind": "국가기술자격",
+			"target": "기술사 응시 자격이 필요합니다. 기사 취득 후 실무 4년, 실무 경력 9년 등 여러 경로가 있습니다.",
+			"validity": "유효기간 표기 없음",
+			"rounds": [
+				{
+					"name": "141회 필기",
+					"applyStart": "2027-01-05",
+					"applyEnd": "2027-01-08",
+					"examDate": "2027-01-30",
+					"examEnd": "2027-01-30"
+				},
+				{
+					"name": "141회 면접",
+					"applyStart": "2027-03-29",
+					"applyEnd": "2027-04-01",
+					"examDate": "2027-05-01",
+					"examEnd": "2027-05-14"
+				},
+				{
+					"name": "142회 필기",
+					"applyStart": "2027-04-05",
+					"applyEnd": "2027-04-08",
+					"examDate": "2027-05-22",
+					"examEnd": "2027-05-22"
+				},
+				{
+					"name": "142회 면접",
+					"applyStart": "2027-07-05",
+					"applyEnd": "2027-07-08",
+					"examDate": "2027-08-07",
+					"examEnd": "2027-08-20"
+				},
+				{
+					"name": "143회 필기",
+					"applyStart": "2027-07-12",
+					"applyEnd": "2027-07-15",
+					"examDate": "2027-08-21",
+					"examEnd": "2027-08-21"
+				},
+				{
+					"name": "143회 면접",
+					"applyStart": "2027-11-01",
+					"applyEnd": "2027-11-04",
+					"examDate": "2027-12-04",
+					"examEnd": "2027-12-17"
+				}
+			],
+			"cost": "필기 67,800원, 면접 87,100원",
+			"note": "큐넷에서 접수합니다. 면접 접수 기간은 2027년 회차 필기 합격자가 접수하는 두 번째 기간을 적었습니다. 첫 번째 기간은 이전 필기 합격자도 접수합니다.",
+			"url": "https://www.q-net.or.kr/crf005.do?id=crf00503&jmCd=0601",
+			"tags": [
+				"정보관리",
+				"기술사"
+			],
+			"checkedAt": "2026-12-23",
+			"subs": [
+				"국가기술"
+			]
+		},
+		{
+			"title": "컴퓨터시스템응용기술사",
+			"provider": "한국산업인력공단",
+			"summary": "하드웨어와 소프트웨어 시스템의 분석, 설계, 구현 능력을 검정하는 기술사 자격입니다.",
+			"kind": "국가기술자격",
+			"target": "기술사 응시 자격이 필요합니다. 기사 취득 후 실무 4년, 실무 경력 9년 등 여러 경로가 있습니다.",
+			"validity": "유효기간 표기 없음",
+			"rounds": [
+				{
+					"name": "141회 필기",
+					"applyStart": "2027-01-05",
+					"applyEnd": "2027-01-08",
+					"examDate": "2027-01-30",
+					"examEnd": "2027-01-30"
+				},
+				{
+					"name": "141회 면접",
+					"applyStart": "2027-03-29",
+					"applyEnd": "2027-04-01",
+					"examDate": "2027-05-01",
+					"examEnd": "2027-05-14"
+				},
+				{
+					"name": "143회 필기",
+					"applyStart": "2027-07-12",
+					"applyEnd": "2027-07-15",
+					"examDate": "2027-08-21",
+					"examEnd": "2027-08-21"
+				},
+				{
+					"name": "143회 면접",
+					"applyStart": "2027-11-01",
+					"applyEnd": "2027-11-04",
+					"examDate": "2027-12-04",
+					"examEnd": "2027-12-17"
+				}
+			],
+			"cost": "필기 67,800원, 면접 87,100원",
+			"note": "큐넷에서 접수합니다. 면접 접수 기간은 2027년 회차 필기 합격자가 접수하는 두 번째 기간을 적었습니다. 첫 번째 기간은 이전 필기 합격자도 접수합니다. 2027년에는 141회와 143회에 시행합니다.",
+			"url": "https://www.q-net.or.kr/crf005.do?id=crf00503&jmCd=0622",
+			"tags": [
+				"컴퓨터시스템",
+				"기술사"
+			],
+			"checkedAt": "2026-12-23",
+			"subs": [
+				"국가기술"
+			]
+		},
+		{
+			"title": "컴퓨터활용능력 1급",
+			"provider": "대한상공회의소",
+			"summary": "스프레드시트와 데이터베이스 활용 능력을 필기와 작업형 실기로 평가합니다.",
+			"kind": "국가기술자격",
+			"target": "응시 자격 제한이 없습니다. 실기는 필기 합격 후 2년 이내에 응시합니다.",
+			"validity": "유효기간 표기 없음",
+			"rounds": [],
+			"cost": "필기 20,500원, 실기 25,000원",
+			"note": "상시 시험입니다. 시험 개설 여부는 시험장 상황에 따라 다릅니다.",
+			"url": "https://license.korcham.net/co/examguide.do?mm=21",
+			"tags": [
+				"컴퓨터활용",
+				"데이터베이스",
+				"상시"
+			],
+			"checkedAt": "2026-12-23",
+			"subs": [
+				"국가기술"
+			]
+		},
+		{
+			"title": "AI-POT(AI프롬프트 활용능력)",
+			"provider": "한국생산성본부",
+			"summary": "생성형 AI에 과제에 맞는 프롬프트를 작성하는 능력을 1급과 2급으로 평가합니다. 1급에는 프롬프트를 직접 입력하는 실습형 문항이 있습니다.",
+			"kind": "등록 민간자격",
+			"target": "응시 자격 제한 없음",
+			"validity": "유효기간 표기 없음",
+			"rounds": [
+				{
+					"name": "1회",
+					"applyStart": "2026-12-03",
+					"applyEnd": "2026-12-09",
+					"examDate": "2027-01-09",
+					"examEnd": "2027-01-09"
+				},
+				{
+					"name": "2회",
+					"applyStart": "2027-02-04",
+					"applyEnd": "2027-02-10",
+					"examDate": "2027-03-13",
+					"examEnd": "2027-03-13"
+				},
+				{
+					"name": "3회",
+					"applyStart": "2027-04-01",
+					"applyEnd": "2027-04-07",
+					"examDate": "2027-05-08",
+					"examEnd": "2027-05-08"
+				},
+				{
+					"name": "4회",
+					"applyStart": "2027-06-03",
+					"applyEnd": "2027-06-09",
+					"examDate": "2027-07-10",
+					"examEnd": "2027-07-10"
+				},
+				{
+					"name": "5회",
+					"applyStart": "2027-07-29",
+					"applyEnd": "2027-08-04",
+					"examDate": "2027-09-04",
+					"examEnd": "2027-09-04"
+				},
+				{
+					"name": "6회",
+					"applyStart": "2027-10-07",
+					"applyEnd": "2027-10-13",
+					"examDate": "2027-11-13",
+					"examEnd": "2027-11-13"
+				}
+			],
+			"cost": "1급 68,000원, 2급 38,000원(부가가치세 포함, 결제대행수수료 1,000원 별도)",
+			"note": "한국어 시험입니다. 2027년에는 홀수 달에 6회 시행합니다. 1회 접수는 2026년 12월 9일에 끝났습니다.",
+			"url": "https://license.kpc.or.kr/nasec/qlfint/qlfint/selectAipot.do",
+			"tags": [
+				"AI",
+				"프롬프트",
+				"자격증"
+			],
+			"checkedAt": "2026-12-23",
+			"subs": [
+				"민간"
+			]
+		},
+		{
+			"title": "AICE Associate",
+			"provider": "KT, 한국경제신문",
+			"summary": "파이썬으로 데이터를 분석하고 전처리해 AI 모델을 만드는 능력을 실기로 평가합니다.",
+			"kind": "국가공인 민간자격",
+			"target": "응시 자격은 공식 페이지에서 확인",
+			"validity": "3년",
+			"rounds": [],
+			"cost": "80,000원(부가세 포함)",
+			"note": "한국어 시험입니다. 국가공인은 Associate 등급만 해당합니다. 2027년 시험 일정은 확인일에 아직 올라오지 않았습니다.",
+			"url": "https://aice.study/info/aice",
+			"tags": [
+				"AI",
+				"파이썬",
+				"데이터",
+				"자격증"
+			],
+			"checkedAt": "2026-12-23",
+			"subs": [
+				"국가공인"
+			]
+		},
+		{
+			"title": "CSTS 일반등급(SW 테스트 전문가)",
+			"provider": "한국정보통신기술협회(TTA)",
+			"summary": "소프트웨어 테스트의 계획, 설계, 실행, 종료 과정과 테스트 케이스 설계 능력을 검정합니다.",
+			"kind": "국가공인 민간자격",
+			"target": "응시 자격 제한 없음",
+			"validity": "유효기간 표기 없음",
+			"rounds": [],
+			"cost": "70,000원",
+			"note": "한국어 시험입니다. 응시료는 2026년 회차 기준입니다. 2027년 일정은 확인일에 아직 올라오지 않았습니다. 국가공인은 일반등급만 해당합니다.",
+			"url": "https://edu.tta.or.kr/edu/contents.do?key=62",
+			"tags": [
+				"테스트",
+				"QA",
+				"자격증"
+			],
+			"checkedAt": "2026-12-23",
+			"subs": [
+				"국가공인"
+			]
+		},
+		{
+			"title": "COS Pro(코딩전문가자격시험)",
+			"provider": "YBM",
+			"summary": "C, C++, C#, Java, Python 중 한 언어로 프로그램을 구현하고 디버깅하는 실기 시험입니다.",
+			"kind": "등록 민간자격",
+			"target": "응시 자격은 공식 페이지에서 확인",
+			"validity": "유효기간 표기 없음",
+			"rounds": [
+				{
+					"name": "83회",
+					"applyStart": "2026-11-23",
+					"applyEnd": "2027-01-21",
+					"examDate": "2027-01-23",
+					"examEnd": "2027-01-23"
+				},
+				{
+					"name": "84회",
+					"applyStart": "2026-12-28",
+					"applyEnd": "2027-02-25",
+					"examDate": "2027-02-27",
+					"examEnd": "2027-02-27"
+				},
+				{
+					"name": "85회",
+					"applyStart": "2027-01-18",
+					"applyEnd": "2027-03-18",
+					"examDate": "2027-03-20",
+					"examEnd": "2027-03-20"
+				},
+				{
+					"name": "86회",
+					"applyStart": "2027-02-15",
+					"applyEnd": "2027-04-15",
+					"examDate": "2027-04-17",
+					"examEnd": "2027-04-17"
+				},
+				{
+					"name": "87회",
+					"applyStart": "2027-03-15",
+					"applyEnd": "2027-05-13",
+					"examDate": "2027-05-15",
+					"examEnd": "2027-05-15"
+				},
+				{
+					"name": "88회",
+					"applyStart": "2027-04-19",
+					"applyEnd": "2027-06-17",
+					"examDate": "2027-06-19",
+					"examEnd": "2027-06-19"
+				},
+				{
+					"name": "89회",
+					"applyStart": "2027-05-17",
+					"applyEnd": "2027-07-15",
+					"examDate": "2027-07-17",
+					"examEnd": "2027-07-17"
+				},
+				{
+					"name": "90회",
+					"applyStart": "2027-06-21",
+					"applyEnd": "2027-08-19",
+					"examDate": "2027-08-21",
+					"examEnd": "2027-08-21"
+				},
+				{
+					"name": "91회",
+					"applyStart": "2027-07-19",
+					"applyEnd": "2027-09-16",
+					"examDate": "2027-09-18",
+					"examEnd": "2027-09-18"
+				},
+				{
+					"name": "92회",
+					"applyStart": "2027-08-23",
+					"applyEnd": "2027-10-21",
+					"examDate": "2027-10-23",
+					"examEnd": "2027-10-23"
+				},
+				{
+					"name": "93회",
+					"applyStart": "2027-09-20",
+					"applyEnd": "2027-11-18",
+					"examDate": "2027-11-20",
+					"examEnd": "2027-11-20"
+				},
+				{
+					"name": "94회",
+					"applyStart": "2027-10-18",
+					"applyEnd": "2027-12-16",
+					"examDate": "2027-12-18",
+					"examEnd": "2027-12-18"
+				}
+			],
+			"cost": "1급 45,000원, 2급 35,000원, 3급 30,000원(자격증 발급료 2,000원 별도)",
+			"note": "한국어 시험입니다. 공인자격이 아닌 등록 민간자격입니다. 일정은 시행 기관 사정에 따라 바뀔 수 있습니다.",
+			"url": "https://www.ybmit.com/cos_pro/cos_pro_info.jsp",
+			"tags": [
+				"코딩테스트",
+				"프로그래밍",
+				"자격증"
+			],
+			"checkedAt": "2026-12-23",
+			"subs": [
+				"민간"
+			]
+		},
+		{
+			"title": "AWS Certified Cloud Practitioner",
+			"provider": "Amazon Web Services",
+			"summary": "AWS 클라우드의 기본 개념과 서비스, 용어를 이해하는지 확인하는 입문 자격입니다.",
+			"kind": "해외 민간자격",
+			"target": "응시 자격은 공식 페이지에서 확인",
+			"validity": "3년",
+			"rounds": [],
+			"cost": "미화 100달러",
+			"note": "한국어 시험이 있습니다. 원하는 날짜를 골라 시험장 또는 온라인 감독으로 응시합니다.",
+			"url": "https://aws.amazon.com/certification/certified-cloud-practitioner/",
+			"tags": [
+				"AWS",
+				"클라우드",
+				"입문"
+			],
+			"checkedAt": "2026-12-23",
+			"subs": [
+				"해외"
+			]
+		},
+		{
+			"title": "AWS Certified Solutions Architect - Associate",
+			"provider": "Amazon Web Services",
+			"summary": "AWS 서비스 전반을 활용해 시스템을 설계하는 지식과 기술을 검정합니다.",
+			"kind": "해외 민간자격",
+			"target": "응시 자격은 공식 페이지에서 확인",
+			"validity": "3년",
+			"rounds": [],
+			"cost": "미화 150달러",
+			"note": "한국어 시험이 있습니다. 원하는 날짜를 골라 응시합니다.",
+			"url": "https://aws.amazon.com/certification/certified-solutions-architect-associate/",
+			"tags": [
+				"AWS",
+				"클라우드",
+				"아키텍처"
+			],
+			"checkedAt": "2026-12-23",
+			"subs": [
+				"해외"
+			]
+		},
+		{
+			"title": "Microsoft Certified: Azure Fundamentals (AZ-900)",
+			"provider": "Microsoft",
+			"summary": "클라우드 개념과 Azure의 주요 서비스, 관리 기능에 대한 기초 지식을 확인합니다.",
+			"kind": "해외 민간자격",
+			"target": "응시 자격은 공식 페이지에서 확인",
+			"validity": "만료 없음",
+			"rounds": [],
+			"cost": "응시 국가마다 다름",
+			"note": "한국어 시험이 있습니다. 원하는 날짜를 골라 응시합니다. 응시료는 시험을 보는 국가에 따라 다르며 공식 페이지에서 국가를 골라 확인합니다.",
+			"url": "https://learn.microsoft.com/en-us/credentials/certifications/exams/az-900/",
+			"tags": [
+				"Azure",
+				"클라우드",
+				"입문"
+			],
+			"checkedAt": "2026-12-23",
+			"subs": [
+				"해외"
+			]
+		},
+		{
+			"title": "Google Cloud Associate Cloud Engineer",
+			"provider": "Google Cloud",
+			"summary": "Google Cloud에 애플리케이션을 배포하고 운영을 관리하는 실무 능력을 검정합니다.",
+			"kind": "해외 민간자격",
+			"target": "응시 자격 제한 없음",
+			"validity": "3년",
+			"rounds": [],
+			"cost": "미화 125달러(세금 별도)",
+			"note": "한국어 시험은 없습니다. 영어, 일본어, 스페인어, 포르투갈어로 봅니다. 시험이나 지정 학습 과정으로 갱신합니다.",
+			"url": "https://cloud.google.com/learn/certification/cloud-engineer",
+			"tags": [
+				"GCP",
+				"클라우드",
+				"자격증"
+			],
+			"checkedAt": "2026-12-23",
+			"subs": [
+				"해외"
+			]
+		},
+		{
+			"title": "CKA(Certified Kubernetes Administrator)",
+			"provider": "The Linux Foundation, CNCF",
+			"summary": "쿠버네티스 클러스터를 운영하는 능력을 명령줄 실습 문제로 평가합니다.",
+			"kind": "해외 민간자격",
+			"target": "응시 자격은 공식 페이지에서 확인",
+			"validity": "2년",
+			"rounds": [],
+			"cost": "미화 445달러",
+			"note": "한국어 시험은 없습니다. 영어, 중국어 간체, 일본어로 봅니다. 원하는 날짜를 골라 온라인 감독으로 응시하며 재응시 1회가 포함됩니다.",
+			"url": "https://training.linuxfoundation.org/certification/certified-kubernetes-administrator-cka/",
+			"tags": [
+				"쿠버네티스",
+				"DevOps",
+				"자격증"
+			],
+			"checkedAt": "2026-12-23",
+			"subs": [
+				"해외"
+			]
+		},
+		{
+			"title": "CKAD(Certified Kubernetes Application Developer)",
+			"provider": "The Linux Foundation, CNCF",
+			"summary": "쿠버네티스에서 애플리케이션을 설계하고 배포하는 능력을 실습 문제로 평가합니다.",
+			"kind": "해외 민간자격",
+			"target": "응시 자격은 공식 페이지에서 확인",
+			"validity": "2년",
+			"rounds": [],
+			"cost": "미화 445달러",
+			"note": "한국어 시험은 없습니다. 영어, 중국어 간체, 일본어로 봅니다. 원하는 날짜를 골라 온라인 감독으로 응시하며 재응시 1회가 포함됩니다.",
+			"url": "https://training.linuxfoundation.org/certification/certified-kubernetes-application-developer-ckad/",
+			"tags": [
+				"쿠버네티스",
+				"개발",
+				"자격증"
+			],
+			"checkedAt": "2026-12-23",
+			"subs": [
+				"해외"
 			]
 		}
 	]
