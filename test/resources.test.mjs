@@ -55,6 +55,10 @@ function checkData(data) {
 	}
 }
 test('자료의 필수 값과 주소, 날짜, 중복, 표기 오류를 확인한다', () => checkData(DATA));
+// 매일 자료를 고치는 자동화가 태그를 2개에서 4개까지만 받는다
+test('태그는 자료마다 2개에서 4개다', () => {
+	for (const item of Object.values(DATA).flat()) assert.ok(item.tags.length >= 2 && item.tags.length <= 4, item.title);
+});
 test('합성 자료의 날짜 오류를 잡는다', () => {
 	const item = { title: '시험', provider: '기관', summary: '설명', cost: '무료', note: '안내', url: 'https://example.com', tags: [], checkedAt: '2026-12-22', subs: ['컨퍼런스'], kind: '정기', place: '온라인', startDate: '2026-12-24', endDate: '2026-12-23' };
 	assert.throws(() => checkData({ benefits: [], events: [item], learning: [], certificates: [] }));

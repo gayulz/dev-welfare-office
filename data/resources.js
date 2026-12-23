@@ -2428,8 +2428,7 @@ export const DATA = {
 				"네트워크",
 				"프로토콜",
 				"TCP",
-				"DNS",
-				"TLS"
+				"DNS"
 			],
 			"checkedAt": "2026-12-24"
 		},
