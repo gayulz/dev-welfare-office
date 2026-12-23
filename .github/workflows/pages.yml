@@ -27,7 +27,7 @@ jobs:
           mkdir -p _site
           cp index.html privacy.html manifest.webmanifest sw.js _site/
           cp -R assets data _site/
-          cp about.html 404.html google81183a82ad382e90.html "${INDEXNOW_KEY}.txt" _site/
+          cp about.html 404.html google81183a82ad382e90.html BingSiteAuth.xml "${INDEXNOW_KEY}.txt" _site/
           node scripts/build-pages.mjs _site
           find _site -type f -name '*.html' -exec sed -i "s/site-version/$GITHUB_SHA/g" {} +
           sed -i "s/site-version/$GITHUB_SHA/g" _site/assets/app.js _site/sw.js
