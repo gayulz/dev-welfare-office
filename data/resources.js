@@ -2,6 +2,10 @@ export const DATA = {
 	"benefits": [
 		{
 			"title": "국민내일배움카드",
+			"subs": [
+				"국비 재직자",
+				"국비 구직자"
+			],
 			"provider": "고용노동부",
 			"summary": "직업훈련이 필요한 사람에게 5년간 300만원까지 훈련비를 지원하는 카드입니다. 정해진 조건에 맞으면 200만원을 더 받을 수 있습니다.",
 			"target": "직업훈련이 필요한 국민. 공무원, 사립학교 교직원, 일부 고소득 근로자와 자영업자, 일부 재학생 등은 제외됩니다.",
@@ -17,6 +21,9 @@ export const DATA = {
 		},
 		{
 			"title": "K-디지털 트레이닝",
+			"subs": [
+				"국비 구직자"
+			],
 			"provider": "고용노동부",
 			"summary": "AI 같은 디지털 분야의 취업과 창업을 위한 훈련 과정입니다. 정부가 수강료의 90% 이상을 지원합니다.",
 			"target": "첨단산업과 디지털 분야의 취업이나 창업을 희망하는 청년. 국민내일배움카드로 참여합니다.",
@@ -32,6 +39,9 @@ export const DATA = {
 		},
 		{
 			"title": "국민취업지원제도 구직촉진수당",
+			"subs": [
+				"그 밖의 지원"
+			],
 			"provider": "고용노동부",
 			"summary": "취업 지원을 받으면서 월 60만원의 수당을 최대 6개월 받는 제도입니다.",
 			"target": "1유형 요건심사형은 15세에서 69세, 중위소득 60% 이하, 가구 재산 4억원 이하(청년 5억원)이며 취업경험이 필요합니다. 15세에서 34세 청년은 중위소득 120% 이하까지 따로 선발합니다.",
@@ -47,6 +57,9 @@ export const DATA = {
 		},
 		{
 			"title": "실업급여(구직급여)",
+			"subs": [
+				"그 밖의 지원"
+			],
 			"provider": "고용노동부, 고용센터",
 			"summary": "고용보험에 가입한 사람이 비자발적으로 퇴사하면 재취업을 준비하는 동안 받는 급여입니다. 2026년 상한액은 하루 6만 8100원으로 발표됐습니다.",
 			"target": "퇴직 전 18개월 안에 피보험 단위기간이 180일 이상이고, 비자발적으로 퇴사했으며, 일할 의사와 능력이 있는 사람",
@@ -62,6 +75,9 @@ export const DATA = {
 		},
 		{
 			"title": "청년도전지원사업",
+			"subs": [
+				"그 밖의 지원"
+			],
 			"provider": "고용노동부, 고용24",
 			"summary": "구직을 쉬고 있는 청년이 다시 시작하도록 돕는 프로그램입니다. 참여 기간에 따라 참여수당 50만원에서 250만원을 지급합니다.",
 			"target": "만 18세에서 34세의 구직단념청년 등. 최근 6개월간 취업과 교육훈련 이력이 없고 문답표 21점(30점 만점) 이상이어야 합니다. 자립준비청년 등 별도 대상이 있습니다.",
@@ -77,6 +93,9 @@ export const DATA = {
 		},
 		{
 			"title": "AI·SW마에스트로",
+			"subs": [
+				"국비 구직자"
+			],
 			"provider": "SW마에스트로 사무국",
 			"summary": "선발된 연수생이 멘토와 함께 프로젝트를 개발합니다. 본 과정 6개월 동안 매월 100만원을 받고, IT기기 구입비 300만원을 한 번 지원받습니다.",
 			"target": "학생 또는 미취업자. 연수 기간에 재직 중이거나 창업한 사람은 지원할 수 없습니다.",
@@ -92,6 +111,9 @@ export const DATA = {
 		},
 		{
 			"title": "42경산",
+			"subs": [
+				"국비 구직자"
+			],
 			"provider": "경산이노베이션아카데미",
 			"summary": "개인 과제, 팀 과제, 동료 평가로 배우는 소프트웨어 교육 과정입니다. 본 과정은 최대 23개월입니다.",
 			"target": "성인 또는 고등학교 졸업 이상. 전공과 국적은 상관없습니다.",
@@ -107,6 +129,9 @@ export const DATA = {
 		},
 		{
 			"title": "청년취업사관학교 새싹(SeSAC)",
+			"subs": [
+				"국비 구직자"
+			],
 			"provider": "서울시",
 			"summary": "서울시가 운영하는 디지털 분야 무료 교육입니다. 서류, 평가, 면접을 거쳐 선발합니다.",
 			"target": "15세 이상 서울 시민. 서울 소재 대학(원)생, 최근 3년 안에 서울 소재 대학을 졸업한 사람, 서울 소재 기업 근무 경력자도 지원할 수 있습니다.",
@@ -122,6 +147,9 @@ export const DATA = {
 		},
 		{
 			"title": "정신건강 심리상담 바우처",
+			"subs": [
+				"그 밖의 지원"
+			],
 			"provider": "보건복지부",
 			"summary": "우울이나 불안으로 힘든 사람에게 전문 심리상담 8회 이용권을 줍니다. 소득에 따라 본인부담이 0%에서 50%입니다.",
 			"target": "정서적 어려움이 있는 국민. 나이와 소득 제한은 없지만 의뢰서, 진단서, 건강검진 결과 같은 증빙이 필요합니다.",
@@ -137,6 +165,9 @@ export const DATA = {
 		},
 		{
 			"title": "근로자지원프로그램(EAP) 상담",
+			"subs": [
+				"그 밖의 지원"
+			],
 			"provider": "근로복지공단",
 			"summary": "중소기업에 다니는 사람이 직무 스트레스나 개인 고민을 상담받는 서비스입니다. 1인당 연 7회, 한 번에 50분입니다.",
 			"target": "고용보험 상시인원 300인 미만 중소기업에 재직 중인 근로자와 해당 기업",
@@ -152,6 +183,9 @@ export const DATA = {
 		},
 		{
 			"title": "GitHub Student Developer Pack",
+			"subs": [
+				"그 밖의 지원"
+			],
 			"provider": "GitHub",
 			"summary": "인증된 학생에게 GitHub Pro, Copilot Student, 여러 개발 도구 혜택을 제공합니다.",
 			"target": "만 13세 이상이며 학위나 졸업증을 주는 교육과정에 재학 중인 학생",
@@ -167,6 +201,9 @@ export const DATA = {
 		},
 		{
 			"title": "GitHub Copilot Free",
+			"subs": [
+				"그 밖의 지원"
+			],
 			"provider": "GitHub",
 			"summary": "개인 개발자가 AI 코드 도우미를 제한된 양만큼 무료로 씁니다. 코드 자동완성은 월 2,000회입니다.",
 			"target": "조직이나 기업을 통해 Copilot을 받지 않는 개인 개발자",
@@ -181,6 +218,9 @@ export const DATA = {
 		},
 		{
 			"title": "JetBrains 비상업용 무료 라이선스",
+			"subs": [
+				"그 밖의 지원"
+			],
 			"provider": "JetBrains",
 			"summary": "돈을 벌지 않는 개인 작업이라면 일부 JetBrains 개발 도구를 무료로 쓸 수 있습니다. 1년 단위입니다.",
 			"target": "만 13세 이상 개인. 18세 미만은 법적 행위능력이나 보호자 동의가 필요합니다.",
@@ -196,6 +236,9 @@ export const DATA = {
 		},
 		{
 			"title": "JetBrains 오픈소스 개발 라이선스",
+			"subs": [
+				"그 밖의 지원"
+			],
 			"provider": "JetBrains",
 			"summary": "오픈소스 프로젝트에 활발히 기여하는 개발자에게 개발 도구를 무료로 줍니다. 1년 단위이며 심사가 있습니다.",
 			"target": "오픈소스 프로젝트의 리드나 핵심 기여자. 저장소에 활동이 보여야 합니다.",
@@ -211,6 +254,9 @@ export const DATA = {
 		},
 		{
 			"title": "Azure for Students",
+			"subs": [
+				"그 밖의 지원"
+			],
 			"provider": "Microsoft",
 			"summary": "대학생에게 12개월 동안 쓸 수 있는 100달러 클라우드 크레딧을 줍니다. 신용카드가 필요 없습니다.",
 			"target": "만 18세 이상이며 인증된 2년제 또는 4년제 대학에 전일제로 다니는 학생",
@@ -226,6 +272,9 @@ export const DATA = {
 		},
 		{
 			"title": "Oracle Cloud Always Free",
+			"subs": [
+				"그 밖의 지원"
+			],
 			"provider": "Oracle",
 			"summary": "작은 가상 서버와 저장 공간을 무료로 제공합니다. Arm 서버는 합계 2 OCPU와 메모리 12GB까지입니다.",
 			"target": "Oracle Cloud 계정이 있는 사람",
@@ -241,6 +290,9 @@ export const DATA = {
 		},
 		{
 			"title": "Cloudflare Workers 무료 요금제",
+			"subs": [
+				"그 밖의 지원"
+			],
 			"provider": "Cloudflare",
 			"summary": "서버를 직접 관리하지 않고 코드를 실행하는 서비스를 무료 한도 안에서 씁니다. 요청은 하루 10만 건까지입니다.",
 			"target": "Cloudflare 계정이 있는 사람",
@@ -256,6 +308,9 @@ export const DATA = {
 		},
 		{
 			"title": "청년 국가기술자격 응시료 지원",
+			"subs": [
+				"그 밖의 지원"
+			],
 			"provider": "고용노동부",
 			"summary": "정보처리기사 등 한국산업인력공단이 시행하는 국가기술자격 시험의 응시료를 절반으로 줄여 줍니다. 한 해에 세 번까지 받을 수 있습니다.",
 			"target": "만 34세 이하 청년",
@@ -273,6 +328,9 @@ export const DATA = {
 	"events": [
 		{
 			"title": "HACK:ON 겨울 AI 해커톤",
+			"subs": [
+				"해커톤"
+			],
 			"summary": "AI 도구로 서비스 하나를 하루 만에 만들어 배포하는 개인전 해커톤입니다.",
 			"startDate": "2027-01-09",
 			"endDate": "2027-01-09",
@@ -292,6 +350,9 @@ export const DATA = {
 		},
 		{
 			"title": "AgentOps 2027",
+			"subs": [
+				"컨퍼런스"
+			],
 			"provider": "전자신문인터넷, 케이모바일",
 			"summary": "AI 에이전트 운영을 다루는 무료 온라인 세미나입니다.",
 			"kind": "upcoming",
@@ -311,6 +372,9 @@ export const DATA = {
 		},
 		{
 			"title": "Conf42 DevOps 2027",
+			"subs": [
+				"컨퍼런스"
+			],
 			"provider": "Conf42",
 			"summary": "DevOps를 주제로 한 무료 온라인 행사입니다. 발표는 나중에도 다시 볼 수 있습니다.",
 			"kind": "upcoming",
@@ -330,6 +394,9 @@ export const DATA = {
 		},
 		{
 			"title": "UnoConf 2027",
+			"subs": [
+				"컨퍼런스"
+			],
 			"provider": "Uno Platform",
 			"summary": ".NET 기반 Uno Platform을 다루는 반나절 온라인 행사입니다. 등록 없이 볼 수 있습니다.",
 			"kind": "upcoming",
@@ -349,6 +416,9 @@ export const DATA = {
 		},
 		{
 			"title": "GGJ27 HACK:ON Online",
+			"subs": [
+				"해커톤"
+			],
 			"summary": "전 세계가 같은 주제로 주말 동안 게임을 만드는 글로벌 게임잼의 온라인 모임입니다. 혼자 신청해 팀을 찾아도 됩니다.",
 			"startDate": "2027-01-29",
 			"endDate": "2027-01-31",
@@ -368,6 +438,9 @@ export const DATA = {
 		},
 		{
 			"title": "FOSDEM 2027",
+			"subs": [
+				"컨퍼런스"
+			],
 			"provider": "FOSDEM",
 			"summary": "브뤼셀에서 열리는 대규모 오픈소스 개발자 행사입니다. 등록 없이 무료로 들어갈 수 있습니다.",
 			"kind": "upcoming",
@@ -387,6 +460,9 @@ export const DATA = {
 		},
 		{
 			"title": "Ignite //localhost Daegu",
+			"subs": [
+				"컨퍼런스"
+			],
 			"provider": "맞다AI가",
 			"summary": "대구에서 열리는 무료 개발자 커뮤니티 행사입니다. 노트북과 충전기를 가져가야 합니다.",
 			"kind": "upcoming",
@@ -406,6 +482,9 @@ export const DATA = {
 		},
 		{
 			"title": "제23회 투빅스 컨퍼런스",
+			"subs": [
+				"컨퍼런스"
+			],
 			"provider": "투빅스(TOBIG's)",
 			"summary": "데이터 분석과 AI 동아리가 여는 무료 발표 행사입니다.",
 			"kind": "upcoming",
@@ -425,6 +504,9 @@ export const DATA = {
 		},
 		{
 			"title": "axe-con 2027",
+			"subs": [
+				"컨퍼런스"
+			],
 			"provider": "Deque Systems",
 			"summary": "웹과 앱의 접근성을 다루는 무료 온라인 행사입니다. 등록하면 지난 발표 녹화도 볼 수 있습니다.",
 			"kind": "upcoming",
@@ -444,6 +526,9 @@ export const DATA = {
 		},
 		{
 			"title": "DevConf.IN 2027",
+			"subs": [
+				"컨퍼런스"
+			],
 			"provider": "DevConf",
 			"summary": "인도 푸네에서 열리는 오픈소스 개발자 행사입니다. 입장료는 없고 무료 등록이 필요합니다.",
 			"kind": "upcoming",
@@ -463,6 +548,9 @@ export const DATA = {
 		},
 		{
 			"title": "Dev-Event",
+			"subs": [
+				"컨퍼런스"
+			],
 			"provider": "brave-people",
 			"summary": "국내 개발자 행사, 웨비나, 해커톤을 월별로 모은 목록입니다. 2027년 일정도 올라와 있습니다.",
 			"kind": "directory",
@@ -481,6 +569,9 @@ export const DATA = {
 		},
 		{
 			"title": "이벤터스",
+			"subs": [
+				"컨퍼런스"
+			],
 			"provider": "이벤터스",
 			"summary": "개발자 세미나를 포함한 여러 행사를 찾고 신청하는 국내 사이트입니다.",
 			"kind": "directory",
@@ -499,6 +590,9 @@ export const DATA = {
 		},
 		{
 			"title": "if(kakao)",
+			"subs": [
+				"컨퍼런스"
+			],
 			"provider": "카카오",
 			"summary": "카카오의 연례 개발자 행사입니다. 2026년에는 참가가 무료였고 세션 영상도 공개했습니다.",
 			"kind": "recurring",
@@ -518,6 +612,9 @@ export const DATA = {
 		},
 		{
 			"title": "DEVIEW 다시 보기",
+			"subs": [
+				"컨퍼런스"
+			],
 			"provider": "네이버",
 			"summary": "네이버 개발자 행사 DEVIEW의 지난 발표를 모은 곳입니다. 2023년 발표 자료와 영상이 모두 공개돼 있습니다.",
 			"kind": "recurring",
@@ -537,6 +634,9 @@ export const DATA = {
 		},
 		{
 			"title": "인프콘 다시 보기",
+			"subs": [
+				"컨퍼런스"
+			],
 			"provider": "인프런",
 			"summary": "인프런의 개발자 행사 인프콘 발표 영상을 무료 강의로 볼 수 있습니다.",
 			"kind": "recurring",
@@ -556,6 +656,9 @@ export const DATA = {
 		},
 		{
 			"title": "AWS Summit Seoul",
+			"subs": [
+				"컨퍼런스"
+			],
 			"provider": "AWS",
 			"summary": "AWS가 서울에서 여는 무료 클라우드 행사입니다. 끝난 뒤에는 온디맨드로 강연 영상을 볼 수 있습니다.",
 			"kind": "recurring",
@@ -575,6 +678,9 @@ export const DATA = {
 		},
 		{
 			"title": ".NET Conf",
+			"subs": [
+				"컨퍼런스"
+			],
 			"provider": ".NET 팀과 커뮤니티",
 			"summary": "매년 열리는 무료 온라인 .NET 행사입니다. 발표 영상과 자료를 다시 볼 수 있습니다.",
 			"kind": "recurring",
@@ -596,6 +702,9 @@ export const DATA = {
 	"learning": [
 		{
 			"title": "WEB1: HTML & Internet",
+			"subs": [
+				"학습 사이트"
+			],
 			"provider": "생활코딩",
 			"summary": "HTML로 웹페이지를 직접 만들어 보며 코딩과 인터넷의 기초를 배웁니다.",
 			"field": "프론트엔드",
@@ -613,6 +722,9 @@ export const DATA = {
 		},
 		{
 			"title": "MySQL",
+			"subs": [
+				"학습 사이트"
+			],
 			"provider": "생활코딩",
 			"summary": "데이터베이스와 표를 만들고 데이터를 넣고 조회하는 방법을 배웁니다.",
 			"field": "데이터",
@@ -630,6 +742,9 @@ export const DATA = {
 		},
 		{
 			"title": "모던 JavaScript 튜토리얼",
+			"subs": [
+				"학습 사이트"
+			],
 			"provider": "javascript.info",
 			"summary": "자바스크립트를 기초부터 심화까지 설명, 예시, 과제로 익힙니다.",
 			"field": "프론트엔드",
@@ -647,6 +762,9 @@ export const DATA = {
 		},
 		{
 			"title": "Web 개발 학습하기",
+			"subs": [
+				"학습 사이트"
+			],
 			"provider": "MDN",
 			"summary": "HTML, CSS, 자바스크립트부터 접근성과 서버 기초까지 순서대로 배웁니다.",
 			"field": "프론트엔드",
@@ -664,6 +782,9 @@ export const DATA = {
 		},
 		{
 			"title": "freeCodeCamp",
+			"subs": [
+				"학습 사이트"
+			],
 			"provider": "freeCodeCamp",
 			"summary": "브라우저에서 코드를 직접 쓰며 웹 개발과 파이썬을 배우고 인증서를 받습니다.",
 			"field": "프론트엔드",
@@ -681,6 +802,9 @@ export const DATA = {
 		},
 		{
 			"title": "Full Stack Curriculum",
+			"subs": [
+				"학습 사이트"
+			],
 			"provider": "The Odin Project",
 			"summary": "프로젝트를 만들며 프론트엔드와 백엔드를 함께 익히는 과정입니다.",
 			"field": "프론트엔드",
@@ -698,6 +822,9 @@ export const DATA = {
 		},
 		{
 			"title": "스프링 입문: 코드로 배우는 스프링 부트, 웹 MVC, DB 접근 기술",
+			"subs": [
+				"학습 사이트"
+			],
 			"provider": "인프런 (김영한)",
 			"summary": "스프링 부트로 간단한 웹 서비스를 만들며 백엔드의 기본 흐름을 배웁니다.",
 			"field": "백엔드",
@@ -715,6 +842,9 @@ export const DATA = {
 		},
 		{
 			"title": "웹 프로그래밍(풀스택)",
+			"subs": [
+				"학습 사이트"
+			],
 			"provider": "부스트코스",
 			"summary": "자바와 스프링으로 화면부터 서버까지 웹 서비스를 만드는 과정입니다.",
 			"field": "백엔드",
@@ -732,6 +862,9 @@ export const DATA = {
 		},
 		{
 			"title": "Full Stack Open",
+			"subs": [
+				"대학 강의"
+			],
 			"provider": "University of Helsinki",
 			"summary": "React와 Node.js로 웹 서비스를 만들고 테스트, 컨테이너, 배포 자동화까지 배웁니다.",
 			"field": "백엔드",
@@ -749,6 +882,9 @@ export const DATA = {
 		},
 		{
 			"title": "Hugging Face NLP 강의 (LLM Course 한국어판)",
+			"subs": [
+				"학습 사이트"
+			],
 			"provider": "Hugging Face",
 			"summary": "언어 모델의 원리를 배우고 공개 라이브러리로 직접 다뤄 봅니다.",
 			"field": "AI",
@@ -766,6 +902,9 @@ export const DATA = {
 		},
 		{
 			"title": "생성형 AI 입문 21개 강의",
+			"subs": [
+				"학습 사이트"
+			],
 			"provider": "Microsoft",
 			"summary": "생성형 AI 앱을 만드는 기본기를 설명과 예제 코드로 배웁니다.",
 			"field": "AI",
@@ -783,6 +922,9 @@ export const DATA = {
 		},
 		{
 			"title": "Claude Academy",
+			"subs": [
+				"학습 사이트"
+			],
 			"provider": "Anthropic",
 			"summary": "AI와 함께 일하는 방법과 AI가 잘하는 일, 못하는 일을 짧은 과정으로 배웁니다.",
 			"field": "AI",
@@ -800,6 +942,9 @@ export const DATA = {
 		},
 		{
 			"title": "모두를 위한 컴퓨터 과학 (CS50 2019)",
+			"subs": [
+				"대학 강의"
+			],
 			"provider": "부스트코스",
 			"summary": "하버드 CS50 강의로 C 언어, 자료구조, 알고리즘 등 컴퓨터 기초를 배웁니다.",
 			"field": "CS 기초",
@@ -817,6 +962,9 @@ export const DATA = {
 		},
 		{
 			"title": "CS50x 2026",
+			"subs": [
+				"대학 강의"
+			],
 			"provider": "Harvard University",
 			"summary": "11주 강의와 과제, 최종 프로젝트로 컴퓨터 과학의 기초를 배웁니다.",
 			"field": "CS 기초",
@@ -834,6 +982,9 @@ export const DATA = {
 		},
 		{
 			"title": "K-MOOC",
+			"subs": [
+				"대학 강의"
+			],
 			"provider": "국가평생교육진흥원",
 			"summary": "국내 대학 등의 온라인 강의에서 컴퓨터, AI, 데이터 과목을 골라 듣습니다.",
 			"field": "CS 기초",
@@ -851,6 +1002,9 @@ export const DATA = {
 		},
 		{
 			"title": "머신러닝을 위한 파이썬",
+			"subs": [
+				"대학 강의"
+			],
 			"provider": "부스트코스",
 			"summary": "머신러닝에 필요한 파이썬 데이터 처리와 통계, 선형대수 기초를 익힙니다.",
 			"field": "데이터",
@@ -868,6 +1022,9 @@ export const DATA = {
 		},
 		{
 			"title": "Intro to SQL",
+			"subs": [
+				"학습 사이트"
+			],
 			"provider": "Kaggle Learn",
 			"summary": "브라우저에서 SQL로 데이터를 조회하는 기본기를 연습합니다.",
 			"field": "데이터",
@@ -885,6 +1042,9 @@ export const DATA = {
 		},
 		{
 			"title": "Data Engineering Zoomcamp",
+			"subs": [
+				"학습 사이트"
+			],
 			"provider": "DataTalksClub",
 			"summary": "Docker, dbt, Spark, Kafka로 데이터 파이프라인을 만드는 과정입니다.",
 			"field": "데이터",
@@ -902,6 +1062,9 @@ export const DATA = {
 		},
 		{
 			"title": "Microsoft Learn 교육",
+			"subs": [
+				"학습 사이트"
+			],
 			"provider": "Microsoft",
 			"summary": "Azure와 개발 도구를 짧은 단원과 학습 경로로 배웁니다.",
 			"field": "클라우드",
@@ -919,6 +1082,9 @@ export const DATA = {
 		},
 		{
 			"title": "AWS Skill Builder",
+			"subs": [
+				"학습 사이트"
+			],
 			"provider": "AWS",
 			"summary": "AWS 클라우드를 자습형 디지털 과정으로 배웁니다.",
 			"field": "클라우드",
@@ -936,6 +1102,9 @@ export const DATA = {
 		},
 		{
 			"title": "쿠버네티스 안내서",
+			"subs": [
+				"학습 사이트"
+			],
 			"provider": "subicura",
 			"summary": "쿠버네티스를 설치부터 배포까지 실습하며 익히는 글 안내서입니다.",
 			"field": "클라우드",
@@ -953,6 +1122,9 @@ export const DATA = {
 		},
 		{
 			"title": "Git / GitHub 안내서",
+			"subs": [
+				"학습 사이트"
+			],
 			"provider": "subicura",
 			"summary": "Git의 기본 기능과 협업 방법을 명령어와 화면 도구로 배웁니다.",
 			"field": "클라우드",
@@ -970,6 +1142,9 @@ export const DATA = {
 		},
 		{
 			"title": "코딩테스트 연습",
+			"subs": [
+				"학습 사이트"
+			],
 			"provider": "프로그래머스 스쿨",
 			"summary": "단계별 문제를 브라우저에서 풀며 코딩 테스트를 준비합니다.",
 			"field": "코딩 테스트",
@@ -987,6 +1162,9 @@ export const DATA = {
 		},
 		{
 			"title": "백준 온라인 저지",
+			"subs": [
+				"학습 사이트"
+			],
 			"provider": "BOJ",
 			"summary": "알고리즘 문제를 풀고 자동 채점을 받는 사이트입니다.",
 			"field": "코딩 테스트",
@@ -1006,6 +1184,9 @@ export const DATA = {
 	"certificates": [
 		{
 			"title": "정보처리기사",
+			"subs": [
+				"국가기술"
+			],
 			"provider": "한국산업인력공단",
 			"kind": "국가기술자격",
 			"summary": "소프트웨어 개발과 데이터베이스, 정보시스템 구축 관리 능력을 검정하는 기사 등급 자격입니다.",
@@ -1067,6 +1248,9 @@ export const DATA = {
 		},
 		{
 			"title": "정보처리산업기사",
+			"subs": [
+				"국가기술"
+			],
 			"provider": "한국산업인력공단",
 			"kind": "국가기술자격",
 			"summary": "정보시스템 기반 기술, 프로그래밍 언어 활용, 데이터베이스 활용을 검정하는 산업기사 등급 자격입니다.",
@@ -1128,6 +1312,9 @@ export const DATA = {
 		},
 		{
 			"title": "프로그래밍기능사(구 정보처리기능사)",
+			"subs": [
+				"국가기술"
+			],
 			"provider": "한국산업인력공단",
 			"kind": "국가기술자격",
 			"summary": "2026년부터 이름이 바뀐 옛 정보처리기능사입니다. 프로그래밍 기초를 검정하는 기능사 등급 자격입니다.",
@@ -1203,6 +1390,9 @@ export const DATA = {
 		},
 		{
 			"title": "정보보안기사",
+			"subs": [
+				"국가기술"
+			],
 			"provider": "한국방송통신전파진흥원",
 			"kind": "국가기술자격",
 			"summary": "시스템, 네트워크, 애플리케이션 보안과 보안 관리, 법규를 검정하는 기사 등급 자격입니다.",
@@ -1264,6 +1454,9 @@ export const DATA = {
 		},
 		{
 			"title": "정보보안산업기사",
+			"subs": [
+				"국가기술"
+			],
 			"provider": "한국방송통신전파진흥원",
 			"kind": "국가기술자격",
 			"summary": "시스템, 네트워크, 애플리케이션 보안과 정보보안 일반을 검정하는 산업기사 등급 자격입니다.",
@@ -1325,6 +1518,9 @@ export const DATA = {
 		},
 		{
 			"title": "빅데이터분석기사",
+			"subs": [
+				"국가기술"
+			],
 			"provider": "한국데이터산업진흥원",
 			"kind": "국가기술자격",
 			"summary": "빅데이터 분석 기획, 탐색, 모델링, 결과 해석을 검정하는 기사 등급 자격입니다.",

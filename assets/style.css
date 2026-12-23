@@ -58,6 +58,7 @@ svg { display: block; flex-shrink: 0; }
 @media (hover: hover) {
 	.button:hover { background: var(--accent); color: white; }
 	.tabs button:not([aria-pressed="true"]):hover { background: white; }
+	.subs button:not([aria-pressed="true"]):hover { background: var(--page); }
 	.text-link:hover { text-decoration-thickness: 2px; }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -80,6 +81,8 @@ header .actions { align-self: start; }
 .tabs button[aria-pressed="true"]::after { content: ""; position: absolute; inset: 100% 0 auto; height: 3px; background: var(--tab); }
 .tabs button:focus-visible { position: relative; z-index: 2; }
 .number { color: var(--body); white-space: nowrap; }
+/* 여섯 칸 탭이 좁은 구간에서 '행사와 대회'가 두 줄이 되지 않게 간격을 줄인다. */
+@media (min-width: 800px) and (max-width: 899px) { .tabs button { gap: 4px; padding-inline: 2px; } }
 
 .folder { padding: var(--frame); border: 1.6px solid var(--ink); border-radius: 0 12px var(--radius-frame) var(--radius-frame); background: var(--tab); box-shadow: 3px 4px 0 var(--ink); }
 .tabs:has(.news-tab[aria-pressed="true"]) + .folder { border-top-right-radius: 0; }
@@ -95,6 +98,12 @@ input::placeholder { color: var(--muted); opacity: 1; }
 .check input { width: 20px; height: 20px; margin: 0; cursor: pointer; accent-color: var(--accent); }
 .total { display: flex; align-items: center; gap: 6px; min-height: 44px; margin-left: auto; color: var(--muted); font-size: var(--small); }
 #count { color: var(--ink); font-size: 1.125rem; }
+
+/* 작은 분류 단추: 고른 것은 색뿐 아니라 굵기와 밑줄로도 구분한다. */
+.subs { display: flex; flex-wrap: wrap; gap: var(--gap); padding-bottom: 16px; }
+.subs button { gap: 6px; padding: 4px 12px; border: 1px solid var(--line); border-radius: var(--radius); background: white; color: var(--accent); font-size: var(--small); font-weight: 700; }
+.subs button[aria-pressed="true"] { border-color: var(--ink); background: var(--tab); color: var(--ink); font-weight: 900; }
+.subs [aria-pressed="true"] span:first-child { text-decoration: underline 2px; text-underline-offset: 3px; }
 
 /* 표: 모든 칸의 첫 줄을 자료명과 같은 높이에서 시작한다. */
 .ruling, article { display: grid; grid-template-columns: 116px minmax(0, 1.2fr) minmax(0, 1fr) 120px 7rem; column-gap: 20px; padding-inline: 12px; }
@@ -260,6 +269,7 @@ footer { display: flex; align-items: center; justify-content: space-between; gap
 	.tabs button:nth-child(n+5) { box-shadow: -3px -3px 0 rgb(37 40 34 / 28%); }
 	.folder { border-top-right-radius: 0; }
 	.tools { gap: 16px; border-bottom: 1px solid var(--rule); }
+	.subs { padding-block: 12px; border-bottom: 1px solid var(--rule); }
 	article { display: flex; flex-wrap: wrap; gap: 8px; padding: 20px 0; }
 	article > :is(.kind, .cost) { order: -1; }
 	article > .kind { flex: 1 0 auto; flex-direction: row; align-self: center; gap: var(--gap); }
@@ -297,7 +307,7 @@ footer { display: flex; align-items: center; justify-content: space-between; gap
 }
 /* 애플 기본 글꼴은 줄 안에서 위로 치우쳐 있어, 글꼴 여백을 잘라 상하 여백을 같게 한다. */
 @supports (text-box: trim-both cap alphabetic) {
-	.button > span, .tabs span, .cost span, .check span { display: block; text-box: trim-both cap alphabetic; }
+	.button > span, .tabs span, .subs span, .cost span, .check span { display: block; text-box: trim-both cap alphabetic; }
 	.cost { gap: 10px; padding-block: 9px; }
 	.tabs button { row-gap: 9px; }
 }

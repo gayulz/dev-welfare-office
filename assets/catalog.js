@@ -1,25 +1,58 @@
-export const names = { benefits: '복지 지원', events: '컨퍼런스', learning: '무료 학습', certificates: '자격증' };
+export const names = { benefits: '복지 지원', events: '행사와 대회', learning: '무료 학습', certificates: '자격증' };
 const groups = Object.keys(names);
+// 작은 분류 표는 여기 한 곳에만 둔다.
+const subNames = {
+	benefits: ['국비 재직자', '국비 구직자', '그 밖의 지원'],
+	events: ['컨퍼런스', '해커톤', '공모전'],
+	learning: ['대학 강의', '학습 사이트', 'PDF와 전자책'],
+	certificates: ['국가기술', '국가공인', '민간', '해외']
+};
 const labels = { benefits: '지원 대상', events: '일정과 장소', learning: '학습 정보', certificates: '이용 조건' };
 export const todayKorea = () => new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Seoul' }).format(new Date());
 export const validDate = value => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value) && !Number.isNaN(Date.parse(value)) && new Date(value).toISOString().slice(0, 10) === value;
 const dateText = value => value ? value.replaceAll('-', '.') : '';
+const eventDeadline = (applyBy, today) => applyBy && (applyBy < today ? '신청 마감 지남' : applyBy === today ? '오늘 접수 마감' : '신청 마감 ' + dateText(applyBy));
+
+// 첫 작은 분류(화면에 보이는 분류)가 해커톤이나 공모전이면 대회다.
+const isContest = item => ['해커톤', '공모전'].includes(item.subs?.[0]);
+
+// 대회는 접수 마감이 지나면, 모든 행사는 끝난 날이 지나면 숨긴다.
+function showEvent(item, today) {
+	const end = item.endDate || item.startDate;
+	return !(end && end < today) && !(isContest(item) && item.applyBy && item.applyBy < today);
+}
+
+function recruitText({ applyStart, applyBy }, today) {
+	if (!applyStart && !applyBy) return '';
+	if (applyBy && applyBy < today) return '이번 모집 마감';
+	if (applyStart && applyStart > today) return `다음 모집 ${dateText(applyStart)}${applyBy && applyBy !== applyStart ? '\u00a0~\u00a0' + dateText(applyBy) : ''}`;
+	if (applyBy === today) return '오늘 모집 마감';
+	return applyBy ? `모집 중\u00a0~\u00a0${dateText(applyBy)}` : '모집 중';
+}
 
 export function prepare(data, today = todayKorea()) {
-	return groups.flatMap(group => (data[group] || []).filter(item => group !== 'events' || !(item.endDate || item.startDate) || (item.endDate || item.startDate) >= today).map((item, order) => {
+	return groups.flatMap(group => (data[group] || []).filter(item => group !== 'events' || showEvent(item, today)).map((item, order) => {
 		const rounds = (item.rounds || []).filter(round => (round.applyStart || round.applyEnd) && (!round.applyEnd || round.applyEnd >= today)).sort((a, b) => {
 			const aOpen = !!a.applyStart && a.applyStart <= today;
 			const bOpen = !!b.applyStart && b.applyStart <= today;
 			return Number(bOpen) - Number(aOpen) || (a.applyStart || '9999').localeCompare(b.applyStart || '9999');
 		});
 		const round = rounds[0];
-		const eventSchedule = item.startDate ? dateText(item.startDate) + (item.endDate && item.endDate !== item.startDate ? '\u00a0~ ' + dateText(item.endDate) : '') : ({ recurring: '정기 행사', directory: '행사 모음' }[item.kind] || '일정 미발표');
-		const schedule = group === 'events' ? eventSchedule : group === 'certificates' ? (round && !round.applyStart ? `접수 시작일 미발표${round.name ? ' ' + round.name : ''} / 접수 마감 ${dateText(round.applyEnd)}` : round ? `${round.applyStart <= today ? '접수 중' : '다음 접수'}${round.name ? ' ' + round.name : ''} ${dateText(round.applyStart)}${round.applyEnd && round.applyEnd !== round.applyStart ? '\u00a0~\u00a0' + dateText(round.applyEnd) : ''}` : '다음 일정 미발표') : '';
+		const closesToday = round?.applyEnd === today;
+		const contest = isContest(item);
+		const deadline = eventDeadline(item.applyBy, today);
+		const period = item.startDate ? dateText(item.startDate) + (item.endDate && item.endDate !== item.startDate ? '\u00a0~ ' + dateText(item.endDate) : '') : '';
+		// 접수 마감이 있는 대회는 일정 자리에 마감을 쓰고, 대회 기간은 '진행'을 붙여 조건으로 옮긴다.
+		const byDeadline = contest && !!deadline;
+		const held = period && '진행 ' + period;
+		const kindText = contest ? { recurring: '정기 대회', directory: '대회 모음' } : { recurring: '정기 행사', directory: '행사 모음' };
+		const eventSchedule = byDeadline ? deadline : period || kindText[item.kind] || '일정 미발표';
+		const schedule = group === 'events' ? eventSchedule : group === 'benefits' ? recruitText(item, today) : group === 'certificates' ? (round && !round.applyStart ? `접수 시작일 미발표${round.name ? ' ' + round.name : ''} / ${closesToday ? '오늘 접수 마감' : '접수 마감 ' + dateText(round.applyEnd)}` : round ? `${closesToday ? '오늘 접수 마감' : round.applyStart <= today ? '접수 중' : '다음 접수'}${round.name ? ' ' + round.name : ''} ${dateText(round.applyStart)}${round.applyEnd && round.applyEnd !== round.applyStart ? '\u00a0~\u00a0' + dateText(round.applyEnd) : ''}` : '다음 일정 미발표') : '';
 		const exam = group === 'certificates' && round?.examDate ? `시험 ${dateText(round.examDate)}${round.examEnd && round.examEnd !== round.examDate ? '\u00a0~\u00a0' + dateText(round.examEnd) : ''}` : '';
-		const condition = ({ benefits: [item.target], events: [schedule, item.place, item.applyBy && (item.applyBy < today ? '신청 마감 지남' : '신청 마감 ' + dateText(item.applyBy))], learning: [item.field, item.language, item.level], certificates: [item.kind, item.target, item.validity] }[group]).filter(Boolean).map((value, index, values) => index < values.length - 1 ? value.replace(/\.$/, '') : value).join('\u00a0/ ') || '공식 페이지에서 확인';
-		const conditionMobile = group === 'events' ? [item.place, item.applyBy && (item.applyBy < today ? '신청 마감 지남' : '신청 마감 ' + dateText(item.applyBy))].filter(Boolean).join('\u00a0/ ') : condition;
-		const keywords = [names[group], ...Object.entries(item).filter(([key, value]) => key !== 'url' && typeof value === 'string').map(([, value]) => value), ...(item.tags || []), condition, schedule, exam].join(' ').replaceAll('\u00a0', ' ').normalize().toLowerCase();
-		return { ...item, order, group, category: names[group], label: labels[group], condition, conditionMobile, schedule, exam, checked: dateText(item.checkedAt), free: item.cost === '무료', keywords, roundStart: round?.applyStart || '', roundOpen: !!round?.applyStart && round.applyStart <= today };
+		const condition = ({ benefits: [item.target], events: byDeadline ? [deadline, held, item.place] : [schedule, item.place, deadline], learning: [item.field, item.language, item.level], certificates: [item.kind, item.target, item.validity] }[group]).filter(Boolean).map((value, index, values) => index < values.length - 1 ? value.replace(/\.$/, '') : value).join('\u00a0/ ') || '공식 페이지에서 확인';
+		const conditionMobile = group === 'events' ? (byDeadline ? [held, item.place] : [item.place, deadline]).filter(Boolean).join('\u00a0/ ') : condition;
+		const keywords = [names[group], ...Object.entries(item).filter(([key, value]) => key !== 'url' && typeof value === 'string').map(([, value]) => value), ...(item.tags || []), ...(item.subs || []), condition, schedule, exam].join(' ').replaceAll('\u00a0', ' ').normalize().toLowerCase();
+		return { ...item, subs: item.subs || [], order, group, category: (group === 'events' && item.subs?.[0]) || names[group], label: labels[group], condition, conditionMobile, schedule, exam, checked: dateText(item.checkedAt), free: item.cost === '무료', keywords, roundStart: round?.applyStart || '', roundOpen: !!round?.applyStart && round.applyStart <= today };
 	}));
 }
 
@@ -42,14 +75,24 @@ export function toggleSaved(storage, url) {
 
 export function select(rows, state) {
 	const terms = (state.q || '').normalize().trim().toLowerCase().split(/\s+/).filter(Boolean);
-	const filtered = rows.filter(row => (!state.free || row.free) && (!state.saved || (state.savedUrls || []).includes(row.url)) && terms.every(term => row.keywords.includes(term)) && (state.tab === 'all' || row.group === state.tab));
+	const filtered = rows.filter(row => (!state.free || row.free) && (!state.saved || (state.savedUrls || []).includes(row.url)) && terms.every(term => row.keywords.includes(term)) && (state.tab === 'all' || row.group === state.tab) && (!state.sub || row.subs.includes(state.sub)));
 	if (state.tab === 'all') return filtered.sort((a, b) => a.order - b.order || groups.indexOf(a.group) - groups.indexOf(b.group));
 	if (state.tab === 'events') return filtered.sort((a, b) => {
 		const rank = item => item.kind === 'directory' ? 2 : item.kind === 'recurring' ? 1 : 0;
-		return rank(a) - rank(b) || (a.startDate || '9999').localeCompare(b.startDate || '9999') || a.order - b.order;
+		// 대회는 접수 마감이 급한 순서가 보이도록 마감일을 먼저 쓴다.
+		const date = item => (isContest(item) && item.applyBy) || item.startDate || '9999';
+		return rank(a) - rank(b) || date(a).localeCompare(date(b)) || a.order - b.order;
 	});
 	if (state.tab === 'certificates') return filtered.sort((a, b) => Number(b.roundOpen) - Number(a.roundOpen) || (a.roundStart || '9999').localeCompare(b.roundStart || '9999') || a.order - b.order);
 	return filtered;
+}
+
+export function countRows(rows, state) {
+	// 탭 숫자와 작은 분류 숫자는 고른 작은 분류를 빼고 센다.
+	const found = select(rows, { ...state, tab: 'all', sub: '' });
+	const tabs = Object.fromEntries(['all', ...groups].map(tab => [tab, found.filter(row => tab === 'all' || row.group === tab).length]));
+	const subs = (subNames[state.tab] || []).map(name => ({ name, count: found.filter(row => row.group === state.tab && row.subs.includes(name)).length }));
+	return { tabs, subs };
 }
 
 export function parseState(search) {
@@ -57,12 +100,14 @@ export function parseState(search) {
 	const tab = ['all', ...groups, 'news'].includes(params.get('tab')) ? params.get('tab') : 'all';
 	const result = { tab, q: params.get('q') || '', free: params.get('free') === '1', saved: params.get('saved') === '1' };
 	if (tab === 'news' && validDate(params.get('date'))) result.date = params.get('date');
+	if (subNames[tab]?.includes(params.get('sub'))) result.sub = params.get('sub');
 	return result;
 }
 
 export function stateUrl(state) {
 	const params = new URLSearchParams();
 	if (state.tab && state.tab !== 'all') params.set('tab', state.tab);
+	if (subNames[state.tab]?.includes(state.sub)) params.set('sub', state.sub);
 	if (state.q) params.set('q', state.q);
 	if (state.free) params.set('free', '1');
 	if (state.saved) params.set('saved', '1');

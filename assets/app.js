@@ -1,5 +1,5 @@
 import { DATA } from '../data/resources.js?v=site-version';
-import { prepare, select, parseState, stateUrl, validNews, safeUrl, selectNews, selectNewsItems, openNewsDate, readSaved, toggleSaved } from './catalog.js?v=site-version';
+import { prepare, select, countRows, parseState, stateUrl, validNews, safeUrl, selectNews, selectNewsItems, openNewsDate, readSaved, toggleSaved } from './catalog.js?v=site-version';
 import { share, shareUrl } from './share.js?v=site-version';
 
 const rows = prepare(DATA);
@@ -234,13 +234,37 @@ get('news-share').addEventListener('click', () => {
 	const post = posts.find(item => item.date === openNewsDate(posts, state.date));
 	if (post) share(post.title, shareUrl({ tab: 'news', date: post.date }));
 });
+function updateSubs(subs, total) {
+	const box = get('subs');
+	box.hidden = !subs.length;
+	if (!subs.length) return;
+	// 누른 단추의 초점이 사라지지 않게, 단추는 탭이 바뀔 때만 새로 만든다.
+	if (box.dataset.tab !== state.tab) {
+		box.dataset.tab = state.tab;
+		box.replaceChildren(...['', ...subs.map(sub => sub.name)].map(name => {
+			const button = newsElement('button'); button.type = 'button'; button.dataset.sub = name;
+			button.append(newsElement('span', '', name || '전체'), ' ', newsElement('span', 'number'));
+			button.addEventListener('click', () => {
+				if ((state.sub || '') === name) return;
+				if (name) state.sub = name; else delete state.sub;
+				save(true); render();
+			});
+			return button;
+		}));
+	}
+	const counts = [total, ...subs.map(sub => sub.count)];
+	[...box.children].forEach((button, index) => {
+		button.setAttribute('aria-pressed', String(button.dataset.sub === (state.sub || '')));
+		button.lastElementChild.textContent = counts[index];
+	});
+}
 function updateCounts() {
-	const base = { ...state, tab: 'all', savedUrls };
-	const all = select(rows, base);
+	const { tabs, subs } = countRows(rows, { ...state, savedUrls });
 	for (const button of buttons) {
 		const number = button.querySelector('.number');
-		if (number) number.textContent = button.dataset.group === 'all' ? all.length : all.filter(row => row.group === button.dataset.group).length;
+		if (number) number.textContent = tabs[button.dataset.group];
 	}
+	updateSubs(subs, tabs[state.tab]);
 	if (state.tab !== 'news') {
 		const found = select(rows, { ...state, savedUrls });
 		get('count').textContent = found.length + '건';
@@ -272,6 +296,7 @@ for (const button of buttons) button.addEventListener('click', () => {
 	if (state.tab === button.dataset.group) return;
 	state.tab = button.dataset.group;
 	delete state.date;
+	delete state.sub;
 	save(true); render();
 });
 search.addEventListener('input', () => { state.q = search.value; save(); render(); });
