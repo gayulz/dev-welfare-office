@@ -1,0 +1,94 @@
+/* 검색으로 들어오는 정적 페이지(분류, 뉴스, 소개, 404) 전용. 색, 모서리, 테두리는 style.css의 것을 그대로 쓴다. */
+
+/* 글이 주인공이라 첫 화면보다 좁게 둔다. */
+.page.landing { max-width: 56rem; }
+/* 200% 글자에서도 단추 글이 화면 밖으로 나가지 않게 줄을 바꾼다. */
+.landing .button, .lost .button { white-space: normal; padding-block: 8px; text-align: center; }
+
+.crumbs ol { display: flex; flex-wrap: wrap; align-items: center; column-gap: 8px; margin: 0; padding: 8px 0 0; list-style: none; color: var(--muted); font-size: var(--small); }
+.crumbs li + li::before { content: "/"; content: "/" / ""; margin-right: 8px; }
+.crumbs a { color: var(--accent); font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+
+.landing-head { display: grid; justify-items: start; gap: 8px; padding-block: 8px 24px; }
+.landing-head h1 { font-size: clamp(1.625rem, 4.5vw, 2.5rem); font-weight: 900; letter-spacing: -.055em; }
+.landing-head .answer { max-width: 40em; font-size: 1.0625rem; font-weight: 600; }
+.landing-head .about { max-width: 42em; color: var(--body); }
+.byline { color: var(--muted); font-size: var(--small); }
+.landing-head .button { margin-top: 8px; }
+
+.toc { margin-bottom: 16px; border: 1px solid var(--line); border-radius: var(--radius); background: white; color: var(--accent); font-size: var(--small); }
+.toc summary { min-height: 44px; padding: 10px 12px; border-radius: var(--radius); cursor: pointer; font-weight: 700; }
+.toc ul { margin: 0; padding: 0 12px; border-top: 1px solid var(--rule); list-style: none; }
+.toc li + li { border-top: 1px solid var(--rule); }
+.toc a { display: flex; justify-content: flex-start; padding-block: 4px; text-decoration: underline; text-underline-offset: 4px; }
+.toc a:focus-visible { outline-offset: 0; box-shadow: none; }
+
+/* 서류함: 첫 화면처럼 노란 서류철 안에 흰 종이를 두고 자료마다 줄로 나눈다. */
+.entries, .brief, .posts { margin: 0; padding: var(--frame); border: 1.6px solid var(--ink); border-radius: var(--radius-frame); background: var(--tab); box-shadow: 3px 4px 0 var(--ink); list-style: none; }
+.entries > *, .brief > li, .posts > li { padding: 20px clamp(12px, 2.5vw, 24px); background: white; }
+.entries > * + *, .brief > li + li, .posts > li + li { border-top: 1px solid var(--rule); }
+.entries > :first-child, .brief > :first-child, .posts > :first-child { border-radius: var(--radius) var(--radius) 0 0; }
+.entries > :last-child, .brief > :last-child, .posts > :last-child { border-radius: 0 0 var(--radius) var(--radius); }
+.entries > :only-child, .brief > :only-child, .posts > :only-child { border-radius: var(--radius); }
+
+.group { margin-top: 32px; }
+.group > h2 { display: flex; flex-wrap: wrap; align-items: center; column-gap: 8px; margin-bottom: 8px; }
+.group > h2 a { color: var(--accent); text-decoration: underline 2px; text-underline-offset: 5px; }
+.count { color: var(--muted); font-size: var(--small); font-weight: 700; }
+
+.entry { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; scroll-margin-top: 16px; }
+.entry :is(h2, h3) { font-size: 1.1875rem; font-weight: 850; }
+.provider { margin-top: -6px; color: var(--muted); font-size: var(--small); }
+.summary { color: var(--body); }
+/* 이름과 값은 한 줄에 나란히 두고, 자리가 모자라면 값이 이름 아래로 내려간다. */
+.facts { margin: 0; font-size: var(--small); }
+.facts > div { display: flex; flex-wrap: wrap; gap: 0 12px; padding-block: 4px; border-top: 1px dashed var(--rule); }
+.facts dt { flex: 0 0 7em; color: var(--muted); font-weight: 700; }
+.facts dd { flex: 1 1 9em; min-width: 0; margin: 0; }
+/* 표는 낱말 사이에서만 줄을 바꾼다. 그래도 넘치면 페이지가 아니라 표만 옆으로 밀린다. */
+.rounds { overflow-x: auto; overflow-wrap: break-word; container-type: inline-size; }
+/* 자리가 있을 때만 날짜 하나를 한 줄에 둔다. em 기준이라 글자를 키우면 다시 줄을 바꾼다. */
+@container (min-width: 18em) { .rounds time { white-space: nowrap; } }
+.rounds table { width: 100%; border-collapse: collapse; font-size: var(--small); }
+.rounds caption { padding-bottom: 6px; font-weight: 700; text-align: left; }
+.rounds :is(th, td) { padding: 8px 6px; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
+.rounds thead th { background: #f6f7f3; color: var(--muted); }
+.landing .note { padding-left: 12px; border-left: 3px solid var(--caution-line); color: var(--caution); font-size: var(--small); }
+.source { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; font-size: var(--small); }
+.checked { color: var(--muted); }
+
+/* 줄인 목록: 자리가 있으면 마감과 비용을 이름 오른쪽에 모아 세로로 훑기 쉽게 하고, 좁으면 아래로 내린다. */
+.brief > li { display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; padding-block: 4px 14px; }
+.brief a { flex: 1 1 14em; min-width: 0; justify-content: flex-start; font-weight: 800; text-decoration: underline; text-underline-offset: 4px; }
+/* 아래 글과 붙어 있어 초점 테두리를 바짝 그린다. */
+.brief a:focus-visible { outline-offset: 0; box-shadow: none; }
+/* 첫 화면 목록의 .when 규칙(가운데 정렬, 흐린 색)을 덮는다. */
+.brief .when { color: var(--accent); font-size: var(--small); font-weight: 700; text-align: left; }
+.price { padding: 2px 8px; border-radius: var(--radius-badge); background: var(--tab-idle); font-size: var(--small); font-weight: 700; }
+.brief p { flex-basis: 100%; margin-top: 4px; color: var(--body); font-size: var(--small); }
+/* 휴대폰에서는 이름, 마감과 비용, 소개 순서를 줄마다 같게 둔다. */
+@media (max-width: 650px) { .brief a { flex-basis: 100%; } }
+
+.posts > li { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; }
+.posts a { justify-content: flex-start; font-size: 1.0625rem; font-weight: 800; text-decoration: underline; text-underline-offset: 4px; }
+.posts time { color: var(--accent); font-size: var(--small); font-weight: 700; }
+.posts p { color: var(--body); font-size: var(--small); }
+
+.story { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin-top: 16px; padding: 20px clamp(16px, 2.5vw, 32px); border: 1.6px solid var(--ink); border-radius: var(--radius-frame); background: white; }
+.story h2 { font-size: 1.25rem; }
+.story > p { max-width: 38em; color: var(--body); }
+.story > .topic { width: fit-content; padding: 2px 8px; border-radius: var(--radius-badge); background: var(--tab-idle); color: var(--ink); font-size: var(--small); font-weight: 750; }
+.story .sources a { justify-content: flex-start; max-width: 100%; }
+
+.pager { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-top: 24px; }
+.pager a { padding: 0 16px; border: 1px solid var(--line); border-radius: var(--radius); background: white; color: var(--accent); font-size: var(--small); font-weight: 700; }
+.pager a[rel="next"] { margin-left: auto; }
+
+/* 소개와 404 */
+.privacy h1 + p { margin-top: 12px; }
+#faq h3 { margin-top: 20px; font-size: 1.0625rem; font-weight: 800; }
+#faq h3 + p { margin-top: 6px; color: var(--body); }
+/* 문장 속 긴 주소는 글처럼 줄을 바꾼다. */
+#faq p a { display: inline; min-height: 0; margin: 0; padding: 0; }
+#faq p a:focus-visible { outline-offset: 2px; }
+.lost { display: flex; flex-wrap: wrap; gap: var(--gap); margin: 20px 0 0; padding: 0; list-style: none; }

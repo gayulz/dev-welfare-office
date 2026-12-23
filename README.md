@@ -16,6 +16,20 @@
 
 `data/news.json`에는 날짜와 제목, 소개, 소식 배열을 담습니다. 각 소식에는 제목과 본문, 공식 출처 이름과 HTTPS 주소를 넣습니다. 선택 항목인 `kind`, `who`, `action`에는 각각 분류, 해당하는 경우, 할 일을 비어 있지 않은 문자열로 적습니다. 분류는 보안, 도구와 서비스, 기술 블로그를 표시하며 그 밖의 값이나 없는 경우는 일반 소식으로 표시합니다. 변경 뒤에는 `node --test`로 자료와 동작을 확인합니다.
 
+## 검색용 정적 페이지
+
+배포할 때 `data/resources.js`와 `data/news.json`을 읽어 분류별 목록과 날짜별 뉴스 페이지, 사이트맵, `llms.txt`, RSS를 만듭니다. 로컬에서 확인할 때는 저장소 루트에서 다음 명령을 실행합니다.
+
+```sh
+mkdir -p dist
+cp index.html privacy.html about.html 404.html manifest.webmanifest sw.js dist/
+cp -R assets data dist/
+node scripts/build-pages.mjs dist
+python3 -m http.server 8000 --directory dist
+```
+
+첫 화면의 분류별 링크나 `http://localhost:8000/events/hackathons/` 등에서 정적 페이지를 확인합니다. 확인을 마치면 서버를 종료합니다. 분류 페이지를 추가할 때는 `scripts/page-list.mjs`에 주소, 분류, 제목과 소개를 적고 `index.html`의 `drawers`에 링크를 추가합니다.
+
 main에 반영하면 시험 통과 후 GitHub Pages 작업이 공개 파일만 배포합니다. 저장소의 Pages 배포 방식은 GitHub Actions로 설정해야 합니다.
 
 홈 화면 설치와 공유를 지원합니다. 공유 창에는 카카오톡, 문자 메시지, 링크 복사가 있습니다. 카카오톡은 카카오 SDK로 바로 열며, 키(`assets/share.js`의 `KAKAO_KEY`)는 카카오 개발자 콘솔에 등록한 `https://gayulz.github.io`에서만 동작합니다. SDK를 불러오지 못하면 기기의 공유 화면으로 넘어갑니다. 오프라인에서는 이전에 방문해 저장된 화면과 자료를 보여 줍니다. 배포 시 파일 주소에 커밋 식별자를 넣어 브라우저에 서로 다른 판의 파일이 섞이지 않도록 합니다.

@@ -2,8 +2,12 @@ name: GitHub Pages 배포
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: '10 15 * * *'
   workflow_dispatch:
 permissions: {}
+env:
+  INDEXNOW_KEY: '3800be6bb892d222e366f19010d83e84'
 concurrency:
   group: pages
   cancel-in-progress: false
@@ -12,6 +16,8 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+    outputs:
+      indexnow_payload: ${{ steps.indexnow.outputs.payload }}
     steps:
       - uses: actions/checkout@v7
       - name: 시험
@@ -21,7 +27,29 @@ jobs:
           mkdir -p _site
           cp index.html privacy.html manifest.webmanifest sw.js _site/
           cp -R assets data _site/
-          sed -i "s/site-version/$GITHUB_SHA/g" _site/index.html _site/privacy.html _site/assets/app.js _site/sw.js
+          cp about.html 404.html google81183a82ad382e90.html "${INDEXNOW_KEY}.txt" _site/
+          node scripts/build-pages.mjs _site
+          find _site -type f -name '*.html' -exec sed -i "s/site-version/$GITHUB_SHA/g" {} +
+          sed -i "s/site-version/$GITHUB_SHA/g" _site/assets/app.js _site/sw.js
+      - name: 바뀐 검색 주소 확인
+        id: indexnow
+        continue-on-error: true
+        run: |
+          node --input-type=module <<'NODE'
+          import { appendFileSync, readFileSync } from 'node:fs';
+          import { SITE } from './scripts/page-list.mjs';
+          import { changedUrls } from './scripts/build-pages.mjs';
+
+          let published = '';
+          try {
+            const response = await fetch(SITE + 'sitemap.xml', { signal: AbortSignal.timeout(10000), cache: 'no-store' });
+            if (response.ok) published = await response.text();
+          } catch {}
+          const urlList = changedUrls(published, readFileSync('_site/sitemap.xml', 'utf8'));
+          const key = process.env.INDEXNOW_KEY;
+          const payload = urlList.length ? JSON.stringify({ host: new URL(SITE).hostname, key, keyLocation: SITE + key + '.txt', urlList }) : '';
+          appendFileSync(process.env.GITHUB_OUTPUT, `payload=${payload}\n`);
+          NODE
       - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
@@ -37,3 +65,12 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v5
+      - name: IndexNow에 바뀐 주소 알림
+        if: ${{ success() && needs.build.outputs.indexnow_payload != '' }}
+        continue-on-error: true
+        env:
+          INDEXNOW_PAYLOAD: ${{ needs.build.outputs.indexnow_payload }}
+        run: |
+          curl --fail --silent --show-error --max-time 20 \
+            -H 'Content-Type: application/json; charset=utf-8' \
+            --data-binary "$INDEXNOW_PAYLOAD" https://api.indexnow.org/indexnow

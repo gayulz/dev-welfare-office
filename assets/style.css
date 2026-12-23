@@ -365,3 +365,12 @@ html:has(#saved-status:not(:empty)) { scroll-padding-top: 96px; }
 	.check { white-space: nowrap; }
 	.count-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
+/* 첫 화면과 정적 페이지가 함께 쓰는 분류 링크. 앱 화면보다 튀지 않게 조용히 둔다. */
+.drawers { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--rule); }
+.drawers h2 { color: var(--muted); font-size: var(--small); }
+.drawers ul { margin: 0; padding: 0; list-style: none; }
+/* 휴대폰에서는 두 칸, 글자를 키우면 한 칸이 된다. */
+.drawers > ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); align-items: start; gap: 12px 16px; margin-top: 4px; }
+.drawers a { justify-content: flex-start; color: var(--body); font-size: var(--small); }
+.drawers > ul > li > a { color: var(--ink); font-weight: 800; text-decoration: underline 3px var(--tab); text-underline-offset: 6px; }
+@media (hover: hover) { .drawers ul ul a:hover { text-decoration: underline; text-underline-offset: 4px; } }
