@@ -4,7 +4,7 @@ const groups = Object.keys(names);
 const subNames = {
 	benefits: ['국비 재직자', '국비 구직자', '그 밖의 지원'],
 	events: ['컨퍼런스', '해커톤', '공모전'],
-	learning: ['대학 강의', '학습 사이트', 'PDF와 전자책'],
+	learning: ['대학 강의', '학습 사이트', '체험형 학습', 'PDF와 전자책'],
 	certificates: ['국가기술', '국가공인', '민간', '해외']
 };
 const labels = { benefits: '지원 대상', events: '일정과 장소', learning: '학습 정보', certificates: '이용 조건' };

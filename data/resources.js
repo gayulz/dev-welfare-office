@@ -2410,6 +2410,369 @@ export const DATA = {
 			"subs": [
 				"PDF와 전자책"
 			]
+		},
+		{
+			"title": "Protocol Explorer",
+			"subs": [
+				"체험형 학습"
+			],
+			"provider": "Dilum Sanjaya",
+			"summary": "DNS, TCP, TLS 같은 통신 규약의 패킷이 오가는 과정을 한 단계씩 넘기며 인터넷이 작동하는 순서를 이해합니다.",
+			"field": "네트워크",
+			"language": "한국어",
+			"level": "초급부터 중급",
+			"cost": "무료",
+			"note": "설명에 전문 용어가 많습니다. 휴대폰에서도 열리지만 순서도는 옆으로 밀어 봐야 합니다.",
+			"url": "https://protocol-explorer-alpha.vercel.app/",
+			"tags": [
+				"네트워크",
+				"프로토콜",
+				"TCP",
+				"DNS",
+				"TLS"
+			],
+			"checkedAt": "2026-12-24"
+		},
+		{
+			"title": "Learn Git Branching",
+			"subs": [
+				"체험형 학습"
+			],
+			"provider": "Peter Cottle",
+			"summary": "Git 명령을 입력하고 커밋 그래프가 움직이는 것을 보며 브랜치, 병합, 리베이스를 이해합니다.",
+			"field": "Git",
+			"language": "한국어",
+			"level": "입문",
+			"cost": "무료",
+			"note": "휴대폰에서는 글자가 작아 읽기 어렵습니다.",
+			"url": "https://learngitbranching.js.org/?locale=ko",
+			"tags": [
+				"Git",
+				"브랜치",
+				"리베이스"
+			],
+			"checkedAt": "2026-12-24"
+		},
+		{
+			"title": "Flexbox Froggy",
+			"subs": [
+				"체험형 학습"
+			],
+			"provider": "Thomas Park",
+			"summary": "CSS flexbox 값을 입력해 개구리를 연잎으로 옮기며 정렬 속성을 이해합니다.",
+			"field": "CSS",
+			"language": "한국어",
+			"level": "입문",
+			"cost": "무료",
+			"note": "",
+			"url": "https://flexboxfroggy.com/#ko",
+			"tags": [
+				"CSS",
+				"flexbox",
+				"레이아웃"
+			],
+			"checkedAt": "2026-12-24"
+		},
+		{
+			"title": "Grid Garden",
+			"subs": [
+				"체험형 학습"
+			],
+			"provider": "Thomas Park",
+			"summary": "CSS grid 값을 입력해 정원의 작물에 물을 주며 격자 배치 속성을 이해합니다.",
+			"field": "CSS",
+			"language": "한국어",
+			"level": "입문",
+			"cost": "무료",
+			"note": "",
+			"url": "https://cssgridgarden.com/#ko",
+			"tags": [
+				"CSS",
+				"grid",
+				"레이아웃"
+			],
+			"checkedAt": "2026-12-24"
+		},
+		{
+			"title": "RegexLearn",
+			"subs": [
+				"체험형 학습"
+			],
+			"provider": "Aykut Kardaş",
+			"summary": "정규식을 직접 입력해 글에서 일치하는 부분이 바뀌는 것을 보며 문법을 익힙니다.",
+			"field": "정규식",
+			"language": "한국어",
+			"level": "입문",
+			"cost": "무료",
+			"note": "일부 단추와 문구는 영어입니다.",
+			"url": "https://regexlearn.com/ko",
+			"tags": [
+				"정규식",
+				"regex",
+				"문자열"
+			],
+			"checkedAt": "2026-12-24"
+		},
+		{
+			"title": "Mess With DNS",
+			"subs": [
+				"체험형 학습"
+			],
+			"provider": "Julia Evans, Marie Claire LeBlanc Flanagan",
+			"summary": "임시 하위 도메인에 DNS 레코드를 직접 만들고 들어오는 질의를 보며 DNS가 응답하는 방식을 이해합니다.",
+			"field": "네트워크",
+			"language": "영어",
+			"level": "초급부터 중급",
+			"cost": "무료",
+			"note": "가입 없이 임시 하위 도메인을 받아 씁니다. 만든 레코드가 목록에 바로 보이지 않으면 새로고침합니다.",
+			"url": "https://messwithdns.net/",
+			"tags": [
+				"DNS",
+				"도메인",
+				"네트워크"
+			],
+			"checkedAt": "2026-12-24"
+		},
+		{
+			"title": "SQLBolt",
+			"subs": [
+				"체험형 학습"
+			],
+			"provider": "SQLBolt",
+			"summary": "SQL 문장을 고치면 결과 표가 바로 바뀌는 것을 보며 조회, 조건, 조인을 익힙니다.",
+			"field": "데이터베이스",
+			"language": "영어",
+			"level": "입문",
+			"cost": "무료",
+			"note": "",
+			"url": "https://sqlbolt.com/",
+			"tags": [
+				"SQL",
+				"데이터베이스",
+				"조인"
+			],
+			"checkedAt": "2026-12-24"
+		},
+		{
+			"title": "B-trees and database indexes",
+			"subs": [
+				"체험형 학습"
+			],
+			"provider": "PlanetScale",
+			"summary": "키를 검색하고 넣으며 B-tree와 B+tree의 노드가 바뀌는 것을 보고 데이터베이스 인덱스를 이해합니다.",
+			"field": "데이터베이스",
+			"language": "영어",
+			"level": "중급",
+			"cost": "무료",
+			"note": "기업 블로그 글이라 자사 유료 서비스 광고가 있습니다. 글과 그림은 로그인 없이 볼 수 있습니다.",
+			"url": "https://planetscale.com/blog/btrees-and-database-indexes",
+			"tags": [
+				"B-tree",
+				"인덱스",
+				"MySQL"
+			],
+			"checkedAt": "2026-12-24"
+		},
+		{
+			"title": "Memory Allocation",
+			"subs": [
+				"체험형 학습"
+			],
+			"provider": "Sam Rose",
+			"summary": "슬라이더와 그림을 움직이며 메모리를 나눠 주고 돌려받는 할당기의 원리를 이해합니다.",
+			"field": "운영체제",
+			"language": "영어",
+			"level": "초급부터 중급",
+			"cost": "무료",
+			"note": "",
+			"url": "https://samwho.dev/memory-allocation/",
+			"tags": [
+				"메모리",
+				"malloc",
+				"운영체제"
+			],
+			"checkedAt": "2026-12-24"
+		},
+		{
+			"title": "Load Balancing",
+			"subs": [
+				"체험형 학습"
+			],
+			"provider": "Sam Rose",
+			"summary": "서버로 요청이 흘러가는 모습을 재생하며 부하 분산 방식의 차이를 이해합니다.",
+			"field": "시스템 설계",
+			"language": "영어",
+			"level": "초급부터 중급",
+			"cost": "무료",
+			"note": "",
+			"url": "https://samwho.dev/load-balancing/",
+			"tags": [
+				"로드밸런싱",
+				"서버",
+				"시스템 설계"
+			],
+			"checkedAt": "2026-12-24"
+		},
+		{
+			"title": "VisuAlgo",
+			"subs": [
+				"체험형 학습"
+			],
+			"provider": "Steven Halim (National University of Singapore)",
+			"summary": "정렬, 트리, 그래프 알고리즘을 값과 함께 재생하며 자료가 바뀌는 순서를 이해합니다.",
+			"field": "알고리즘",
+			"language": "영어",
+			"level": "초급부터 중급",
+			"cost": "무료",
+			"note": "로그인 없이 쓸 수 있습니다. 한국어 화면은 없고 휴대폰에서는 글자가 작습니다.",
+			"url": "https://visualgo.net/en",
+			"tags": [
+				"알고리즘",
+				"자료구조",
+				"정렬"
+			],
+			"checkedAt": "2026-12-24"
+		},
+		{
+			"title": "Python Tutor",
+			"subs": [
+				"체험형 학습"
+			],
+			"provider": "Python Tutor",
+			"summary": "Python, Java, C, JavaScript 코드를 한 줄씩 실행하며 변수와 객체가 어떻게 연결되는지 이해합니다.",
+			"field": "프로그래밍 기초",
+			"language": "영어",
+			"level": "입문",
+			"cost": "무료",
+			"note": "광고와 후원 안내가 있습니다.",
+			"url": "https://pythontutor.com/",
+			"tags": [
+				"Python",
+				"Java",
+				"디버깅",
+				"메모리"
+			],
+			"checkedAt": "2026-12-24"
+		},
+		{
+			"title": "JavaScript Visualizer 9000",
+			"subs": [
+				"체험형 학습"
+			],
+			"provider": "Andrew Dillon",
+			"summary": "코드를 한 단계씩 실행하며 호출 스택, 태스크 큐, 마이크로태스크 큐가 움직이는 순서를 이해합니다.",
+			"field": "JavaScript",
+			"language": "영어",
+			"level": "초급부터 중급",
+			"cost": "무료",
+			"note": "휴대폰에서는 쓰기 어렵습니다.",
+			"url": "https://www.jsv9000.app/",
+			"tags": [
+				"JavaScript",
+				"이벤트 루프",
+				"비동기"
+			],
+			"checkedAt": "2026-12-24"
+		},
+		{
+			"title": "NandGame",
+			"subs": [
+				"체험형 학습"
+			],
+			"provider": "Olav Junker Kjær",
+			"summary": "부품을 끌어다 선으로 이어 NAND 게이트부터 컴퓨터까지 만들며 컴퓨터의 구조를 이해합니다.",
+			"field": "컴퓨터 구조",
+			"language": "영어",
+			"level": "초급부터 중급",
+			"cost": "무료",
+			"note": "한국어 화면은 없고 휴대폰에서는 화면이 매우 작습니다.",
+			"url": "https://nandgame.com/",
+			"tags": [
+				"논리회로",
+				"컴퓨터 구조",
+				"NAND"
+			],
+			"checkedAt": "2026-12-24"
+		},
+		{
+			"title": "A Neural Network Playground",
+			"subs": [
+				"체험형 학습"
+			],
+			"provider": "Daniel Smilkov, Shan Carter (TensorFlow)",
+			"summary": "층, 뉴런, 학습률을 바꾸고 학습을 돌리며 신경망이 경계를 나누는 과정을 이해합니다.",
+			"field": "AI",
+			"language": "영어",
+			"level": "입문",
+			"cost": "무료",
+			"note": "휴대폰에서는 화면이 작게 보입니다.",
+			"url": "https://playground.tensorflow.org/",
+			"tags": [
+				"신경망",
+				"머신러닝",
+				"딥러닝"
+			],
+			"checkedAt": "2026-12-24"
+		},
+		{
+			"title": "Transformer Explainer",
+			"subs": [
+				"체험형 학습"
+			],
+			"provider": "Polo Club of Data Science (Georgia Tech)",
+			"summary": "문장을 넣고 다음 낱말 확률을 만들며 Transformer의 어텐션 계산 흐름을 이해합니다.",
+			"field": "AI",
+			"language": "영어",
+			"level": "중급",
+			"cost": "무료",
+			"note": "처음 열 때 모델 파일을 약 600MB 내려받습니다. 컴퓨터와 와이파이에서 여는 편이 좋습니다.",
+			"url": "https://poloclub.github.io/transformer-explainer/",
+			"tags": [
+				"LLM",
+				"Transformer",
+				"어텐션"
+			],
+			"checkedAt": "2026-12-24"
+		},
+		{
+			"title": "The Secret Lives of Data: Raft",
+			"subs": [
+				"체험형 학습"
+			],
+			"provider": "Ben Johnson",
+			"summary": "서버 여러 대가 지도자를 뽑고 기록을 맞추는 과정을 그림으로 한 장면씩 넘기며 분산 합의를 이해합니다.",
+			"field": "분산 시스템",
+			"language": "영어",
+			"level": "중급",
+			"cost": "무료",
+			"note": "오래전에 만든 자료이며 주로 Continue 단추로 장면을 넘기며 봅니다.",
+			"url": "https://thesecretlivesofdata.com/raft/",
+			"tags": [
+				"Raft",
+				"분산 합의",
+				"분산 시스템"
+			],
+			"checkedAt": "2026-12-24"
+		},
+		{
+			"title": "K8s Games",
+			"subs": [
+				"체험형 학습"
+			],
+			"provider": "Rohit (rohitg00)",
+			"summary": "파드 같은 자원을 3D 화면에 배치하고 kubectl 명령을 쓰며 쿠버네티스 구성 요소를 이해합니다.",
+			"field": "쿠버네티스",
+			"language": "영어",
+			"level": "초급부터 중급",
+			"cost": "무료",
+			"note": "개인이 만든 모의 실험이라 실제 클러스터와 다를 수 있습니다.",
+			"url": "https://k8sgames.com/",
+			"tags": [
+				"Kubernetes",
+				"kubectl",
+				"컨테이너"
+			],
+			"checkedAt": "2026-12-24"
 		}
 	],
 	"certificates": [

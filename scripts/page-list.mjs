@@ -50,8 +50,8 @@ export const pages = [
 	{
 		path: 'learning/', tab: 'learning', name: '무료 학습',
 		heading: '개발자 무료 강의와 책',
-		title: '개발자 무료 강의, 학습 사이트, 무료 책 모음',
-		about: '무료로 공개됐거나 일부를 무료로 볼 수 있는 대학 강의와 학습 사이트, 책을 분야와 난이도, 언어와 함께 모았습니다.'
+		title: '개발자 무료 강의, 학습 사이트, 체험형 학습, 무료 책 모음',
+		about: '무료로 공개됐거나 일부를 무료로 볼 수 있는 대학 강의와 학습 사이트, 체험형 학습 사이트, 책을 분야와 난이도, 언어와 함께 모았습니다.'
 	},
 	{
 		path: 'learning/university/', tab: 'learning', sub: '대학 강의', name: '대학 강의',
@@ -64,6 +64,12 @@ export const pages = [
 		heading: '무료 코딩 강의 사이트',
 		title: '무료 코딩 강의 사이트 모음',
 		about: '코딩을 무료로 배우거나 일부를 무료로 볼 수 있는 강의 사이트와 실습 사이트를 분야와 난이도, 언어와 함께 모았습니다.'
+	},
+	{
+		path: 'learning/interactive/', tab: 'learning', sub: '체험형 학습', name: '체험형 학습',
+		heading: '눈으로 보고 움직이며 배우는 개발 학습 사이트',
+		title: '알고리즘, 네트워크, Git을 움직이며 배우는 체험형 학습 사이트',
+		about: '화면을 움직이거나 조작하며 개발 지식의 원리를 이해하는 무료 사이트를 분야와 난이도, 언어와 함께 모았습니다.'
 	},
 	{
 		path: 'learning/books/', tab: 'learning', sub: 'PDF와 전자책', name: '무료 책과 PDF',

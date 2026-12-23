@@ -8,7 +8,7 @@ import { validDate, safeUrl, validNews } from '../assets/catalog.js';
 const subTable = {
 	benefits: ['국비 재직자', '국비 구직자', '그 밖의 지원'],
 	events: ['컨퍼런스', '해커톤', '공모전'],
-	learning: ['대학 강의', '학습 사이트', 'PDF와 전자책'],
+	learning: ['대학 강의', '학습 사이트', '체험형 학습', 'PDF와 전자책'],
 	certificates: ['국가기술', '국가공인', '민간', '해외']
 };
 
