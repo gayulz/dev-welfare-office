@@ -144,7 +144,7 @@ function entry(row, id, today, heading) {
 }
 
 function brief(row, href) {
-	return `<li><a href="${escape(href)}">${escape(row.title)}</a>${row.schedule ? `<span class="when">${escape(row.schedule)}</span>` : ''}${row.cost ? `<span class="price">${escape(row.cost)}</span>` : ''}${row.summary ? `<p>${escape(row.summary)}</p>` : ''}</li>`;
+	return `<li><a href="${escape(href)}">${escape(row.title)}</a><span class="meta">${row.schedule ? `<span class="when">${escape(row.schedule)}</span>` : ''}${row.cost ? `<span class="price">${escape(row.cost)}</span>` : ''}</span>${row.summary ? `<p>${escape(row.summary)}</p>` : ''}</li>`;
 }
 
 function collectionBody(page, plan, today) {

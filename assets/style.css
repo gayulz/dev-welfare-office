@@ -79,24 +79,22 @@ header .intro { grid-row: 1 / 3; align-self: center; padding-top: 24px; }
 .desk { grid-column: 2; grid-row: 2; align-self: center; justify-self: center; width: min(100%, 278px); }
 
 .tabs { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; }
-.tabs .news-tab { margin-left: 8px; }
 .tabs button { min-height: 54px; padding: 8px 4px; border: 1.6px solid var(--ink); border-bottom: 0; border-radius: 12px 12px 0 0; background: var(--tab-idle); font-size: var(--small); font-weight: 700; }
 .tabs button[aria-pressed="true"] { position: relative; z-index: 1; background: var(--tab); }
 .tabs button[aria-pressed="true"]::after { content: ""; position: absolute; inset: 100% 0 auto; height: 3px; background: var(--tab); }
 .tabs button:focus-visible { position: relative; z-index: 2; }
 .number { color: var(--body); white-space: nowrap; }
-/* 여섯 칸 탭이 좁은 구간에서 '행사와 대회'가 두 줄이 되지 않게 간격을 줄인다. */
-@media (min-width: 800px) and (max-width: 899px) { .tabs button { gap: 4px; padding-inline: 2px; } }
 
-.folder { padding: var(--frame); border: 1.6px solid var(--ink); border-radius: 0 12px var(--radius-frame) var(--radius-frame); background: var(--tab); box-shadow: 3px 4px 0 var(--ink); }
-.tabs:has(.news-tab[aria-pressed="true"]) + .folder { border-top-right-radius: 0; }
+.folder { padding: var(--frame); border: 1.6px solid var(--ink); border-radius: 0 0 var(--radius-frame) var(--radius-frame); background: var(--tab); box-shadow: 3px 4px 0 var(--ink); }
 .sheet { padding-inline: clamp(16px, 2.5vw, 32px); border: 1px solid #786436; border-radius: var(--radius); background: white; }
 
-.tools { display: flex; align-items: center; gap: 24px; padding-block: 20px; }
+.tools { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; padding-block: 20px; container-type: inline-size; }
 .search { position: relative; display: flex; flex: 1; align-items: center; min-width: 0; max-width: 520px; }
 .search svg { position: absolute; left: 16px; pointer-events: none; }
 input:not([type="checkbox"]) { width: 100%; min-width: 0; min-height: 44px; margin: 0; padding: 0 12px; border: 1px solid var(--line); border-radius: var(--radius); background: white; appearance: none; }
 .search input { min-height: 48px; padding-block: 3px 0; padding-left: 48px; }
+/* rem 기준이라 글자를 키우면 넓은 화면에서도 검색칸이 한 줄을 다 쓴다. */
+@container (max-width: 34rem) { .search { flex-basis: 100%; max-width: none; } }
 input::placeholder { color: var(--muted); opacity: 1; }
 .check { display: inline-flex; align-items: center; gap: var(--gap); min-height: 44px; cursor: pointer; font-size: var(--small); font-weight: 700; }
 .check input { width: 20px; height: 20px; margin: 0; cursor: pointer; accent-color: var(--accent); }
@@ -126,15 +124,19 @@ article + article { border-top: 1px solid var(--rule); }
 [data-key="provider"] { color: var(--muted); }
 [data-key="label"] { display: none; margin-right: 8px; font-weight: 700; }
 [data-key="note"] { padding-left: 12px; border-left: 3px solid var(--caution-line); color: var(--caution); }
-.cost { display: inline-flex; flex-direction: column; align-items: center; justify-self: center; padding: 4px 8px; border-radius: var(--radius-badge); background: #fff0dc; color: #8b3912; font-weight: 700; line-height: 1.4; text-align: center; }
-.cost span { white-space: nowrap; }
+.cost, .prices { display: inline-flex; flex-direction: column; align-items: center; }
+.cost { justify-self: center; max-width: 100%; padding: 4px 8px; border-radius: var(--radius-badge); background: #fff0dc; color: #8b3912; font-weight: 700; line-height: 1.4; text-align: center; }
+.prices span, .cost small { text-wrap: balance; }
+.cost small { font-size: .8125rem; }
 .is-free .cost { background: #e5f5e8; color: #11633e; }
 .record-details { display: contents; }
 .reference { display: grid; gap: var(--gap); }
+/* 글자를 키우면 단추 글이 테두리에 붙지 않게 줄을 바꾼다. */
+.reference .button { padding-block: 8px; white-space: normal; }
 .when { color: var(--muted); text-align: center; }
 .when b { display: none; font-weight: 400; }
 .toggle { display: none; }
-@media (min-width: 800px) {
+@media (min-width: 960px) {
 	.kind, .cost, .reference { grid-row: 1 / 3; }
 	.kind { grid-column: 1; margin-top: -4px; }
 	.overview { grid-column: 2; grid-row: 1; }
@@ -260,14 +262,16 @@ footer { display: flex; align-items: center; justify-content: space-between; gap
 @media (max-width: 1040px) {
 	.page { width: 94%; }
 	.sheet { padding-inline: 16px; }
-	.ruling, article { grid-template-columns: 72px minmax(0, 1.4fr) minmax(0, 1fr) 112px 6.5rem; column-gap: 16px; padding-inline: 4px; }
+}
+/* 표의 칸은 화면 틀보다 늦게 넓힌다. 1040px에서 함께 바꾸면 자료명 칸이 갑자기 좁아진다. */
+@media (max-width: 1159px) {
+	.ruling, article { grid-template-columns: 72px minmax(0, 1.4fr) minmax(0, 1fr) 120px 6.5rem; column-gap: 16px; padding-inline: 4px; }
 	.kind { flex-direction: column; gap: 4px; text-align: center; }
 	.ruling span:first-child { text-align: center; }
 }
-@media (max-width: 799px) {
+@media (max-width: 959px) {
 	.ruling { display: none; }
 	.tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; isolation: isolate; }
-	.tabs .news-tab { margin-left: 0; }
 	.tabs button {
 		--bottom: 0px;
 		--side: 0px;
@@ -294,16 +298,21 @@ footer { display: flex; align-items: center; justify-content: space-between; gap
 	.tabs button[aria-pressed="true"]::after { right: var(--side); }
 	.tabs button:not(:nth-child(3n+1)) { margin-left: -9px; box-shadow: -3px 0 0 rgb(37 40 34 / 22%); }
 	.tabs button:nth-child(n+4) { box-shadow: 0 -3px 0 rgb(37 40 34 / 28%); }
-	.tabs button:nth-child(n+5) { box-shadow: -3px -3px 0 rgb(37 40 34 / 28%); }
-	.folder { border-top-right-radius: 0; }
+	/* 위와 왼쪽 3px 그림자를 바닥까지 잇는다. 그림자를 두 겹으로 하면 겹친 곳이 진해져 번짐을 쓴다. */
+	.tabs button:nth-child(n+5) { box-shadow: -1.5px -1.5px 0 1.5px rgb(37 40 34 / 28%); }
+	footer { flex-wrap: wrap; gap: 4px 24px; }
+	footer p { flex-basis: 100%; }
+	footer > a:last-of-type { margin-right: auto; }
 	.tools { gap: 16px; border-bottom: 1px solid var(--rule); }
 	.subs { padding-block: 12px; border-bottom: 1px solid var(--rule); }
 	article { display: flex; flex-wrap: wrap; gap: 8px; padding: 20px 0; }
 	article > :is(.kind, .cost) { order: -1; }
 	article > .kind { flex: 1 0 auto; flex-direction: row; align-self: center; gap: var(--gap); }
 	.kind svg { width: 32px; height: 32px; padding: 6px; }
-	article > .cost { flex-flow: row wrap; align-self: center; justify-content: center; gap: 10px 6px; min-height: 32px; max-width: 100%; padding-inline: 6px; font-size: .875rem; }
-	.cost span + span { padding-left: 6px; border-left: 1px solid currentColor; }
+	article > .cost { align-self: center; align-items: flex-start; justify-content: center; min-height: 32px; overflow: hidden; padding-inline: 6px; font-size: .875rem; text-align: left; }
+	/* 나눔 막대는 칸 사이 틈에 둔다. 줄 맨 앞에 온 칸의 막대는 배지 밖으로 나가 잘린다. */
+	.prices { flex-flow: row wrap; column-gap: 13px; }
+	.prices span { margin-left: -7px; padding-left: 6px; border-left: 1px solid currentColor; }
 	article > :not(.kind, .cost), .record-details > * { flex-basis: 100%; }
 	.overview { margin-top: 4px; }
 	[data-key="label"] { display: inline; }
@@ -326,25 +335,27 @@ footer { display: flex; align-items: center; justify-content: space-between; gap
 	.reference { display: grid; justify-content: stretch; }
 	.when { text-align: left; }
 	.reference .actions { width: 100%; }
-	footer { flex-direction: column; align-items: flex-start; gap: 4px; }
 }
 @media (max-width: 410px) {
 	.page { width: calc(100% - 32px); }
 }
+/* 320px에서 건수만 다음 줄로 떨어지지 않게 한다. */
+@media (max-width: 340px) { .tools { column-gap: 12px; } .check { gap: 4px; } }
 /* 애플 기본 글꼴은 줄 안에서 위로 치우쳐 있어, 글꼴 여백을 잘라 상하 여백을 같게 한다. */
 @supports (text-box: trim-both cap alphabetic) {
-	.button > span, .tabs span, .subs span, .cost span, .check span { display: block; text-box: trim-both cap alphabetic; }
-	.cost { gap: 10px; padding-block: 9px; }
+	.button > span, .tabs span, .subs span, .prices span, .cost small, .check span { display: block; text-box: trim-both cap alphabetic; }
+	.cost, .prices { row-gap: calc(1lh - 1cap); }
+	.cost { padding-block: calc(4px + (1lh - 1cap) / 2); }
 	.tabs button { row-gap: 9px; }
 }
 
 /* 켤 때마다 오류 문구가 스치지 않게, 5초가 지나도 스크립트가 숨기지 못했을 때만 보인다. */
 #loading { animation: show-loading 0s 5s both; }
 @keyframes show-loading { from { visibility: hidden; } }
-/* 별 단추(44px)가 줄 높이를 늘리지 않게 위아래로 9px씩 겹친다. */
-.title-line { display: flex; align-items: flex-start; margin-block: -9px; }
-.title-line h2 { flex: 1; min-width: 0; padding-block: 9px; }
-.star { flex: none; width: 44px; color: var(--accent); }
+/* 별 단추(44px)는 제목 첫 줄(1.3125rem * 1.3)의 가운데에 두어 글자를 키워도 어긋나지 않게 한다. */
+.title-line { display: flex; align-items: flex-start; }
+.title-line h2 { flex: 1; min-width: 0; }
+.star { flex: none; width: 44px; margin-block: calc((1.70625rem - 44px) / 2); color: var(--accent); }
 /* 이웃한 제목과 비용 표시를 침범하지 않게 초점 테두리를 단추 안쪽에 그린다. */
 .star:focus-visible { outline-offset: -4px; box-shadow: none; }
 .star[aria-pressed="true"] svg { fill: var(--tab); }
@@ -358,7 +369,7 @@ html:has(#saved-status:not(:empty)) { scroll-padding-top: 96px; }
 .privacy section a { margin: -10px; padding-inline: 10px; }
 .privacy section a:focus-visible { outline-offset: -10px; box-shadow: none; }
 .privacy > p:last-child { margin-top: 16px; }
-@media (max-width: 799px) {
+@media (max-width: 959px) {
 	.star { margin-right: -10px; }
 }
 @media (max-width: 650px) {
@@ -374,3 +385,6 @@ html:has(#saved-status:not(:empty)) { scroll-padding-top: 96px; }
 .drawers a { justify-content: flex-start; color: var(--body); font-size: var(--small); }
 .drawers > ul > li > a { color: var(--ink); font-weight: 800; text-decoration: underline 3px var(--tab); text-underline-offset: 6px; }
 @media (hover: hover) { .drawers ul ul a:hover { text-decoration: underline; text-underline-offset: 4px; } }
+/* 태블릿은 세 칸까지만 둔다. 두 칸을 넘지 않는 휴대폰 폭에서는 마지막 묶음이 한 줄을 다 쓴다. */
+@media (max-width: 959px) { .drawers > ul { grid-template-columns: repeat(auto-fit, minmax(min(100%, max(9rem, 30%)), 1fr)); } }
+@media (max-width: 480px) { .drawers > ul > li:last-child { grid-column: 1 / -1; } }

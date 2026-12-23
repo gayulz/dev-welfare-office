@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { prepare, select, countRows, parseState, stateUrl, selectNews, selectNewsItems, openNewsDate, readSaved, toggleSaved } from '../assets/catalog.js';
+import { prepare, select, countRows, parseState, stateUrl, selectNews, selectNewsItems, openNewsDate, readSaved, toggleSaved, costParts } from '../assets/catalog.js';
 
 const data = {
 	benefits: [{ title: '지원 제도', provider: '기관', cost: '무료', tags: ['개발'] }],
@@ -245,4 +245,13 @@ test('접수 마감이 있는 대회는 일정에 마감을 쓰고 진행 기간
 	assert.deepEqual(view({ subs: ['해커톤'], kind: 'directory' }), ['대회 모음', '대회 모음\u00a0/ 온라인', '온라인']);
 	// 컨퍼런스는 바뀌지 않는다
 	assert.deepEqual(view({ subs: ['컨퍼런스'], kind: 'recurring', applyBy: '2027-01-04' }), ['정기 행사', '정기 행사\u00a0/ 온라인\u00a0/ 신청 마감 2027.01.04', '온라인\u00a0/ 신청 마감 2027.01.04']);
+});
+
+test('비용 글은 괄호 속 쉼표에서 나누지 않고 금액과 괄호 설명으로 나눈다', () => {
+	assert.deepEqual(costParts('1급 45,000원, 2급 35,000원, 3급 30,000원(자격증 발급료 2,000원 별도)'), { prices: ['1급 45,000원', '2급 35,000원', '3급 30,000원'], note: '(자격증 발급료 2,000원 별도)' });
+	assert.deepEqual(costParts('1급 68,000원, 2급 38,000원(부가가치세 포함, 결제대행수수료 1,000원 별도)'), { prices: ['1급 68,000원', '2급 38,000원'], note: '(부가가치세 포함, 결제대행수수료 1,000원 별도)' });
+	assert.deepEqual(costParts('무료'), { prices: ['무료'], note: '' });
+	assert.deepEqual(costParts('필기 19,400원, 실기 22,600원'), { prices: ['필기 19,400원', '실기 22,600원'], note: '' });
+	assert.deepEqual(costParts(''), { prices: [], note: '' });
+	assert.deepEqual(costParts(), { prices: [], note: '' });
 });

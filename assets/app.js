@@ -1,5 +1,5 @@
 import { DATA } from '../data/resources.js?v=site-version';
-import { prepare, select, countRows, parseState, stateUrl, validNews, safeUrl, selectNews, selectNewsItems, openNewsDate, readSaved, toggleSaved } from './catalog.js?v=site-version';
+import { prepare, select, countRows, parseState, stateUrl, validNews, safeUrl, selectNews, selectNewsItems, openNewsDate, readSaved, toggleSaved, costParts } from './catalog.js?v=site-version';
 import { share, shareUrl } from './share.js?v=site-version';
 
 const rows = prepare(DATA);
@@ -10,7 +10,7 @@ const saved = get('saved');
 let savedUrls;
 try { savedUrls = readSaved(localStorage); } catch { savedUrls = []; }
 const buttons = document.querySelectorAll('[data-group]');
-const media = matchMedia('(max-width: 799px)');
+const media = matchMedia('(max-width: 959px)');
 let state = parseState(location.search);
 let news = null;
 let newsFailed = false;
@@ -62,11 +62,11 @@ function record(item, index) {
 	} else source.replaceWith(document.createTextNode('공식 링크 확인 필요'));
 	el.querySelector('.terms').hidden = media.matches && !item.conditionMobile;
 	const cost = el.querySelector('.cost');
-	cost.replaceChildren(...(item.cost || '').split(/,\s+/).map(text => {
-		const span = document.createElement('span');
-		span.textContent = text;
-		return span;
-	}).flatMap((span, index) => index ? [' ', span] : [span]));
+	const { prices, note } = costParts(item.cost);
+	const list = document.createElement('span');
+	list.className = 'prices';
+	list.append(...prices.flatMap((price, index) => index ? [' ', newsElement('span', '', price)] : [newsElement('span', '', price)]));
+	cost.replaceChildren(list, ...note ? [' ', newsElement('small', '', note)] : []);
 	const detail = el.querySelector('.record-details');
 	const shareButton = el.querySelector('.share-record');
 	shareButton.setAttribute('aria-label', item.title + ' 공유');

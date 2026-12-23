@@ -141,3 +141,10 @@ export function selectNewsItems(post, query) {
 export function openNewsDate(posts, date) {
 	return posts.some(post => post.date === date) ? date : posts[0]?.date;
 }
+
+// 비용 글을 금액 목록과 끝의 괄호 설명으로 나눈다. 괄호 속 쉼표에서는 나누지 않는다.
+// ponytail: 겹괄호는 다루지 않는다. 자료에 생기면 괄호 깊이를 세는 방식으로 바꾼다.
+export function costParts(text = '') {
+	const note = text.match(/\([^()]*\)$/)?.[0] || '';
+	return { prices: text.slice(0, text.length - note.length).split(/,\s+(?![^()]*\))/).filter(Boolean), note };
+}

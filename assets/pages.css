@@ -58,14 +58,16 @@
 .checked { color: var(--muted); }
 
 /* 줄인 목록: 자리가 있으면 마감과 비용을 이름 오른쪽에 모아 세로로 훑기 쉽게 하고, 좁으면 아래로 내린다. */
-.brief > li { display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; padding-block: 4px 14px; }
+.brief > li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding-block: 4px 14px; }
 .brief a { flex: 1 1 14em; min-width: 0; justify-content: flex-start; font-weight: 800; text-decoration: underline; text-underline-offset: 4px; }
 /* 아래 글과 붙어 있어 초점 테두리를 바짝 그린다. */
 .brief a:focus-visible { outline-offset: 0; box-shadow: none; }
+/* 마감과 비용은 떨어지지 않게 묶어, 자리가 모자라면 함께 이름 아래로 내린다. */
+.brief .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
 /* 첫 화면 목록의 .when 규칙(가운데 정렬, 흐린 색)을 덮는다. */
 .brief .when { color: var(--accent); font-size: var(--small); font-weight: 700; text-align: left; }
 .price { padding: 2px 8px; border-radius: var(--radius-badge); background: var(--tab-idle); font-size: var(--small); font-weight: 700; }
-.brief p { flex-basis: 100%; margin-top: 4px; color: var(--body); font-size: var(--small); }
+.brief p { flex-basis: 100%; color: var(--body); font-size: var(--small); }
 /* 휴대폰에서는 이름, 마감과 비용, 소개 순서를 줄마다 같게 둔다. */
 @media (max-width: 650px) { .brief a { flex-basis: 100%; } }
 
