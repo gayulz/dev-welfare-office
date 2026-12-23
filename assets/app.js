@@ -70,7 +70,7 @@ function record(item, index) {
 	const detail = el.querySelector('.record-details');
 	const shareButton = el.querySelector('.share-record');
 	shareButton.setAttribute('aria-label', item.title + ' 공유');
-	shareButton.addEventListener('click', () => share(item.title, shareUrl({ tab: item.group, q: item.title })));
+	shareButton.addEventListener('click', () => share(item.title, shareUrl({ tab: item.group, q: item.title }), shareButton));
 	const toggle = el.querySelector('.toggle');
 	detail.id = 'detail-' + index;
 	detail.hidden = media.matches;
@@ -232,7 +232,7 @@ get('news-past').addEventListener('click', () => {
 get('news-share').addEventListener('click', () => {
 	const posts = selectNews(news, '');
 	const post = posts.find(item => item.date === openNewsDate(posts, state.date));
-	if (post) share(post.title, shareUrl({ tab: 'news', date: post.date }));
+	if (post) share(post.title, shareUrl({ tab: 'news', date: post.date }), get('news-share'));
 });
 function updateSubs(subs, total) {
 	const box = get('subs');

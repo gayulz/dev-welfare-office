@@ -1,4 +1,7 @@
 const canonical = 'https://gayulz.github.io/dev-welfare-office/';
+// 카카오 앱의 JavaScript 키. 웹에 공개되는 값이라 코드에 두어도 된다.
+// 카카오 개발자 콘솔에 등록한 https://gayulz.github.io 에서만 동작하고, 비우면 기기 공유 화면을 쓴다.
+const KAKAO_KEY = '51ca645b461a1ae1e6ccbdee84d465ff';
 
 export function shareUrl(state = {}) {
 	const url = new URL(canonical);
@@ -6,25 +9,89 @@ export function shareUrl(state = {}) {
 	return url.href;
 }
 
-export async function share(title, url) {
-	if (navigator.share) {
-		try { await navigator.share({ title, url }); return; }
-		catch (error) { if (error.name === 'AbortError') return; }
-	}
-	const dialog = document.getElementById('share-dialog');
-	document.getElementById('share-address').value = url;
-	document.getElementById('share-sms').href = 'sms:?body=' + encodeURIComponent(title + ' ' + url);
-	document.getElementById('share-status').textContent = '';
+// 카카오톡 단추가 쓸 방법. null이면 단추를 숨긴다.
+export function kakaoMethod(key, { canShare, touch }) {
+	if (key) return 'sdk';
+	return canShare && touch ? 'device' : null;
+}
+
+export function kakaoMessage(title, url) {
+	const link = { webUrl: url, mobileWebUrl: url };
+	const description = url === canonical ? '개발자를 위한 지원 혜택, 행사, 학습 자료, 자격증, 뉴스' : '개발자 혜택서랍에서 자세히 보기';
+	return {
+		objectType: 'feed',
+		content: { title, description, imageUrl: canonical + 'assets/share.png', imageWidth: 1200, imageHeight: 630, link },
+		buttons: [{ title: '자세히 보기', link }]
+	};
+}
+
+const get = id => document.getElementById(id);
+// 지금 공유 창에 담긴 자료와 창을 연 단추
+let current;
+let sdk;
+
+// 공유 창을 처음 열 때 한 번만 부른다. 카카오톡 단추를 누른 뒤에 부르면 팝업이 막힌다.
+function loadKakao() {
+	if (sdk) return;
+	sdk = document.createElement('script');
+	sdk.src = 'https://t1.kakaocdn.net/kakao_js_sdk/2.8.5/kakao.min.js';
+	sdk.integrity = 'sha384-v6JKY3z4FUkWq21oZDHZe74YvuPk/WUrVLrDHTBojHXClOSa3iXy7sCXPY1jkFbj';
+	sdk.crossOrigin = 'anonymous';
+	sdk.onload = () => window.Kakao.init(KAKAO_KEY);
+	// 내려받기에 실패하면 지워서, 다음에 창을 열 때 다시 부른다.
+	sdk.onerror = () => { sdk.remove(); sdk = null; };
+	document.head.append(sdk);
+}
+
+export function share(title, url, trigger) {
+	current = { title, url, trigger };
+	get('share-title').textContent = title;
+	get('share-address').textContent = decodeURI(url);
+	get('share-sms').href = 'sms:?body=' + encodeURIComponent(title + ' ' + url);
+	get('share-status').textContent = '';
+	const method = kakaoMethod(KAKAO_KEY, { canShare: !!navigator.share, touch: matchMedia('(pointer: coarse)').matches });
+	get('share-kakao').hidden = !method;
+	get('share-hint').hidden = method !== 'device';
+	if (method === 'sdk') loadKakao();
+	const dialog = get('share-dialog');
 	if (!dialog.open) dialog.showModal();
 }
 
 if (typeof document !== 'undefined') {
-	const get = id => document.getElementById(id);
-	get('share-site').addEventListener('click', () => share('개발자 혜택서랍', shareUrl()));
+	get('share-site').addEventListener('click', event => share('개발자 혜택서랍', shareUrl(), event.currentTarget));
+	const dialog = get('share-dialog');
+	// 창 바깥(가림막)을 누르면 닫는다. 가림막을 눌러도 대상은 dialog라서 좌표로 가른다.
+	dialog.addEventListener('click', event => {
+		if (event.target !== dialog) return;
+		const box = dialog.getBoundingClientRect();
+		if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) dialog.close();
+	});
+	// Safari는 눌러도 단추에 초점을 주지 않으므로, 연 단추를 기억해 두었다가 돌려준다.
+	dialog.addEventListener('close', () => current.trigger.focus({ preventScroll: true }));
+	get('share-kakao').addEventListener('click', async () => {
+		const { title, url } = current;
+		const status = get('share-status');
+		status.textContent = '';
+		if (KAKAO_KEY) {
+			// SDK를 불러오지 못했거나 sendDefault가 오류를 던지면 아래의 기기 공유로 넘어간다.
+			try { window.Kakao.Share.sendDefault(kakaoMessage(title, url)); return; } catch {}
+		}
+		try { await navigator.share({ title, url }); dialog.close(); }
+		catch (error) {
+			// 사용자가 공유 화면을 닫은 것(AbortError)은 알리지 않는다.
+			if (error.name !== 'AbortError') status.textContent = KAKAO_KEY ? '카카오톡을 열지 못했습니다. 링크 복사를 써 주세요.' : '공유 화면을 열지 못했습니다. 링크 복사를 써 주세요.';
+		}
+	});
 	get('share-copy').addEventListener('click', async () => {
 		const address = get('share-address');
-		try { await navigator.clipboard.writeText(address.value); get('share-status').textContent = '링크를 복사했습니다.'; }
-		catch { get('share-status').textContent = '주소를 직접 선택해 복사해 주세요.'; address.focus(); address.select(); }
+		const status = get('share-status');
+		try { await navigator.clipboard.writeText(current.url); status.textContent = '링크를 복사했습니다.'; }
+		catch {
+			// 복사가 막히면 주소 원문을 보여 주고 선택해 둔다.
+			address.textContent = current.url;
+			getSelection().selectAllChildren(address);
+			status.textContent = '주소를 직접 선택해 복사해 주세요.';
+		}
 	});
 	const install = get('install');
 	const standalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;

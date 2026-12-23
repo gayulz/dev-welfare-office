@@ -26,7 +26,7 @@
 				<h1>개발자 혜택서랍</h1>
 				<p>개발자를 위한 지원 혜택, 무료 행사와 학습 자료, 자격증과 뉴스를 모은 자료실입니다. 개인이 운영하며 정부 기관과 관계가 없습니다.</p>
 			</div>
-			<div class="actions"><button type="button" class="button" id="share-site"><span>사이트 공유</span></button><button type="button" class="button" id="install" hidden><span>홈 화면에 설치</span></button></div>
+			<button type="button" id="share-site" aria-label="사이트 공유" title="사이트 공유" aria-haspopup="dialog"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 11l8-5M8 13l8 5M8 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0M22 5a3 3 0 1 1-6 0 3 3 0 0 1 6 0M22 19a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg></button>
 			<svg class="desk" viewBox="0 0 360 172" aria-hidden="true" fill="none" stroke="#222820" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
 				<ellipse cx="190" cy="151" rx="150" ry="11" fill="#e5dec7" stroke="none"/>
 				<g transform="translate(277 46)">
@@ -100,7 +100,7 @@
 		<footer>
 			<p>개발자 혜택서랍은 개인이 운영하며 정부 기관과 관계가 없습니다.<br>신청 전 공식 페이지에서 비용과 조건을 다시 확인해 주세요.</p>
 			<a class="text-link" href="privacy.html">개인정보처리방침</a>
-			<a class="text-link" href="#top">맨 위로<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+			<div class="footer-actions"><button type="button" class="button" id="install" aria-haspopup="dialog" hidden><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7M5 9v11h14V9M9 14h6m-3-3v6"/></svg><span>홈 화면에 설치</span></button><a class="text-link" href="#top">맨 위로<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a></div>
 		</footer>
 	</div>
 	<template id="record">
@@ -139,12 +139,26 @@
 		<div id="news-dates"></div>
 		<form method="dialog"><button class="button"><span>닫기</span></button></form>
 	</dialog>
-	<dialog id="share-dialog" aria-labelledby="share-dialog-title">
-		<h2 id="share-dialog-title">공유하기</h2>
-		<div class="actions"><a class="button" id="share-sms"><span>문자로 보내기</span></a><button type="button" class="button" id="share-copy"><span>링크 복사</span></button></div>
-		<label>공유 주소 <input id="share-address" type="text" readonly></label>
-		<p id="share-status" role="status"></p>
-		<form method="dialog"><button class="button"><span>닫기</span></button></form>
+	<dialog id="share-dialog" aria-labelledby="share-dialog-title" aria-describedby="share-title share-address">
+		<form method="dialog" class="dialog-head">
+			<h2 id="share-dialog-title">공유하기</h2>
+			<button class="close" aria-label="닫기" title="닫기"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+		</form>
+		<div class="cover">
+			<div class="paper">
+				<div class="target">
+					<strong id="share-title"></strong>
+					<span id="share-address"></span>
+				</div>
+				<div class="channels">
+					<button type="button" class="channel" id="share-kakao" hidden><i><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h12q4 0 4 4v6q0 4-4 4h-7l-5 4v-4q-4 0-4-4V8q0-4 4-4ZM7 9h10M7 13h6"/></svg></i><span>카카오톡</span></button>
+					<a class="channel" id="share-sms"><i><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h14q3 0 3 3v8q0 3-3 3H5q-3 0-3-3V8q0-3 3-3Zm-2 2 9 7 9-7"/></svg></i><span>문자 메시지</span></a>
+					<button type="button" class="channel" id="share-copy"><i><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 15 6-6m-5 0 4-4a4.24 4.24 0 0 1 6 6l-4 4m-2 0-4 4a4.24 4.24 0 0 1-6-6l4-4"/></svg></i><span>링크 복사</span></button>
+				</div>
+				<p id="share-hint" hidden>다음 화면에서 카카오톡을 골라 주세요</p>
+				<p id="share-status" role="status"></p>
+			</div>
+		</div>
 	</dialog>
 	<dialog id="install-dialog" aria-labelledby="install-dialog-title">
 		<h2 id="install-dialog-title">홈 화면에 설치</h2>

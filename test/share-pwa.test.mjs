@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import vm from 'node:vm';
-import { shareUrl } from '../assets/share.js';
+import { shareUrl, kakaoMethod, kakaoMessage } from '../assets/share.js';
 import { prepare, select, selectNews, parseState } from '../assets/catalog.js';
 import { DATA } from '../data/resources.js';
 
@@ -21,6 +21,21 @@ test('자료 공유 주소는 한글과 특수문자를 보존하며 모든 자�
 	assert.equal(state.q, title);
 	assert.equal(select(prepare({ learning: [{ title }] }), state)[0].title, title);
 	assert.equal(new URL(shareUrl({ tab: 'news', date: '2026-12-23' })).searchParams.get('date'), '2026-12-23');
+});
+
+test('카카오톡 단추는 키가 있으면 SDK를, 없으면 터치 기기의 기기 공유를 쓴다', () => {
+	assert.equal(kakaoMethod('test-key', { canShare: false, touch: false }), 'sdk');
+	assert.equal(kakaoMethod('test-key', { canShare: true, touch: true }), 'sdk');
+	assert.equal(kakaoMethod('', { canShare: true, touch: true }), 'device');
+	assert.equal(kakaoMethod('', { canShare: true, touch: false }), null);
+	assert.equal(kakaoMethod('', { canShare: false, touch: true }), null);
+});
+
+test('카카오톡 메시지에 공유할 제목과 주소를 담는다', () => {
+	const url = shareUrl({ tab: 'news', date: '2026-12-23' });
+	const message = kakaoMessage('소식 제목', url);
+	assert.equal(message.content.title, '소식 제목');
+	for (const link of [message.content.link, message.buttons[0].link]) assert.deepEqual(link, { webUrl: url, mobileWebUrl: url });
 });
 
 test('이용 조건 중간의 마침표를 제거한다', () => {
