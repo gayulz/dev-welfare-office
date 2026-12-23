@@ -1,5 +1,5 @@
 import { DATA } from '../data/resources.js?v=site-version';
-import { prepare, select, parseState, stateUrl, validNews, safeUrl, selectNews, openNewsDate, readSaved, toggleSaved } from './catalog.js?v=site-version';
+import { prepare, select, parseState, stateUrl, validNews, safeUrl, selectNews, selectNewsItems, openNewsDate, readSaved, toggleSaved } from './catalog.js?v=site-version';
 import { share, shareUrl } from './share.js?v=site-version';
 
 const rows = prepare(DATA);
@@ -88,63 +88,152 @@ function record(item, index) {
 	if (!media.matches) el.querySelector('.overview').append(el.querySelector('.schedule'), el.querySelector('.exam'), el.querySelector('[data-key="summary"]'));
 	return el;
 }
+const newsIcons = {
+	calendar: 'M4 5h16v16H4zM8 3v5m8-5v5M4 11h16M8 15h2m4 0h2m-8 3h2',
+	archive: 'M3 4h18v5H3zM5 9v11h14V9m-9 4h4',
+	share: 'M8 11l8-5M8 13l8 5M8 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0M22 5a3 3 0 1 1-6 0 3 3 0 0 1 6 0M22 19a3 3 0 1 1-6 0 3 3 0 0 1 6 0',
+	safe: 'M12 2l8 3v6q0 7-8 11-8-4-8-11V5zM12 7v5m0 4h.01',
+	tool: 'M15 3a6 6 0 0 0-6 8L3 17a2.8 2.8 0 0 0 4 4l6-6a6 6 0 0 0 8-7l-4 3-4-4 3-4z',
+	blog: 'M12 6C9 4 6 4 2 4v14c4 0 7 0 10 2 3-2 6-2 10-2V4c-4 0-7 0-10 2Zm0 0v14',
+	misc: 'M4 3h16v18H4zM8 8h8M8 12h8M8 16h5',
+	plus: 'M4 12h16m-8-8v16', minus: 'M4 12h16', down: 'm5 9 7 7 7-7', right: 'm9 5 7 7-7 7'
+};
+const newsKinds = new Map([['보안', 'safe'], ['도구와 서비스', 'tool'], ['기술 블로그', 'blog']]);
+function newsIcon(name) {
+	const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+	for (const [key, value] of Object.entries({ viewBox: '0 0 24 24', width: '19', height: '19', fill: 'none', stroke: 'currentColor', 'stroke-width': '2', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'aria-hidden': 'true' })) svg.setAttribute(key, value);
+	const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+	path.setAttribute('d', newsIcons[name]); svg.append(path);
+	return svg;
+}
+function newsElement(tag, className, text) {
+	const node = document.createElement(tag);
+	if (className) node.className = className;
+	if (text != null) node.textContent = text;
+	return node;
+}
+const newsDateText = date => new Date(date + 'T00:00:00').toLocaleDateString('ko-KR', { year: 'numeric', month: 'long', day: 'numeric', weekday: 'long' });
+function visitNews(node) {
+	if (node.tagName === 'H2') node.tabIndex = -1;
+	node.focus({ preventScroll: true });
+	node.closest('.news-mast, .news-story').scrollIntoView({ block: 'start' });
+}
+function showNewsPost(date, itemIndex) {
+	state.date = date;
+	state.q = '';
+	save(true);
+	render();
+	if (itemIndex != null) {
+		const button = get('news-list').querySelector(`[data-news-index="${itemIndex}"]`);
+		if (button) { button.click(); visitNews(button); }
+	} else visitNews(get('news-headline'));
+}
 function renderNews() {
 	const list = get('news-list');
 	list.replaceChildren();
-	if (newsFailed) {
-		list.textContent = '뉴스를 불러오지 못했습니다. 잠시 후 다시 확인해 주세요.';
-		get('count').textContent = '확인 불가';
+	get('news-actions').hidden = true;
+	get('count-label').textContent = state.q.trim() ? '검색 결과' : '소식';
+	if (newsFailed) { list.textContent = '뉴스를 불러오지 못했습니다. 잠시 후 다시 확인해 주세요.'; get('count').textContent = '확인 불가'; return; }
+	if (!newsLoaded) { list.textContent = '뉴스를 불러오는 중입니다.'; get('count').textContent = ''; return; }
+	if (!news.length) { list.textContent = '아직 올라온 글이 없습니다'; get('count').textContent = '0건'; return; }
+	const posts = selectNews(news, '');
+	const current = posts.find(post => post.date === openNewsDate(posts, state.date));
+	if (state.q.trim()) {
+		const heading = newsElement('div', 'news-results-head');
+		const clear = newsElement('button', 'text-link', '검색 지우기');
+		clear.type = 'button';
+		clear.addEventListener('click', () => { state.q = ''; save(); render(); search.focus(); });
+		heading.append(newsElement('h2', '', '검색 결과'), clear); list.append(heading);
+		let count = 0;
+		for (const post of selectNews(news, state.q)) {
+			const matches = selectNewsItems(post, state.q);
+			if (!matches.length) continue;
+			const date = newsElement('time', 'news-result-date', newsDateText(post.date)); date.dateTime = post.date; list.append(date);
+			for (const item of matches) {
+				const hit = newsElement('button', 'news-hit', item.title); hit.type = 'button'; hit.append(newsIcon('right'));
+				hit.addEventListener('click', () => showNewsPost(post.date, post.items.indexOf(item)));
+				list.append(hit); count++;
+			}
+		}
+		get('count').textContent = count + '건';
+		if (!count) list.append(newsElement('p', 'empty', '검색어에 맞는 소식이 없습니다.'));
 		return;
 	}
-	if (!newsLoaded) { list.textContent = '뉴스를 불러오는 중입니다.'; get('count').textContent = ''; return; }
-	const posts = selectNews(news, state.q);
-	get('count').textContent = posts.length + '건';
-	if (!news.length) { list.textContent = '아직 올라온 글이 없습니다'; return; }
-	if (!posts.length) { get('empty').hidden = false; return; }
-	const opened = openNewsDate(posts, state.date);
-	for (const post of posts) {
-		const details = document.createElement('details');
-		details.className = 'news-post';
-		details.name = 'news-post';
-		details.open = post.date === opened;
-		const summary = document.createElement('summary');
-		summary.textContent = `${post.date.replaceAll('-', '.')} ${post.title}`;
-		details.append(summary);
-		const content = document.createElement('div'); content.className = 'news-body';
-		const intro = document.createElement('p'); intro.textContent = post.intro; content.append(intro);
-		const shareButton = document.createElement('button');
-		shareButton.type = 'button'; shareButton.className = 'button';
-		const shareLabel = document.createElement('span'); shareLabel.textContent = '공유'; shareButton.append(shareLabel);
-		shareButton.setAttribute('aria-label', post.title + ' 공유');
-		shareButton.addEventListener('click', () => share(post.title, shareUrl({ tab: 'news', date: post.date })));
-		for (const item of post.items) {
-			const section = document.createElement('section');
-			const title = document.createElement('h3'); title.textContent = item.title;
-			const body = document.createElement('p'); body.textContent = item.body;
-			section.append(title, body);
-			const sources = document.createElement('div'); sources.className = 'sources';
-			for (const source of item.sources) {
-				const original = link(source.url, source.name + ' 원문');
-				original.className = 'text-link';
-				sources.append(original);
-			}
-			section.append(sources);
-			content.append(section);
-		}
-		const actions = document.createElement('div'); actions.className = 'actions'; actions.append(shareButton);
-		content.append(actions);
-		details.append(content);
-		summary.addEventListener('click', () => {
-			if (!details.open && state.date !== post.date) { state.date = post.date; save(); }
-		});
-		// 다른 글이 접히며 밀리거나 공유 주소로 열었을 때, 고른 글이 화면에 보이게 한다.
-		details.addEventListener('toggle', () => {
-			const top = details.getBoundingClientRect().top;
-			if (details.open && details.isConnected && state.date === post.date && document.activeElement !== search && (top < 0 || top > innerHeight / 2)) details.scrollIntoView();
-		});
-		list.append(details);
+	get('news-actions').hidden = false;
+	get('count').textContent = current.items.length + '건';
+	const mast = newsElement('div', 'news-mast');
+	const byline = newsElement('div', 'news-byline');
+	const date = newsElement('time', 'news-date', newsDateText(current.date)); date.dateTime = current.date; date.prepend(newsIcon('calendar'));
+	const notice = newsElement('span', '', 'AI가 자료를 모아 정리한 글입니다. 자세한 내용은 출처의 원문을 확인해 주세요.');
+	byline.append(date, notice);
+	if (current !== posts[0]) {
+		const latest = newsElement('button', 'text-link', '최신 글로'); latest.type = 'button'; latest.addEventListener('click', () => showNewsPost(posts[0].date)); byline.append(latest);
 	}
+	const title = newsElement('h2', '', current.title); title.id = 'news-headline';
+	mast.append(byline, title, newsElement('p', 'news-intro', current.intro)); list.append(mast);
+	const filters = newsElement('div', 'news-filters');
+	const views = newsElement('div'); views.setAttribute('role', 'group'); views.setAttribute('aria-label', '소식 필터');
+	const all = newsElement('button', '', `전체 ${current.items.length}`); all.type = 'button';
+	const taskCount = current.items.filter(item => item.action).length;
+	const tasks = newsElement('button', '', `할 일만 ${taskCount}`); tasks.type = 'button'; tasks.hidden = !taskCount || taskCount === current.items.length;
+	const expand = newsElement('button', 'news-expand'); expand.type = 'button'; expand.hidden = !current.items.length;
+	views.append(all, tasks); filters.append(views, expand); list.append(filters);
+	const entries = current.items.map((item, index) => {
+		const row = newsElement('section', 'news-story');
+		const heading = newsElement('h3');
+		const button = newsElement('button'); button.type = 'button'; button.dataset.newsIndex = index;
+		const key = newsKinds.get(item.kind) || 'misc';
+		const topic = newsElement('span', 'news-topic ' + key, key === 'misc' ? '일반 소식' : item.kind); topic.prepend(newsIcon(key));
+		const content = newsElement('div', 'news-copy'); content.id = 'news-story-' + index;
+		button.setAttribute('aria-controls', content.id);
+		button.append(topic, newsElement('span', '', item.title), newsIcon('plus'));
+		content.append(newsElement('p', '', item.body));
+		for (const [label, value, cls] of [['해당하는 경우', item.who, 'news-who'], ['할 일', item.action, 'news-step']]) {
+			if (!value) continue;
+			const fact = newsElement('div', cls); fact.append(newsElement('strong', '', label), newsElement('p', '', value)); content.append(fact);
+		}
+		const sources = newsElement('div', 'sources');
+		for (const source of item.sources) { const original = link(source.url, source.name + ' 원문'); original.className = 'text-link'; sources.append(original); }
+		content.append(sources);
+		function open(value) { content.hidden = !value; button.setAttribute('aria-expanded', String(value)); button.lastElementChild.replaceWith(newsIcon(value ? 'minus' : 'plus')); }
+		open(false);
+		button.addEventListener('click', () => { open(content.hidden); updateExpand(); });
+		heading.append(button); row.append(heading, content); list.append(row);
+		return { item, row, content, open };
+	});
+	function updateExpand() {
+		const expanded = entries.every(entry => entry.row.hidden || !entry.content.hidden);
+		expand.textContent = expanded ? '모두 접기' : '모두 펼치기'; expand.append(newsIcon('down')); expand.setAttribute('aria-expanded', String(expanded));
+	}
+	function filter(onlyTasks) {
+		all.setAttribute('aria-pressed', String(!onlyTasks)); tasks.setAttribute('aria-pressed', String(onlyTasks));
+		for (const entry of entries) entry.row.hidden = onlyTasks && !entry.item.action;
+		updateExpand();
+	}
+	all.addEventListener('click', () => filter(false)); tasks.addEventListener('click', () => filter(true));
+	expand.addEventListener('click', () => { const value = expand.getAttribute('aria-expanded') === 'false'; for (const entry of entries) if (!entry.row.hidden) entry.open(value); updateExpand(); });
+	filter(false);
 }
+get('news-past').prepend(newsIcon('archive'));
+get('news-share').prepend(newsIcon('share'));
+get('news-past').addEventListener('click', () => {
+	const dates = get('news-dates'); dates.replaceChildren();
+	const posts = selectNews(news, '');
+	const selected = openNewsDate(posts, state.date);
+	for (const post of posts) {
+		const button = newsElement('button'); button.type = 'button';
+		if (post.date === selected) button.setAttribute('aria-current', 'date');
+		const date = newsElement('time', '', newsDateText(post.date)); date.dateTime = post.date;
+		button.append(date, newsElement('span', '', post.title));
+		button.addEventListener('click', () => { get('news-archive').close(); showNewsPost(post.date); }); dates.append(button);
+	}
+	get('news-archive').showModal();
+});
+get('news-share').addEventListener('click', () => {
+	const posts = selectNews(news, '');
+	const post = posts.find(item => item.date === openNewsDate(posts, state.date));
+	if (post) share(post.title, shareUrl({ tab: 'news', date: post.date }));
+});
 function updateCounts() {
 	const base = { ...state, tab: 'all', savedUrls };
 	const all = select(rows, base);
@@ -166,6 +255,8 @@ function render() {
 	saved.checked = state.saved;
 	const isNews = state.tab === 'news';
 	get('free-label').hidden = isNews;
+	get('news-actions').hidden = true;
+	get('count-label').textContent = '검색 결과';
 	get('saved-label').hidden = isNews;
 	search.placeholder = isNews ? '뉴스 제목과 내용 검색' : '자료명, 기관, 키워드 검색';
 	get('catalog').hidden = isNews;
@@ -196,7 +287,7 @@ window.addEventListener('storage', event => {
 free.addEventListener('change', () => { state.free = free.checked; save(); render(); });
 get('reset').addEventListener('click', () => { state = { tab: 'all', q: '', free: false, saved: false }; save(true); render(); search.focus(); });
 window.addEventListener('popstate', () => { state = parseState(location.search); render(); });
-media.addEventListener('change', () => render());
+media.addEventListener('change', () => { if (state.tab !== 'news') render(); });
 render();
 get('loading').hidden = true;
 fetch('data/news.json', { cache: 'no-store' }).then(response => { if (!response.ok) throw new Error(); return response.json(); }).then(data => {

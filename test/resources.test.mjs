@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { DATA } from '../data/resources.js';
 import { validDate, safeUrl, validNews } from '../assets/catalog.js';
 
@@ -42,8 +43,21 @@ test('합성 자료의 날짜 오류를 잡는다', () => {
 	assert.throws(() => checkData({ benefits: [], events: [item], learning: [], certificates: [] }));
 });
 test('뉴스 형식과 안전한 출처 주소를 검사한다', () => {
+	const news = JSON.parse(readFileSync(new URL('../data/news.json', import.meta.url)));
+	assert.equal(new Set(news.map(post => post.date)).size, news.length);
 	const post = { date: '2026-12-23', title: '뉴스', intro: '소개', items: [{ title: '소식', body: '본문', sources: [{ name: '출처', url: 'https://example.com' }] }] };
 	assert.equal(validNews([post]), true);
 	assert.equal(validNews([{ ...post, date: '2026-02-30' }]), false);
 	assert.equal(validNews([{ ...post, items: [{ ...post.items[0], sources: [{ name: '출처', url: 'javascript:alert(1)' }] }] }]), false);
+});
+
+
+test('뉴스 선택 항목은 생략할 수 있지만 비어 있거나 문자열이 아니면 거부한다', () => {
+	const item = { title: '소식', body: '본문', sources: [{ name: '출처', url: 'https://example.com' }] };
+	const post = { date: '2026-12-23', title: '뉴스', intro: '소개', items: [item] };
+	assert.equal(validNews([post]), true);
+	for (const key of ['kind', 'who', 'action']) {
+		for (const value of ['', '  ', null, 1, []]) assert.equal(validNews([{ ...post, items: [{ ...item, [key]: value }] }]), false, key);
+		assert.equal(validNews([{ ...post, items: [{ ...item, [key]: '내용' }] }]), true, key);
+	}
 });

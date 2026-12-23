@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { prepare, select, parseState, stateUrl, selectNews, openNewsDate, readSaved, toggleSaved } from '../assets/catalog.js';
+import { prepare, select, parseState, stateUrl, selectNews, selectNewsItems, openNewsDate, readSaved, toggleSaved } from '../assets/catalog.js';
 
 const data = {
 	benefits: [{ title: '지원 제도', provider: '기관', cost: '무료', tags: ['개발'] }],
@@ -108,4 +108,20 @@ test('관심 조건을 검색, 무료, 탭과 결합하고 주소에서 복원�
 	const state = { tab: 'benefits', q: '개발', free: true, saved: true };
 	assert.deepEqual(parseState(stateUrl(state)), state);
 	assert.deepEqual(select(items, { ...state, savedUrls: ['a', 'b', 'c'] }).map(item => item.url), ['a']);
+});
+
+
+test('뉴스 검색은 선택 필드와 글 정보를 함께 찾되 해당 소식만 돌려준다', () => {
+	const post = { date: '2026-12-23', title: '오늘의 뉴스', intro: '업데이트', items: [
+		{ kind: '보안', title: '첫 소식', body: '본문', who: '서버 운영자', action: '버전 확인', sources: [{ name: '공식 출처', url: 'https://example.com' }] },
+		{ title: '지난 형식', body: '다른 내용', sources: [{ name: '다른 출처', url: 'https://example.org' }] }
+	] };
+	for (const query of ['보안', '서버 운영자', '버전 확인', '오늘의 버전', '2026.12.23 버전', '2026년 12월 23일 버전', '공식 출처']) {
+		assert.deepEqual(selectNews([post], query), [post], query);
+		assert.deepEqual(selectNewsItems(post, query), [post.items[0]], query);
+	}
+	assert.deepEqual(selectNewsItems(post, '다른 내용'), [post.items[1]]);
+	assert.deepEqual(selectNewsItems(post, '첫 다른'), []);
+	assert.deepEqual(selectNews([post], '첫 다른'), [post]);
+	assert.equal(selectNewsItems(post, 'https').length, 0);
 });

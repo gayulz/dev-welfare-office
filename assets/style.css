@@ -135,14 +135,79 @@ article + article { border-top: 1px solid var(--rule); }
 
 .empty { display: grid; justify-items: center; gap: 16px; padding: 48px 16px; text-align: center; }
 .empty strong { font-size: 1.125rem; }
-.news-info { padding-top: 16px; color: var(--muted); font-size: var(--small); }
-#news-list { padding-block: 8px 20px; }
-.news-post + .news-post { border-top: 1px solid var(--rule); }
-.news-post summary { padding-block: 16px; cursor: pointer; font-size: 1.1875rem; font-weight: 700; line-height: 1.4; }
-.news-body { display: grid; gap: 24px; max-width: 42rem; padding-bottom: 24px; }
-.news-body section { display: grid; gap: 4px; }
-.news-body h3 { font-size: 1.0625rem; font-weight: 700; }
-.sources { display: flex; flex-wrap: wrap; column-gap: 16px; }
+.sources { display: flex; flex-wrap: wrap; column-gap: 20px; }
+#news-list { padding-bottom: 28px; line-height: 1.65; }
+#news-list:empty { padding: 0; }
+.tabs:has(.news-tab[aria-pressed="true"]) + .folder .tools { border-bottom: 1px solid var(--rule); gap: 12px 20px; padding-block: 16px; }
+#news-actions .button svg { width: 18px; height: 18px; stroke-width: 2; }
+.news-mast { padding: 18px 0 14px; }
+.news-byline, .news-date { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 12px; font-size: var(--small); }
+.news-byline { color: var(--muted); }
+.news-date { gap: 6px; color: var(--accent); font-weight: 750; }
+.news-mast h2 { margin-top: 8px; font-size: clamp(1.5rem, 2.45vw, 2rem); font-weight: 850; line-height: 1.6; }
+.news-intro { max-width: 40em; margin-top: 8px; color: var(--body); }
+.news-filters, .news-filters > div { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 24px; }
+.news-filters { justify-content: space-between; border-bottom: 2px solid var(--ink); }
+.news-filters > div button { position: relative; padding: 10px 4px; color: var(--muted); font-size: 1.0625rem; font-weight: 650; }
+.news-filters > div button[aria-pressed="true"] { color: var(--ink); font-weight: 850; }
+.news-filters > div button[aria-pressed="true"]::after { content: ""; position: absolute; inset: auto 0 0; height: 5px; background: var(--tab); }
+.news-expand { margin-left: auto; color: var(--accent); font-size: var(--small); font-weight: 700; }
+.news-expand[aria-expanded="true"] svg { transform: rotate(180deg); }
+.news-story { border-bottom: 1px solid var(--rule); scroll-margin-top: 16px; }
+.news-story h3 button { display: grid; grid-template-columns: 9rem minmax(0, 1fr) 32px; gap: 16px; width: 100%; padding: 15px 8px; text-align: left; font-size: 1.25rem; line-height: 1.6; }
+@media (hover: hover) {
+	.news-story h3 button:hover { background: var(--page); }
+	.news-hit:hover, #news-dates button:hover { background: var(--page); }
+}
+.news-story h3 button[aria-expanded="true"] { background: #f6f7f3; }
+.news-story h3 button > svg { justify-self: center; color: var(--accent); }
+.news-topic { display: inline-flex; align-items: center; gap: 7px; color: var(--body); font-size: var(--small); font-weight: 750; }
+.news-topic.safe { color: #743625; }
+.news-topic.tool { color: #284580; }
+.news-topic.blog { color: #264f40; }
+.news-copy { display: grid; gap: 16px; padding: 22px 12px 32px 10.5rem; color: var(--body); font-size: 1.0625rem; line-height: 1.75; }
+.news-copy p, .news-who, .news-step { max-width: 38em; }
+.news-copy strong { display: block; margin-bottom: 2px; color: var(--ink); font-size: var(--small); }
+.news-who { padding-block: 16px; border-block: 1px dashed var(--rule); }
+.news-step strong { width: fit-content; color: var(--accent); background: linear-gradient(transparent 60%, var(--tab) 60%); }
+.news-copy .sources a { justify-content: flex-start; max-width: 100%; }
+.news-results-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-block: 16px; }
+.news-result-date, #news-dates time { display: block; color: var(--accent); font-size: var(--small); font-weight: 700; }
+.news-result-date { margin-block: 20px 8px; }
+.news-hit, #news-dates button { display: flex; justify-content: space-between; width: 100%; padding: 14px 12px; border-top: 1px solid var(--rule); text-align: left; }
+.news-hit { font-weight: 700; }
+#news-archive { width: min(36rem, calc(100% - 32px)); }
+#news-dates { max-height: 60dvh; overflow: auto; line-height: 1.65; }
+#news-dates button { display: grid; justify-content: stretch; gap: 4px; }
+#news-dates button:focus-visible { outline-offset: -3px; box-shadow: none; }
+#news-dates button[aria-current] { background: var(--tab-idle); }
+#news-dates button[aria-current] time::after { content: "선택한 글"; margin-left: 12px; color: var(--ink); }
+@media (max-width: 960px) {
+	.news-story h3 button { grid-template-columns: 8rem minmax(0, 1fr) 28px; gap: 8px; }
+	.news-copy { padding-inline: 9rem 0; }
+}
+@media (max-width: 700px) {
+	.news-filters, .news-filters > div { gap: 4px 12px; }
+	.news-filters > div button { padding-inline: 0; font-size: 1rem; }
+	.news-expand { gap: 4px; }
+	.news-story h3 button { grid-template-columns: minmax(0, 1fr) 28px; gap: 4px; padding: 16px 0; }
+	.news-story h3 button[aria-expanded="true"] { background: white; }
+	.news-story h3 button > svg { grid-area: 1 / 2; }
+	.news-story h3 button > span:last-of-type { grid-column: 1 / -1; }
+	.news-copy { padding: 0 0 24px; font-size: 1rem; }
+}
+@media (max-width: 650px) {
+	#news-list { padding-bottom: 20px; }
+	.news-mast h2 { font-size: clamp(1.5rem, 6.3vw, 1.75rem); }
+	.news-date svg { display: none; }
+	.tabs:has(.news-tab[aria-pressed="true"]) + .folder .tools { gap: 4px 8px; padding-block: 12px; }
+	.tabs:has(.news-tab[aria-pressed="true"]) + .folder .total { margin-left: 0; }
+	#news-actions { margin-left: auto; }
+}
+@media (max-width: 370px) {
+	.news-filters, .news-filters > div { column-gap: 8px; }
+	.news-expand svg { display: none; }
+}
 
 #offline { margin-bottom: 12px; padding: 12px 16px; border-radius: var(--radius); background: #fff0dc; }
 dialog { width: min(360px, calc(100% - 32px)); padding: 20px; border: 1px solid var(--ink); border-radius: var(--radius-frame); color: var(--ink); overscroll-behavior: contain; }

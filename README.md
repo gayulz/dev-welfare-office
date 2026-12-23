@@ -10,7 +10,7 @@
 
 `data/resources.js`의 각 분류에 공식 링크와 확인일을 포함해 자료를 추가합니다. 행사 날짜는 `YYYY-MM-DD`로 적으며 모르는 날짜는 `null`로 둡니다. 자격증은 `certificates` 배열에 추가하고 `rounds`에 회차별 `name`, `applyStart`, `applyEnd`, `examDate`, `examEnd`를 적습니다. 정해지지 않은 날짜는 `null`, 회차가 없으면 빈 배열로 둡니다.
 
-`data/news.json`에는 날짜와 제목, 소개, 소식 배열을 담습니다. 각 소식에는 제목과 본문, 공식 출처 이름과 HTTPS 주소를 넣습니다. 변경 뒤에는 `node --test`로 자료와 동작을 확인합니다.
+`data/news.json`에는 날짜와 제목, 소개, 소식 배열을 담습니다. 각 소식에는 제목과 본문, 공식 출처 이름과 HTTPS 주소를 넣습니다. 선택 항목인 `kind`, `who`, `action`에는 각각 분류, 해당하는 경우, 할 일을 비어 있지 않은 문자열로 적습니다. 분류는 보안, 도구와 서비스, 기술 블로그를 표시하며 그 밖의 값이나 없는 경우는 일반 소식으로 표시합니다. 변경 뒤에는 `node --test`로 자료와 동작을 확인합니다.
 
 main에 반영하면 시험 통과 후 GitHub Pages 작업이 공개 파일만 배포합니다. 저장소의 Pages 배포 방식은 GitHub Actions로 설정해야 합니다.
 

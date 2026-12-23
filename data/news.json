@@ -2,64 +2,112 @@
 	{
 		"date": "2026-12-23",
 		"title": "JWT 인증 우회와 악성 MCP 서버 문제, 버전을 확인할 라이브러리 네 가지",
-		"intro": "오늘은 먼저 확인할 보안 업데이트가 네 건 있습니다. 쓰고 있는 라이브러리가 있다면 버전부터 확인해 보세요. 뒤쪽에는 국내 기업 기술 블로그 글 세 편을 골랐습니다.",
+		"intro": "오늘은 먼저 확인할 보안 업데이트가 네 건 있습니다. 쓰고 있는 라이브러리가 있다면 버전부터 확인해 보세요.",
 		"items": [
 			{
+				"kind": "보안",
 				"title": "@fastify/jwt, 위조한 토큰도 통과할 수 있는 문제 수정",
-				"body": "JWKS나 kid 조회처럼 검증 키를 함수로 두고 fastify.jwt.verify를 콜백과 함께 부르는 서버가 대상입니다. 콜백에 오류가 전달되지 않아, 오류 값만 보고 판단하면 위조하거나 만료된 토큰도 통과합니다. 10.2.10에서 고쳤습니다. 바로 올리기 어렵다면 request.jwtVerify()를 쓰거나, 콜백 없이 verify를 부르고 await 하면 됩니다. 지원이 끝난 fastify-jwt 패키지는 4.0.0부터 같은 문제가 있고 수정판이 나오지 않으므로 @fastify/jwt로 옮겨야 합니다.",
+				"body": "검증 오류가 콜백에 전달되지 않아, 오류 값만 보고 판단하면 위조하거나 만료된 토큰도 통과합니다.",
+				"who": "JWKS나 kid 조회처럼 검증 키를 함수로 두고 fastify.jwt.verify를 콜백과 함께 부르는 서버",
+				"action": "@fastify/jwt 10.2.10으로 올리세요. 바로 올리기 어렵다면 request.jwtVerify()를 쓰거나, 콜백 없이 verify를 부르고 await 하세요. 지원이 끝난 fastify-jwt는 수정판이 나오지 않으므로 @fastify/jwt로 옮겨야 합니다.",
 				"sources": [
-					{ "name": "Fastify 보안 권고", "url": "https://github.com/fastify/fastify-jwt/security/advisories/GHSA-c76c-2mq5-6g7m" }
+					{
+						"name": "Fastify 보안 권고",
+						"url": "https://github.com/fastify/fastify-jwt/security/advisories/GHSA-c76c-2mq5-6g7m"
+					}
 				]
 			},
 			{
+				"kind": "보안",
 				"title": "FastMCP, 악성 MCP 서버가 클라이언트에서 코드를 실행할 수 있는 문제 수정",
-				"body": "파이썬 라이브러리 FastMCP로 만든 클라이언트나 프록시가 믿을 수 없는 MCP 서버에 연결할 때 생기는 문제입니다. 서버가 보낸 JSON 스키마 때문에 클라이언트의 내부 함수가 서버가 고른 데이터로 호출될 수 있고, 4.1.8 이상에서는 코드 실행까지 확인됐습니다. 4.x는 4.2.11, 3.x는 3.4.17로 올리세요. 2.x는 2.10.0부터 해당하며 수정판이 없어 3.4.17 이상으로 올려야 합니다.",
+				"body": "서버가 보낸 JSON 스키마 때문에 클라이언트의 내부 함수가 서버가 고른 데이터로 호출될 수 있습니다. 4.1.8 이상에서는 코드 실행까지 확인됐습니다.",
+				"who": "FastMCP로 만든 클라이언트나 프록시를 믿을 수 없는 MCP 서버에 연결하는 경우. 2.x는 2.10.0부터 해당합니다.",
+				"action": "4.x는 4.2.11, 3.x는 3.4.17로 올리세요. 2.x는 수정판이 없어 3.4.17 이상으로 올려야 합니다.",
 				"sources": [
-					{ "name": "FastMCP 보안 권고", "url": "https://github.com/PrefectHQ/fastmcp/security/advisories/GHSA-c2xp-w798-5c6j" }
+					{
+						"name": "FastMCP 보안 권고",
+						"url": "https://github.com/PrefectHQ/fastmcp/security/advisories/GHSA-c2xp-w798-5c6j"
+					}
 				]
 			},
 			{
+				"kind": "보안",
 				"title": "Hono 5.0.5와 4.13.28, 보안 문제 세 건 수정",
-				"body": "가장 심각한 것은 스트리밍 응답을 돌려주는 GET 경로에 HEAD 요청을 보내면 응답이 끝난 뒤에도 처리 함수가 계속 도는 문제입니다. 로그인하지 않은 사람도 보낼 수 있고, 요청이 쌓이면 서버 메모리가 바닥날 수 있습니다. 조작된 Content-Type 헤더 때문에 validator()가 느려지는 문제와 JSX 스트리밍 렌더링의 XSS 문제도 함께 고쳤습니다. 5.x는 5.0.5, 4.x는 4.13.28로 올리세요.",
+				"body": "가장 심각한 것은 스트리밍 응답을 돌려주는 GET 경로에 HEAD 요청을 보내면 처리 함수가 계속 도는 문제입니다. 요청이 쌓이면 서버 메모리가 바닥날 수 있습니다. validator()가 느려지는 문제와 JSX 스트리밍 렌더링의 XSS 문제도 함께 고쳤습니다.",
+				"who": "스트리밍 응답, validator(), JSX 스트리밍 렌더링을 쓰는 Hono 서버",
+				"action": "5.x는 5.0.5, 4.x는 4.13.28로 올리세요.",
 				"sources": [
-					{ "name": "Hono 5.0.5 릴리스 노트", "url": "https://github.com/honojs/hono/releases/tag/v5.0.5" },
-					{ "name": "Hono 4.13.28 릴리스 노트", "url": "https://github.com/honojs/hono/releases/tag/v4.13.28" }
+					{
+						"name": "Hono 5.0.5 릴리스 노트",
+						"url": "https://github.com/honojs/hono/releases/tag/v5.0.5"
+					},
+					{
+						"name": "Hono 4.13.28 릴리스 노트",
+						"url": "https://github.com/honojs/hono/releases/tag/v4.13.28"
+					}
 				]
 			},
 			{
+				"kind": "보안",
 				"title": "자바 PDF 라이브러리 openhtmltopdf, 보안 권고 13건 공개",
-				"body": "HTML을 PDF로 바꾸는 라이브러리입니다. 조작된 HTML로 변환 작업을 오래 붙잡아 두거나 메모리를 바닥내는 문제들이고, 13건 모두 심각도가 높음입니다. 사용자가 입력한 HTML로 PDF를 만드는 서비스라면 io.github.openhtmltopdf 1.2.12로 올리세요. 예전 좌표인 com.openhtmltopdf에는 수정판이 없으니 의존성에 어느 쪽이 들어 있는지도 확인해야 합니다.",
+				"body": "조작된 HTML로 변환 작업을 오래 붙잡아 두거나 메모리를 바닥내는 문제들입니다. 13건 모두 심각도가 높음입니다.",
+				"who": "사용자가 입력한 HTML로 PDF를 만드는 서비스",
+				"action": "io.github.openhtmltopdf 1.2.12로 올리세요. 예전 좌표인 com.openhtmltopdf에는 수정판이 없으니 의존성에 어느 쪽이 들어 있는지도 확인하세요.",
 				"sources": [
-					{ "name": "openhtmltopdf 보안 권고 목록", "url": "https://github.com/openhtmltopdf/openhtmltopdf/security/advisories" }
+					{
+						"name": "openhtmltopdf 보안 권고 목록",
+						"url": "https://github.com/openhtmltopdf/openhtmltopdf/security/advisories"
+					}
 				]
 			},
 			{
+				"kind": "도구와 서비스",
 				"title": "Cloudflare, 프로젝트 생성 도구 create-cloudflare 종료",
-				"body": "12월 22일에 나온 3.0.0은 프로젝트를 만들지 않고 안내문만 출력한 뒤 실패로 끝납니다. npm create cloudflare@latest를 쓰는 CI와 설치 문서는 이제 동작하지 않습니다. 단독 Worker는 cf init으로 만들고, 프레임워크로 만드는 앱은 Workers 프레임워크 안내서를 따르면 됩니다.",
+				"body": "12월 22일에 나온 3.0.0은 프로젝트를 만들지 않고 안내문만 출력한 뒤 실패로 끝납니다.",
+				"who": "CI나 설치 문서에서 npm create cloudflare@latest를 쓰는 경우",
+				"action": "단독 Worker는 cf init으로 만들고, 프레임워크로 만드는 앱은 Workers 프레임워크 안내서를 따르세요.",
 				"sources": [
-					{ "name": "create-cloudflare 3.0.0 릴리스 노트", "url": "https://github.com/cloudflare/workers-sdk/releases/tag/create-cloudflare%403.0.0" },
-					{ "name": "Workers 프레임워크 안내서", "url": "https://developers.cloudflare.com/workers/framework-guides/" }
+					{
+						"name": "create-cloudflare 3.0.0 릴리스 노트",
+						"url": "https://github.com/cloudflare/workers-sdk/releases/tag/create-cloudflare%403.0.0"
+					},
+					{
+						"name": "Workers 프레임워크 안내서",
+						"url": "https://developers.cloudflare.com/workers/framework-guides/"
+					}
 				]
 			},
 			{
+				"kind": "기술 블로그",
 				"title": "우아한형제들, 오래된 데이터를 지우지 않고 컬렉션째 버리기",
-				"body": "배달의민족 주문 접수 시스템은 보존 기간이 지난 문서를 TTL 인덱스로 지웠는데, 삭제 뒤에 도는 GC가 쓰기 쿼리를 느리게 했습니다. 매출 컬렉션을 월별로 나누고 오래된 달을 통째로 버리게 바꾸자 TTL 삭제가 약 20% 줄고 저장 공간도 회수됐습니다. GC 횟수는 줄지 않았다는 한계까지 적혀 있어, TTL에 기대는 구조를 다시 볼 때 참고하기 좋습니다.",
+				"body": "배달의민족 주문 접수 시스템은 보존 기간이 지난 문서를 TTL 인덱스로 지웠는데, 삭제 뒤에 도는 GC가 쓰기 쿼리를 느리게 했습니다. 매출 컬렉션을 월별로 나누고 오래된 달을 통째로 버리게 바꾸자 TTL 삭제가 약 20% 줄고 저장 공간도 회수됐습니다. GC 횟수는 줄지 않았다는 한계까지 적혀 있습니다.",
 				"sources": [
-					{ "name": "우아한형제들 기술블로그", "url": "https://techblog.woowahan.com/29127/" }
+					{
+						"name": "우아한형제들 기술블로그",
+						"url": "https://techblog.woowahan.com/29127/"
+					}
 				]
 			},
 			{
+				"kind": "기술 블로그",
 				"title": "하이퍼커넥트, 기획서가 없어도 AI 에이전트에게 UI 테스트를 맡기는 법",
-				"body": "최신 기획서와 디자인 시안이 다 갖춰지지 않은 앱에서 AI 에이전트가 테스트 코드를 쓰게 한 경험입니다. 테스트 케이스와 용어집, 화면까지 가는 길을 적은 코드를 근거로 주고, 근거가 없으면 추측하지 말고 멈춰서 사람에게 묻게 했습니다. 새 테스트를 만드는 속도가 3배 이상 빨라졌고, 병합은 항상 사람이 합니다.",
+				"body": "최신 기획서와 디자인 시안이 다 갖춰지지 않은 앱에서 AI 에이전트가 테스트 코드를 쓰게 한 경험입니다. 근거가 없으면 추측하지 말고 멈춰서 사람에게 묻게 했습니다. 새 테스트를 만드는 속도가 3배 이상 빨라졌고, 병합은 항상 사람이 합니다.",
 				"sources": [
-					{ "name": "하이퍼커넥트 기술블로그", "url": "https://hyperconnect.github.io/2026/12/22/teaching-app-spec-to-llm-without-figma-and-prd.html" }
+					{
+						"name": "하이퍼커넥트 기술블로그",
+						"url": "https://hyperconnect.github.io/2026/12/22/teaching-app-spec-to-llm-without-figma-and-prd.html"
+					}
 				]
 			},
 			{
+				"kind": "기술 블로그",
 				"title": "토스, 스캔 시작이 106초까지 늦어진 원인은 HTTP 연결 두 개",
-				"body": "종이 서류를 스캔해 OCR에 넘기는 과정을 자동화한 이야기입니다. 서류를 연달아 스캔하던 날 세 번째 스캔이 최대 106초 늦게 시작됐는데, .NET Framework 데스크톱 프로그램이 같은 서버에 HTTP 연결을 기본으로 두 개까지만 여는 것이 원인이었습니다. 연결은 32개까지 늘리고 업로드는 동시에 두 개로 묶어 해결했습니다. 스캐너 없이 맥에서 통합 테스트를 돌린 방법도 나옵니다.",
+				"body": "서류를 연달아 스캔하던 날 세 번째 스캔이 최대 106초 늦게 시작됐습니다. .NET Framework 데스크톱 프로그램이 같은 서버에 HTTP 연결을 기본으로 두 개까지만 여는 것이 원인이었습니다. 연결은 32개까지 늘리고 업로드는 동시에 두 개로 묶어 해결했습니다.",
 				"sources": [
-					{ "name": "토스 테크", "url": "https://toss.tech/article/paper-zero-4" }
+					{
+						"name": "토스 테크",
+						"url": "https://toss.tech/article/paper-zero-4"
+					}
 				]
 			}
 		]

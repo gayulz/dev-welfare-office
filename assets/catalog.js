@@ -72,16 +72,25 @@ export function stateUrl(state) {
 
 export function validNews(data) {
 	const str = value => typeof value === 'string' && value.trim().length > 0;
-	return Array.isArray(data) && data.every(post => post && validDate(post.date) && str(post.title) && str(post.intro) && Array.isArray(post.items) && post.items.every(item => item && str(item.title) && str(item.body) && Array.isArray(item.sources) && item.sources.every(source => source && str(source.name) && safeUrl(source.url))));
+	return Array.isArray(data) && data.every(post => post && validDate(post.date) && str(post.title) && str(post.intro) && Array.isArray(post.items) && post.items.every(item => item && str(item.title) && str(item.body) && ['kind', 'who', 'action'].every(key => !(key in item) || str(item[key])) && Array.isArray(item.sources) && item.sources.every(source => source && str(source.name) && safeUrl(source.url))));
 }
 export function safeUrl(value) {
 	try { const url = new URL(value); return url.protocol === 'https:' ? url.href : ''; } catch { return ''; }
 }
 
+const newsTerms = query => query.normalize().trim().toLowerCase().split(/\s+/).filter(Boolean);
+const newsHeading = post => [post.date, dateText(post.date), new Date(post.date + 'T00:00:00').toLocaleDateString('ko-KR', { year: 'numeric', month: 'long', day: 'numeric', weekday: 'long' }), post.title, post.intro];
+const newsItemText = item => [item.kind, item.title, item.body, item.who, item.action, ...item.sources.map(source => source.name)];
+const matchesNews = (values, terms) => { const text = values.join(' ').normalize().toLowerCase(); return terms.every(term => text.includes(term)); };
+
 export function selectNews(news, query) {
-	const terms = query.normalize().trim().toLowerCase().split(/\s+/).filter(Boolean);
-	const text = post => [post.date, dateText(post.date), post.title, post.intro, ...post.items.flatMap(item => [item.title, item.body, ...item.sources.map(source => source.name)])].join(' ').normalize().toLowerCase();
-	return news.filter(post => terms.every(term => text(post).includes(term))).sort((a, b) => b.date.localeCompare(a.date));
+	const terms = newsTerms(query);
+	return news.filter(post => matchesNews([...newsHeading(post), ...post.items.flatMap(newsItemText)], terms)).sort((a, b) => b.date.localeCompare(a.date));
+}
+
+export function selectNewsItems(post, query) {
+	const terms = newsTerms(query);
+	return post.items.filter(item => matchesNews([...newsHeading(post), ...newsItemText(item)], terms));
 }
 
 export function openNewsDate(posts, date) {
