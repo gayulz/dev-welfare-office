@@ -301,7 +301,7 @@ footer { display: flex; align-items: center; justify-content: space-between; gap
 	/* 위와 왼쪽 3px 그림자를 바닥까지 잇는다. 그림자를 두 겹으로 하면 겹친 곳이 진해져 번짐을 쓴다. */
 	.tabs button:nth-child(n+5) { box-shadow: -1.5px -1.5px 0 1.5px rgb(37 40 34 / 28%); }
 	footer { flex-wrap: wrap; gap: 4px 24px; }
-	footer p { flex-basis: 100%; }
+	footer p { flex-basis: 100%; margin-bottom: 8px; }
 	footer > a:last-of-type { margin-right: auto; }
 	.tools { gap: 16px; border-bottom: 1px solid var(--rule); }
 	.subs { padding-block: 12px; border-bottom: 1px solid var(--rule); }
@@ -382,7 +382,8 @@ html:has(#saved-status:not(:empty)) { scroll-padding-top: 96px; }
 .drawers ul { margin: 0; padding: 0; list-style: none; }
 /* 휴대폰에서는 두 칸, 글자를 키우면 한 칸이 된다. */
 .drawers > ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); align-items: start; gap: 12px 16px; margin-top: 4px; }
-.drawers a { justify-content: flex-start; color: var(--body); font-size: var(--small); }
+/* 두 줄이 되는 링크도 한 줄 링크(44px)와 위아래 여백이 같게 한다. */
+.drawers a { justify-content: flex-start; padding-block: calc((44px - 1lh) / 2); color: var(--body); font-size: var(--small); }
 .drawers > ul > li > a { color: var(--ink); font-weight: 800; text-decoration: underline 3px var(--tab); text-underline-offset: 6px; }
 @media (hover: hover) { .drawers ul ul a:hover { text-decoration: underline; text-underline-offset: 4px; } }
 /* 태블릿은 세 칸까지만 둔다. 두 칸을 넘지 않는 휴대폰 폭에서는 마지막 묶음이 한 줄을 다 쓴다. */
