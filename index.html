@@ -24,6 +24,7 @@
 	<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 	<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 	<link rel="stylesheet" href="assets/style.css?v=site-version">
+	<link rel="stylesheet" href="assets/features.css?v=site-version">
 	<script type="application/ld+json">
 	{
 		"@context": "https://schema.org",
@@ -116,14 +117,25 @@
 			<div class="folder"><div class="sheet">
 				<div class="tools">
 					<label class="search"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.7" cy="10.7" r="7.2"/><path d="m16 16 5 5"/></svg><span class="sr">검색</span><input id="search" type="search" autocomplete="off" placeholder="자료명, 기관, 키워드 검색"></label>
-					<label class="check" id="free-label"><input id="free" type="checkbox"><span>무료만 보기</span></label>
-					<label class="check" id="saved-label"><input id="saved" type="checkbox"><span>관심만 보기</span></label>
+					<div class="checks" id="checks">
+						<label class="check" id="free-label"><input id="free" type="checkbox"><span>무료만 보기</span></label>
+						<label class="check" id="saved-label"><input id="saved" type="checkbox"><span>관심만 보기</span></label>
+						<label class="check" id="due-label"><input id="due" type="checkbox" aria-describedby="due-help"><span>마감 임박만</span></label>
+						<span id="due-help" class="sr">30일 안에 접수가 끝나는 자료를 마감순으로 봅니다.</span>
+					</div>
+					<div id="study-selects" hidden>
+						<select id="language" aria-label="언어"><option value="">언어 전체</option><option>한국어</option><option>영어</option></select>
+						<select id="level" aria-label="난이도"><option value="">난이도 전체</option><option>입문</option><option>중급</option><option>고급</option></select>
+					</div>
 					<p class="total" aria-live="polite"><span class="count-label" id="count-label">검색 결과</span> <strong id="count"></strong></p>
 					<div class="actions" id="news-actions" hidden><button type="button" class="button" id="news-past"><span>지난 글</span></button><button type="button" class="button" id="news-share"><span>글 공유</span></button></div>
 				</div>
 				<div class="subs" id="subs" role="group" aria-label="작은 분류" hidden></div>
+				<button type="button" id="move" class="button" aria-haspopup="dialog" hidden><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h17l-5-5M21 16H4l5 5"/></svg><span>다른 기기로 옮기기</span></button>
 				<p id="saved-status" role="status"></p>
 				<p id="loading">자료를 불러오지 못했습니다. 스크립트 사용을 허용하고 다시 열거나, 아래 분류별 목록에서 보세요.</p>
+				<p id="due-info" hidden><strong>30일 이내 마감순</strong><span id="due-summary"></span></p>
+				<button type="button" id="fresh" aria-pressed="false" hidden><span>지난 방문 뒤 <strong id="fresh-count"></strong></span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg><span class="undo">해제</span></button>
 				<div id="catalog" hidden><div class="ruling" aria-hidden="true"><span>분류</span><span>자료명과 제공처</span><span>이용 조건</span><span>비용</span><span>확인일과 링크</span></div><div id="list"></div></div>
 				<div id="news" hidden><div id="news-list"></div></div>
 				<div id="empty" class="empty" hidden><strong id="empty-message">검색어나 선택한 조건에 맞는 결과가 없습니다.</strong><button type="button" class="button" id="reset"><span>모든 조건 지우기</span></button></div>
@@ -181,9 +193,11 @@
 			<p data-key="note"></p>
 			<div class="reference">
 				<span class="when"><b>확인일 </b><time data-key="checked"></time></span>
+				<a class="text-link report" target="_blank" rel="noopener noreferrer" title="GitHub 계정 필요, 새 창">정보가 달라요</a>
 				<div class="actions">
 					<a class="button source" target="_blank" rel="noopener noreferrer"><span>공식 링크</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 19 5M7 5h12v12"/></svg></a>
 					<button type="button" class="button share-record"><span>공유</span></button>
+					<button type="button" class="button calendar" aria-haspopup="dialog" hidden><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v16H4zM8 3v4m8-4v4M4 10h16M9 15h6m-3-3v6"/></svg><span>캘린더에 넣기</span></button>
 				</div>
 			</div>
 			</div>
@@ -205,12 +219,25 @@
 					<strong id="share-title"></strong>
 					<span id="share-address"></span>
 				</div>
-				<div class="channels">
+				<div id="calendar-sheet" hidden>
+					<fieldset id="dates"></fieldset>
+					<p id="reminder">파일로 넣으면 전날 오전 9시에 알림이 울립니다. 구글 캘린더는 내 알림 설정을 따릅니다.</p>
+					<div id="calendar-options">
+						<a class="button primary" id="google" target="_blank" rel="noopener noreferrer" aria-label="구글 캘린더 (새 창)"><span>구글 캘린더</span></a>
+						<button type="button" class="button" id="download"><span>캘린더 파일 받기</span></button>
+						<small>애플, 삼성, 아웃룩에서 열 수 있습니다.</small>
+					</div>
+				</div>
+				<div id="receive" hidden>
+					<button type="button" class="button primary" id="merge"><span>합치기</span></button>
+					<button type="button" class="button" id="cancel"><span>취소</span></button>
+				</div>
+				<div class="channels" id="channels">
 					<button type="button" class="channel" id="share-kakao" hidden><i><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h12q4 0 4 4v6q0 4-4 4h-7l-5 4v-4q-4 0-4-4V8q0-4 4-4ZM7 9h10M7 13h6"/></svg></i><span>카카오톡</span></button>
 					<a class="channel" id="share-sms"><i><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h14q3 0 3 3v8q0 3-3 3H5q-3 0-3-3V8q0-3 3-3Zm-2 2 9 7 9-7"/></svg></i><span>문자 메시지</span></a>
 					<button type="button" class="channel" id="share-copy"><i><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 15 6-6m-5 0 4-4a4.24 4.24 0 0 1 6 6l-4 4m-2 0-4 4a4.24 4.24 0 0 1-6-6l4-4"/></svg></i><span>링크 복사</span></button>
 				</div>
-				<p id="share-hint" hidden>다음 화면에서 카카오톡을 골라 주세요</p>
+				<p id="share-hint" hidden></p>
 				<p id="share-status" role="status"></p>
 			</div>
 		</div>

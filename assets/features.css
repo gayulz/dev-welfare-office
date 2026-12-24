@@ -1,0 +1,114 @@
+/* 새 기능의 모양을 기능별로 묶는다. 바탕 모양은 style.css를 쓰고, 첫 화면만 이 파일을 함께 부른다. */
+
+/* 도구 줄: 검색칸 옆에 건수를 두고, 좁으면 체크 칸에 한 줄을 준다. 뉴스 탭은 체크 칸이 없어 그대로다. */
+.checks { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; }
+.tools:has(.checks:not([hidden])) { gap: 8px 16px; }
+.tools:has(.checks:not([hidden])) .search { flex: 1 1 15rem; }
+@media (max-width: 959px) {
+	.tools:has(.checks:not([hidden])) { gap: 4px 12px; padding-block: 12px 4px; }
+	.checks { gap: 4px 12px; }
+}
+@container (max-width: 38rem) {
+	.tools .checks { order: 1; justify-content: space-between; width: 100%; gap: 0 4px; }
+	.checks .check { gap: 4px; font-size: .875rem; }
+	.tools:has(.checks:not([hidden])) .search { flex-basis: 0; max-width: none; }
+	.tools:has(.checks:not([hidden])) .count-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+	.tools:has(.checks:not([hidden])) .search svg { left: 12px; }
+	.tools:has(.checks:not([hidden])) .search input { padding-inline: 40px 6px; }
+}
+@container (max-width: 17.5rem) {
+	.checks .check { font-size: .8125rem; }
+	.tools:has(.checks:not([hidden])) .search input::placeholder { font-size: .875rem; }
+}
+@container (min-width: 15rem) and (max-width: 16rem) {
+	.checks .check { gap: 3px; letter-spacing: -.04em; }
+	.checks .check input { width: 18px; height: 18px; }
+}
+@container (max-width: 15rem) {
+	.tools .checks { justify-content: flex-start; gap: 4px 16px; }
+	.tools:has(.checks:not([hidden])) .search { flex-basis: 100%; }
+	.tools:has(.checks:not([hidden])) .search input::placeholder { font-size: .6875rem; }
+	.tools:has(.checks:not([hidden])) .total { order: 2; }
+}
+
+/* 마감 임박: 날짜 줄의 접수 상태와 남은 날, 목록 위 안내 */
+.schedule.has-date, .deadline { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.phase, .days, .fresh-mark { display: inline-block; padding: 2px 7px; border-radius: var(--radius-badge); font-size: .8125rem; font-weight: 800; line-height: 1.5; vertical-align: middle; }
+.phase { background: #e5f5e8; color: var(--accent); }
+.phase.before { background: #d5e3ff; color: #284580; }
+.days { background: #fff0dc; color: #8b3912; }
+.days.urgent { background: var(--tab); color: var(--ink); }
+#due-info { display: flex; flex-wrap: wrap; gap: 4px 12px; padding: 10px 0; color: var(--muted); font-size: .875rem; }
+#due-info strong { color: var(--ink); }
+@media (min-width: 960px) {
+	.schedule.has-date { margin-block: 4px; }
+}
+
+/* 새 자료: 제목 옆 표시와 목록 위 한 줄 */
+.fresh-mark { margin-left: .25em; background: var(--tab); color: var(--ink); letter-spacing: -.02em; white-space: nowrap; }
+#fresh { justify-content: flex-start; width: 100%; padding: 8px 0; border-bottom: 1px solid var(--rule); color: var(--accent); font-size: var(--small); font-weight: 750; text-align: left; }
+#fresh span { min-width: 0; }
+#fresh strong { color: var(--ink); background: linear-gradient(transparent 62%, var(--tab) 62%); }
+#fresh svg, #fresh .undo { margin-left: auto; }
+#fresh .undo { text-decoration: underline; text-underline-offset: 3px; }
+#fresh[aria-pressed="false"] .undo, #fresh[aria-pressed="true"] svg { display: none; }
+#fresh[aria-pressed="true"] { border-bottom: 2px solid var(--accent); }
+@media (hover: hover) { #fresh:hover span:first-child { text-decoration: underline; text-underline-offset: 4px; } }
+@media (min-width: 960px) {
+	#fresh { margin-bottom: 12px; border-top: 1px solid var(--rule); }
+}
+
+/* 무료 학습 거르기 */
+#study-selects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+#study-selects select { width: 100%; min-width: 0; min-height: 44px; padding: 6px 8px; border: 1px solid var(--line); border-radius: var(--radius); background: white; color: var(--accent); font: inherit; font-size: var(--small); font-weight: 700; letter-spacing: inherit; }
+#study-selects select.active { border-color: var(--ink); background: var(--tab); color: var(--ink); }
+@container (max-width: 50rem) {
+	#study-selects { order: 3; width: 100%; padding-bottom: 8px; }
+}
+@container (max-width: 15rem) {
+	#study-selects { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* 상세 보기의 단추 줄: 캘린더에 넣기와 정보가 달라요 */
+.reference .actions { grid-auto-columns: minmax(0, 1fr); }
+.reference .button { padding-inline: 6px; gap: 4px; }
+.report { justify-self: end; font-size: .875rem; }
+@media (min-width: 960px) {
+	.reference .button { padding-inline: 4px; }
+	.report { grid-row: 3; justify-self: center; }
+}
+@media (max-width: 959px) {
+	.reference { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+	.reference .actions { grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: row; width: 100%; }
+	.calendar { grid-column: 1 / -1; }
+	.when { text-align: left; }
+	@container (min-width: 23rem) {
+		.reference .actions:has(.calendar:not([hidden])) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+		.calendar { grid-column: auto; }
+	}
+	@container (max-width: 15rem) {
+		.reference, .reference .actions { grid-template-columns: minmax(0, 1fr); }
+	}
+}
+
+/* 캘린더 창: 공유 창의 속지를 함께 쓴다. */
+#calendar-sheet { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+#dates { display: grid; gap: 6px; min-width: 0; margin: 0; padding: 0; border: 0; }
+#dates legend { padding: 0 0 6px; font-size: var(--small); font-weight: 750; }
+#dates label { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-height: 44px; padding: 8px 10px; border: 1px solid var(--line); border-radius: var(--radius); cursor: pointer; }
+#dates input { flex: none; width: 18px; height: 18px; min-height: 0; padding: 0; appearance: auto; accent-color: var(--accent); }
+#dates label:has(:checked) { border-color: var(--accent); background: #e5f5e8; font-weight: 750; }
+#dates time { margin-left: auto; text-align: right; }
+#reminder { color: var(--accent); font-size: var(--small); font-weight: 700; }
+#calendar-options { display: grid; gap: 8px; }
+#calendar-options small { color: var(--muted); font-size: .875rem; text-align: center; }
+.primary { border-color: var(--accent); background: var(--accent); color: white; }
+
+/* 다른 기기로 옮기기와 받기 */
+#move { margin-block: 8px; }
+#receive { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 6rem), 1fr)); gap: 8px; }
+#share-dialog .paper > * { min-width: 0; }
+#share-dialog .button { padding-block: 6px; white-space: normal; }
+/* 주소 자리에 안내 문장을 적을 때는 낱말 가운데에서 자르지 않는다. */
+#share-address.prose { word-break: keep-all; user-select: text; }
+#share-hint { text-wrap: pretty; }

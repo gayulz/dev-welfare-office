@@ -68,3 +68,16 @@ test('일정 UID는 날짜를 고쳐도 유지하고 자료 주소나 일정 종
 	assert.notEqual(uid({ ...row, url: row.url + '/2' }, date, '2027-12-22T00:00:00Z'), old);
 	assert.notEqual(uid(row, { ...date, label: '접수 마감' }, '2027-12-22T00:00:00Z'), old);
 });
+
+test('자격증 일정은 회차를 제목과 UID에 넣고 같은 회차의 날짜만 바뀌면 UID를 유지한다', () => {
+	const today = '2027-01-01';
+	const written = round => {
+		const [row] = prepare({ certificates: [{ title: '기사', url: 'https://example.test/c', rounds: [round] }] }, today);
+		const file = calendarFile(row, calendarDates(row, today).find(date => date.label === '시험'), today).replaceAll('\r\n ', '');
+		return { uid: file.match(/^UID:(.+)$/m)[1], title: file.match(/^SUMMARY:(.+)$/m)[1] };
+	};
+	const first = written({ name: '1회 필기', applyStart: '2027-02-01', applyEnd: '2027-02-04', examDate: '2027-03-01' });
+	assert.equal(first.title, '시험: 기사 1회 필기');
+	assert.equal(written({ name: '1회 필기', applyStart: '2027-02-02', applyEnd: '2027-02-05', examDate: '2027-03-08' }).uid, first.uid);
+	assert.notEqual(written({ name: '1회 실기', applyStart: '2027-02-01', applyEnd: '2027-02-04', examDate: '2027-03-01' }).uid, first.uid);
+});

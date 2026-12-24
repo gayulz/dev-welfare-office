@@ -375,3 +375,15 @@ test('카드는 괄호 설명과 무료 학습의 무료를 상세 줄로 옮기
 	// 일부 무료와 다른 분류의 무료는 캡슐로 남는다
 	for (const [group, cost] of [['learning', '일부 무료'], ['events', '무료'], ['benefits', '무료']]) assert.deepEqual(view(group, cost, true), { prices: [cost], note: '', plain: false, line: null }, group + cost);
 });
+
+test('날짜 줄에 마감을 쓰는 행사는 카드 조건에서 마감을 빼고 행사 날짜를 남긴다', () => {
+	const [conference, contest, closed] = prepare({ events: [
+		{ subs: ['컨퍼런스'], startDate: '2027-01-14', applyBy: '2027-01-13', place: '온라인' },
+		{ subs: ['해커톤'], startDate: '2027-01-09', applyBy: '2026-12-22', place: '서울' },
+		{ subs: ['컨퍼런스'], startDate: '2027-02-01', applyBy: '2026-12-21', place: '부산' }
+	] }, '2026-12-22');
+	assert.deepEqual([conference.cardCondition, conference.cardConditionMobile], ['2027.01.14\u00a0/ 온라인', '행사 2027.01.14\u00a0/ 온라인']);
+	assert.deepEqual([contest.cardCondition, contest.cardConditionMobile], ['진행 2027.01.09\u00a0/ 서울', '진행 2027.01.09\u00a0/ 서울']);
+	// 마감이 지나 날짜 줄에 마감을 쓰지 않는 행사는 조건을 그대로 둔다.
+	assert.deepEqual([closed.cardCondition, closed.cardConditionMobile], [closed.condition, closed.conditionMobile]);
+});

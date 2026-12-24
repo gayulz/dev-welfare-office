@@ -25,9 +25,14 @@ export function kakaoMessage(title, url) {
 	};
 }
 
+// 앱 안 브라우저에서는 설치할 수 없고, 저장한 것도 그 앱 안에만 남는다.
+export const inApp = userAgent => /KAKAOTALK|NAVER|FBAN|FBAV|Instagram|Line\//i.test(userAgent);
+
 const get = id => document.getElementById(id);
-// 지금 공유 창에 담긴 자료와 창을 연 단추
+// 지금 공유 창에 담긴 자료
 let current;
+// 창을 연 단추. 닫으면 초점을 돌려준다.
+let opener;
 let sdk;
 
 // 공유 창을 처음 열 때 한 번만 부른다. 카카오톡 단추를 누른 뒤에 부르면 팝업이 막힌다.
@@ -43,18 +48,29 @@ function loadKakao() {
 	document.head.append(sdk);
 }
 
-export function share(title, url, trigger) {
-	current = { title, url, trigger };
+// 공유 창의 틀은 캘린더와 관심 받기도 함께 쓴다. 열 때마다 mode의 속지만 남기고 처음 모양으로 돌린다.
+// prose는 주소 자리에 안내 문장을 적을 때 쓴다.
+export function openSheet(mode, { heading = '공유하기', title, text, prose = false, hint = '', trigger }) {
+	opener = trigger;
+	get('share-dialog-title').textContent = heading;
 	get('share-title').textContent = title;
-	get('share-address').textContent = decodeURI(url);
-	get('share-sms').href = 'sms:?body=' + encodeURIComponent(title + ' ' + url);
+	get('share-address').textContent = text;
+	get('share-address').classList.toggle('prose', prose);
+	get('share-hint').textContent = hint;
+	get('share-hint').hidden = !hint;
 	get('share-status').textContent = '';
-	const method = kakaoMethod(KAKAO_KEY, { canShare: !!navigator.share, touch: matchMedia('(pointer: coarse)').matches });
-	get('share-kakao').hidden = !method;
-	get('share-hint').hidden = method !== 'device';
-	if (method === 'sdk') loadKakao();
+	for (const id of ['channels', 'calendar-sheet', 'receive']) get(id).hidden = id !== mode;
 	const dialog = get('share-dialog');
 	if (!dialog.open) dialog.showModal();
+}
+
+export function share(title, url, trigger, { heading, text } = {}) {
+	current = { title, url };
+	get('share-sms').href = 'sms:?body=' + encodeURIComponent(title + ' ' + url);
+	const method = kakaoMethod(KAKAO_KEY, { canShare: !!navigator.share, touch: matchMedia('(pointer: coarse)').matches });
+	get('share-kakao').hidden = !method;
+	if (method === 'sdk') loadKakao();
+	openSheet('channels', { heading, title, text: text || decodeURI(url), prose: !!text, hint: method === 'device' ? '다음 화면에서 카카오톡을 골라 주세요' : '', trigger });
 }
 
 if (typeof document !== 'undefined') {
@@ -67,7 +83,7 @@ if (typeof document !== 'undefined') {
 		if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) dialog.close();
 	});
 	// Safari는 눌러도 단추에 초점을 주지 않으므로, 연 단추를 기억해 두었다가 돌려준다.
-	dialog.addEventListener('close', () => current.trigger.focus({ preventScroll: true }));
+	dialog.addEventListener('close', () => opener?.focus({ preventScroll: true }));
 	get('share-kakao').addEventListener('click', async () => {
 		const { title, url } = current;
 		const status = get('share-status');
@@ -95,18 +111,18 @@ if (typeof document !== 'undefined') {
 	});
 	const install = get('install');
 	const standalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
-	const inApp = /KAKAOTALK|NAVER|FBAN|FBAV|Instagram|Line\//i.test(navigator.userAgent);
+	const embedded = inApp(navigator.userAgent);
 	const ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 	let promptEvent;
-	if (!standalone() && (inApp || ios)) install.hidden = false;
+	if (!standalone() && (embedded || ios)) install.hidden = false;
 	window.addEventListener('beforeinstallprompt', event => {
 		event.preventDefault(); promptEvent = event;
 		if (!standalone()) install.hidden = false;
 	});
 	window.addEventListener('appinstalled', () => { promptEvent = null; install.hidden = true; });
 	install.addEventListener('click', async () => {
-		if (inApp || ios) {
-			get('install-guide').textContent = inApp ? '이 앱 안에서는 설치할 수 없습니다. 메뉴에서 다른 브라우저로 열기를 고른 뒤, 열린 화면에서 설치해 주세요.' : '브라우저의 공유 단추를 누르고 홈 화면에 추가를 선택해 주세요.';
+		if (embedded || ios) {
+			get('install-guide').textContent = embedded ? '이 앱 안에서는 설치할 수 없습니다. 메뉴에서 다른 브라우저로 열기를 고른 뒤, 열린 화면에서 설치해 주세요.' : '브라우저의 공유 단추를 누르고 홈 화면에 추가를 선택해 주세요.';
 			get('install-dialog').showModal();
 			return;
 		}

@@ -11,11 +11,14 @@ export function calendarDates(row, today) {
 		.map(([label, start, end]) => ({ label, start, end: end || start }));
 }
 
+// 자격증은 회차마다 다른 일정이라, 회차를 제목과 UID에 넣는다.
+const roundSuffix = (row, join, encode = value => value) => row.roundName ? join + encode(row.roundName) : '';
+
 function eventFields(row, date) {
 	// 자료의 끝 날짜는 포함하고, 캘린더에 넘길 때만 다음 날로 바꾼다.
 	const next = new Date(Date.parse(date.end || date.start) + 86400000).toISOString().slice(0, 10);
 	return {
-		title: `${date.label}: ${row.title}`,
+		title: `${date.label}: ${row.title}${roundSuffix(row, ' ')}`,
 		description: `${row.url}\n\n저장하기 전에 공식 일정을 확인해 주세요.`,
 		start: date.start.replaceAll('-', ''),
 		end: next.replaceAll('-', '')
@@ -47,7 +50,7 @@ function foldLine(line) {
 
 export function calendarFile(row, date, now) {
 	const { title, description, start, end } = eventFields(row, date);
-	const uid = `${encodeURIComponent(row.url)}#${encodeURIComponent(date.label)}@gayulz.github.io`;
+	const uid = `${encodeURIComponent(row.url)}#${encodeURIComponent(date.label)}${roundSuffix(row, '#', encodeURIComponent)}@gayulz.github.io`;
 	const stamp = new Date(now).toISOString().replace(/[-:]|\.\d{3}/g, '');
 	return [
 		'BEGIN:VCALENDAR',

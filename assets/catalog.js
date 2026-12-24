@@ -14,6 +14,8 @@ export const todayKorea = () => new Intl.DateTimeFormat('sv-SE', { timeZone: 'As
 export const validDate = value => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value) && !Number.isNaN(Date.parse(value)) && new Date(value).toISOString().slice(0, 10) === value;
 const dateText = value => value ? value.replaceAll('-', '.') : '';
 const eventDeadline = (applyBy, today) => applyBy && (applyBy < today ? '신청 마감 지남' : applyBy === today ? '오늘 접수 마감' : '신청 마감 ' + dateText(applyBy));
+// 이용 조건을 잇는다. 마지막이 아닌 값의 마침표는 뗀다.
+const joinTerms = values => values.filter(Boolean).map((value, index, list) => index < list.length - 1 ? value.replace(/\.$/, '') : value).join('\u00a0/ ');
 
 // 첫 작은 분류(화면에 보이는 분류)가 해커톤이나 공모전이면 대회다.
 const isContest = item => ['해커톤', '공모전'].includes(item.subs?.[0]);
@@ -58,13 +60,18 @@ export function prepare(data, today = todayKorea()) {
 		const eventSchedule = byDeadline ? deadline : period || kindText[item.kind] || '일정 미발표';
 		const schedule = group === 'events' ? eventSchedule : group === 'benefits' ? recruitText(item, today) : group === 'certificates' ? (round && !round.applyStart ? `접수 시작일 미발표${round.name ? ' ' + round.name : ''} / ${closesToday ? '오늘 접수 마감' : '접수 마감 ' + dateText(round.applyEnd)}` : round ? `${closesToday ? '오늘 접수 마감' : round.applyStart <= today ? '접수 중' : '다음 접수'}${round.name ? ' ' + round.name : ''} ${dateText(round.applyStart)}${round.applyEnd && round.applyEnd !== round.applyStart ? '\u00a0~\u00a0' + dateText(round.applyEnd) : ''}` : '다음 일정 미발표') : '';
 		const exam = group === 'certificates' && round?.examDate ? `시험 ${dateText(round.examDate)}${round.examEnd && round.examEnd !== round.examDate ? '\u00a0~\u00a0' + dateText(round.examEnd) : ''}` : '';
-		const condition = ({ benefits: [item.target], events: byDeadline ? [deadline, held, item.place] : [schedule, item.place, deadline], learning: [item.field, item.language, item.level], certificates: [item.kind, item.target, item.validity] }[group]).filter(Boolean).map((value, index, values) => index < values.length - 1 ? value.replace(/\.$/, '') : value).join('\u00a0/ ') || '공식 페이지에서 확인';
+		const noTerms = '공식 페이지에서 확인';
+		const condition = joinTerms({ benefits: [item.target], events: byDeadline ? [deadline, held, item.place] : [schedule, item.place, deadline], learning: [item.field, item.language, item.level], certificates: [item.kind, item.target, item.validity] }[group]) || noTerms;
 		const conditionMobile = group === 'events' ? (byDeadline ? [held, item.place] : [item.place, deadline]).filter(Boolean).join('\u00a0/ ') : condition;
+		// 날짜 줄에 마감을 쓰는 행사는 카드 조건에서 마감을 빼고, 날짜 줄에서 밀려난 행사 날짜를 적는다.
+		const dated = group === 'events' && !!applyEnd;
+		const cardCondition = dated ? joinTerms([byDeadline ? held : schedule, item.place]) || noTerms : condition;
+		const cardConditionMobile = dated ? joinTerms([byDeadline ? held : period ? '행사 ' + period : schedule, item.place]) : conditionMobile;
 		const keywords = [names[group], ...Object.entries(item).filter(([key, value]) => key !== 'url' && typeof value === 'string').map(([, value]) => value), ...(item.tags || []), ...(item.subs || []), condition, schedule, exam].join(' ').replaceAll('\u00a0', ' ').normalize().toLowerCase();
 		return {
 			...item, subs: item.subs || [], order, group, category: (group === 'events' && item.subs?.[0]) || names[group], label: labels[group],
-			condition, conditionMobile, schedule, exam, checked: dateText(item.checkedAt), free: item.cost === '무료', keywords,
-			roundStart: round?.applyStart || '', roundOpen: !!round?.applyStart && round.applyStart <= today,
+			condition, conditionMobile, cardCondition, cardConditionMobile, schedule, exam, checked: dateText(item.checkedAt), free: item.cost === '무료', keywords,
+			roundName: round?.name || '', roundStart: round?.applyStart || '', roundOpen: !!round?.applyStart && round.applyStart <= today,
 			applyStart, applyEnd, daysLeft, phase, examDate: round?.examDate || '', examEnd: round?.examEnd || ''
 		};
 	}));
