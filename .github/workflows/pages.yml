@@ -30,7 +30,7 @@ jobs:
           cp about.html 404.html google81183a82ad382e90.html BingSiteAuth.xml "${INDEXNOW_KEY}.txt" _site/
           node scripts/build-pages.mjs _site
           find _site -type f -name '*.html' -exec sed -i "s/site-version/$GITHUB_SHA/g" {} +
-          sed -i "s/site-version/$GITHUB_SHA/g" _site/assets/app.js _site/sw.js
+          sed -i "s/site-version/$GITHUB_SHA/g" _site/assets/*.js _site/sw.js
       - name: 바뀐 검색 주소 확인
         id: indexnow
         continue-on-error: true

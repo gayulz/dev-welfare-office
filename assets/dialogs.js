@@ -1,5 +1,5 @@
 // 캘린더 창과 관심 옮기기, 받기 창을 여닫는다. 창의 틀은 share.js의 공유 창을 함께 쓴다.
-// 배포 때 판 번호는 app.js와 sw.js에만 붙으므로 여기서는 아무것도 가져오지 않고 필요한 함수를 인자로 받는다.
+// app.js에서 창을 여는 데 필요한 함수와 오늘 날짜를 넘겨받는다.
 const get = id => document.getElementById(id);
 const shortDate = date => `${Number(date.slice(5, 7))}월 ${Number(date.slice(8))}일`;
 const IN_APP_NOTICE = '이 앱 안에서 합치면 평소 쓰는 브라우저에서는 보이지 않습니다. 메뉴에서 다른 브라우저로 연 뒤 합치기를 눌러 주세요.';

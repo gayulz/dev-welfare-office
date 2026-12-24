@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
+import { readFile, readdir } from 'node:fs/promises';
 import vm from 'node:vm';
 import { shareUrl, kakaoMethod, kakaoMessage } from '../assets/share.js';
 import { prepare, select, selectNews, parseState } from '../assets/catalog.js';
@@ -59,7 +59,7 @@ test('설치 정보와 이미지 크기 및 배포 파일을 확인한다', asyn
 	const workflow = String(await read('.github/workflows/pages.yml'));
 	assert.match(workflow, /cp index\.html privacy\.html manifest\.webmanifest sw\.js _site\//);
 	assert.match(workflow, /cp -R assets data _site\//);
-	assert.match(workflow, /site-version\/\$GITHUB_SHA/);
+	assert.match(workflow, /site-version\/\$GITHUB_SHA\/g" _site\/assets\/\*\.js _site\/sw\.js/);
 });
 
 test('서비스 워커는 범위 안의 GET만 처리하고 성공 응답만 저장한다', async () => {
@@ -87,10 +87,22 @@ test('서비스 워커는 범위 안의 GET만 처리하고 성공 응답만 저
 });
 
 test('서비스 워커가 미리 받는 파일은 실제로 있고 화면이 부르는 주소와 같다', async () => {
-	const list = vm.runInNewContext(String(await read('sw.js')) + ';shell', { URL, self: { registration: { scope: 'https://example.com/' }, addEventListener() {} } });
+	const scope = 'https://example.com/dev-welfare-office/';
+	const list = vm.runInNewContext(String(await read('sw.js')) + ';shell', { URL, self: { registration: { scope }, addEventListener() {} } });
 	for (const path of list.slice(1)) await read(path.replace(/\?.*/, ''));
-	const code = String(await read('index.html')) + String(await read('assets/app.js'));
-	for (const [, path] of code.matchAll(/['"]([^'"]+\?v=site-version)['"]/g)) assert.ok(list.includes(path.replace('../', '').replace('./', 'assets/')), path);
+	const cached = new Set(list.map(path => new URL(path, scope).href));
+	const names = await readdir(new URL('../assets/', import.meta.url));
+	const scripts = names.filter(name => name.endsWith('.js')).map(name => 'assets/' + name);
+	for (const file of ['index.html', ...scripts]) {
+		const code = String(await read(file));
+		const base = new URL(file, scope);
+		for (const [, path] of code.matchAll(/\b(?:from|import\s*\(?)\s*['"`]([^'"`]+)['"`]/g)) {
+			assert.ok(path.endsWith('?v=site-version'), file + '에서 판 번호를 빠뜨렸습니다. ' + path);
+		}
+		for (const [, path] of code.matchAll(/['"`]([^'"`]+\?v=site-version)['"`]/g)) {
+			assert.ok(cached.has(new URL(path, base).href), file + '에서 부르는 주소가 저장 목록에 없습니다. ' + path);
+		}
+	}
 });
 
 test('검색은 글과 자료의 내용만 찾고 필드 이름과 링크 주소는 찾지 않는다', () => {

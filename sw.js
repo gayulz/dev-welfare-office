@@ -2,7 +2,15 @@ const prefix = 'dev-welfare-office-';
 const cacheName = prefix + 'site-version';
 const scope = new URL(self.registration.scope);
 // 처음 방문해 바로 설치해도 오프라인에서 열리도록 화면에 필요한 파일을 미리 받는다.
-const shell = ['./', 'privacy.html', 'data/news.json', 'assets/favicon.svg', 'assets/icon-192.png', ...['assets/style.css', 'assets/features.css', 'assets/app.js', 'assets/catalog.js', 'assets/share.js', 'assets/support.js', 'assets/calendar.js', 'assets/links.js', 'assets/dialogs.js', 'data/resources.js', 'data/support.js'].map(path => path + '?v=site-version')];
+const shell = [
+	'./', 'privacy.html', 'data/news.json', 'assets/favicon.svg', 'assets/icon-192.png',
+	...[
+		'assets/style.css', 'assets/features.css',
+		'assets/app.js', 'assets/dom.js', 'assets/record.js', 'assets/news.js',
+		'assets/catalog.js', 'assets/share.js', 'assets/support.js', 'assets/calendar.js', 'assets/links.js', 'assets/dialogs.js',
+		'data/resources.js', 'data/support.js'
+	].map(path => path + '?v=site-version')
+];
 
 self.addEventListener('install', event => { event.waitUntil(caches.open(cacheName).then(cache => cache.addAll(shell.map(path => new Request(new URL(path, scope), { cache: 'no-store' })))).then(() => self.skipWaiting())); });
 self.addEventListener('activate', event => {
