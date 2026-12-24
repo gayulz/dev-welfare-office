@@ -114,10 +114,7 @@
                 <action android:name="android.intent.action.VIEW"/>
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE"/>
-                <data android:scheme="https"
-                    android:host="@string/hostName"
-                    android:pathPrefix="/dev-welfare-office/" />
-                <data android:path="/dev-welfare-office" />
+                <data android:scheme="https" android:host="@string/hostName" />
             </intent-filter>
 
         </activity>
