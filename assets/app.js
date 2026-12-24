@@ -1,6 +1,6 @@
 import { DATA } from '../data/resources.js?v=site-version';
 import { SUPPORT } from '../data/support.js?v=site-version';
-import { prepare, todayKorea, select, countRows, parseState, stateUrl, validNews, safeUrl, selectNews, selectNewsItems, openNewsDate, readSaved, toggleSaved, mergeSaved, freshUrls, costView, supportSchedule } from './catalog.js?v=site-version';
+import { prepare, todayKorea, datePill, select, countRows, parseState, stateUrl, validNews, safeUrl, selectNews, selectNewsItems, openNewsDate, readSaved, toggleSaved, mergeSaved, freshUrls, costView, supportSchedule } from './catalog.js?v=site-version';
 import { share, shareUrl, openSheet, inApp } from './share.js?v=site-version';
 import { supportDetails } from './support.js?v=site-version';
 import { calendarDates, googleCalendarUrl, calendarFile } from './calendar.js?v=site-version';
@@ -72,8 +72,7 @@ function record(item, index) {
 		part.textContent = value;
 		part.hidden = !value;
 	}
-	if (fresh.has(item.url)) el.querySelector('h2').append(' ', newsElement('span', 'fresh-mark', '새 자료'));
-	if (item.daysLeft != null || item.phase) dateLine(el.querySelector('.schedule'), item);
+	dateLine(el.querySelector('.schedule'), item);
 	const source = el.querySelector('.source');
 	const href = safeUrl(item.url);
 	if (href) {
@@ -89,6 +88,14 @@ function record(item, index) {
 	cost.replaceChildren(list, ...note ? [' ', newsElement('small', '', note)] : []);
 	cost.classList.toggle('plain', plain);
 	cost.hidden = !prices.length;
+	const capsules = el.querySelector('.capsules');
+	const pills = newsElement('span', 'pills');
+	const date = datePill(item, today);
+	if (fresh.has(item.url)) pills.append(newsElement('span', 'pill new', '새 자료'));
+	if (date) pills.append(newsElement('span', 'pill ' + date.kind, date.text));
+	if (pills.childElementCount) capsules.append(pills);
+	if (media.matches && !cost.hidden) capsules.append(cost);
+	capsules.hidden = !capsules.childElementCount;
 	const detail = el.querySelector('.record-details');
 	if (line) {
 		const fee = newsElement('div', 'fee');
@@ -111,7 +118,7 @@ function record(item, index) {
 		if (detail.hidden) expanded.delete(item.url); else expanded.add(item.url);
 		updateToggle();
 	});
-	if (!media.matches) el.querySelector('.overview').append(el.querySelector('.schedule'), el.querySelector('.exam'), el.querySelector('[data-key="summary"]'));
+	if (!media.matches) el.querySelector('.overview').append(el.querySelector('.exam'), el.querySelector('[data-key="summary"]'));
 	return el;
 }
 // 상세의 공유, 정보 수정 요청, 캘린더 단추를 자료에 잇는다.
@@ -127,29 +134,27 @@ function wireActions(el, item) {
 	calendar.setAttribute('aria-label', item.title + ' 캘린더에 넣기');
 	calendar.addEventListener('click', () => openCalendar(item, calendar));
 }
-// 접수 날짜를 아는 자료의 날짜 줄은 접수 상태, 회차, 접수 기간, 남은 날로 다시 짠다. 시작일을 모르면 상태를 붙이지 않는다.
-function dateLine(line, item) {
+function dateLine(line, { group, schedule, roundName, applyStart, applyEnd }) {
+	if (group === 'events' && !applyEnd) {
+		// 행사 날짜의 원래 글자를 유지하면서 물결표와 끝 날짜를 함께 옮긴다.
+		const [start, end] = schedule.split('~ ');
+		if (end) line.replaceChildren(start, newsElement('span', 'range-end', '~ ' + end));
+		return;
+	}
+	if (!applyStart && !applyEnd) return;
 	const dot = date => date.replaceAll('-', '.');
-	const parts = [];
-	const add = (className, text) => text && parts.push(newsElement('span', className, text));
-	add(item.phase === '접수 전' ? 'phase before' : 'phase', item.phase);
-	// 마감을 모르는 행사의 원래 줄은 행사 날짜라서 지우지 않고 접수 상태만 앞에 붙인다.
-	if (item.daysLeft == null && item.group === 'events') { line.prepend(...parts, ' '); return; }
-	add('', item.roundName);
-	const start = item.applyStart && dot(item.applyStart) + ' ~';
-	if (item.daysLeft == null) add('', start);
-	else {
-		const end = newsElement('time', '', dot(item.applyEnd) + (item.applyStart || !item.daysLeft ? '' : ' 마감'));
-		end.dateTime = item.applyEnd;
-		const deadline = newsElement('span', 'deadline');
-		// 기간은 한 덩어리로 묶어, 좁은 화면에서 물결표가 줄 끝에 남지 않게 한다.
-		if (start) deadline.append(newsElement('span', '', start), ' ');
-		deadline.append(end, ' ', newsElement('span', item.daysLeft <= 7 ? 'days urgent' : 'days', item.daysLeft ? 'D-' + item.daysLeft : '오늘 마감'));
-		parts.push(deadline);
+	line.replaceChildren();
+	if (roundName) line.append(roundName, ' ');
+	// 좁은 화면에서는 물결표와 마감일이 함께 다음 줄로 넘어간다.
+	if (applyStart) line.append(dot(applyStart), applyEnd ? ' ~\u00a0' : '\u00a0~');
+	if (applyEnd) {
+		const end = newsElement('time', '', dot(applyEnd));
+		end.dateTime = applyEnd;
+		line.append(end);
+		if (!applyStart) line.append(' 마감');
 	}
 	line.classList.add('has-date');
 	line.hidden = false;
-	line.replaceChildren(...parts.flatMap(node => [node, ' ']));
 }
 const newsIcons = {
 	calendar: 'M4 5h16v16H4zM8 3v5m8-5v5M4 11h16M8 15h2m4 0h2m-8 3h2',

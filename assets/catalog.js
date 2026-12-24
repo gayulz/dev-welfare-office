@@ -13,6 +13,7 @@ const levels = ['입문', '중급', '고급'];
 export const todayKorea = () => new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Seoul' }).format(new Date());
 export const validDate = value => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value) && !Number.isNaN(Date.parse(value)) && new Date(value).toISOString().slice(0, 10) === value;
 const dateText = value => value ? value.replaceAll('-', '.') : '';
+const daysUntil = (date, today) => (Date.parse(date) - Date.parse(today)) / 86400000;
 const eventDeadline = (applyBy, today) => applyBy && (applyBy < today ? '신청 마감 지남' : applyBy === today ? '오늘 접수 마감' : '신청 마감 ' + dateText(applyBy));
 // 이용 조건을 잇는다. 마지막이 아닌 값의 마침표는 뗀다.
 const joinTerms = values => values.filter(Boolean).map((value, index, list) => index < list.length - 1 ? value.replace(/\.$/, '') : value).join('\u00a0/ ');
@@ -47,7 +48,7 @@ export function prepare(data, today = todayKorea()) {
 		const expired = end && end < today;
 		const applyStart = expired ? '' : start || '';
 		const applyEnd = expired ? '' : end || '';
-		const daysLeft = applyEnd ? (Date.parse(applyEnd) - Date.parse(today)) / 86400000 : null;
+		const daysLeft = applyEnd ? daysUntil(applyEnd, today) : null;
 		const phase = !applyStart ? '' : applyStart > today ? '접수 전' : '접수 중';
 		const closesToday = round?.applyEnd === today;
 		const contest = isContest(item);
@@ -75,6 +76,14 @@ export function prepare(data, today = todayKorea()) {
 			applyStart, applyEnd, daysLeft, phase, examDate: round?.examDate || '', examEnd: round?.examEnd || ''
 		};
 	}));
+}
+
+export function datePill({ applyStart, daysLeft }, today) {
+	if (applyStart > today) return { kind: 'before', text: `접수 D-${daysUntil(applyStart, today)}` };
+	if (daysLeft != null) {
+		return { kind: daysLeft <= 7 ? 'urgent' : 'due', text: daysLeft ? `마감 D-${daysLeft}` : '오늘 마감' };
+	}
+	return applyStart ? { kind: 'open', text: '접수 중' } : null;
 }
 
 const savedKey = 'dev-welfare-office-saved';

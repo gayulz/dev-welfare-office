@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { prepare, select, countRows, parseState, stateUrl, selectNews, selectNewsItems, openNewsDate, readSaved, toggleSaved, mergeSaved, freshUrls, costParts, costView } from '../assets/catalog.js';
+import { prepare, datePill, select, countRows, parseState, stateUrl, selectNews, selectNewsItems, openNewsDate, readSaved, toggleSaved, mergeSaved, freshUrls, costParts, costView } from '../assets/catalog.js';
 
 const data = {
 	benefits: [{ title: '지원 제도', provider: '기관', cost: '무료', tags: ['개발'] }],
@@ -251,6 +251,17 @@ test('접수 마감이 있는 대회는 일정에 마감을 쓰고 진행 기간
 	assert.deepEqual(view({ subs: ['해커톤'], kind: 'directory' }), ['대회 모음', '대회 모음\u00a0/ 온라인', '온라인']);
 	// 컨퍼런스는 바뀌지 않는다
 	assert.deepEqual(view({ subs: ['컨퍼런스'], kind: 'recurring', applyBy: '2027-01-04' }), ['정기 행사', '정기 행사\u00a0/ 온라인\u00a0/ 신청 마감 2027.01.04', '온라인\u00a0/ 신청 마감 2027.01.04']);
+});
+
+test('날짜 캡슐은 접수 전에는 시작일까지, 접수 중에는 마감일까지 센다', () => {
+	const today = '2027-02-01';
+	const pill = (applyStart, applyBy) => datePill(prepare({ benefits: [{ applyStart, applyBy }] }, today)[0], today);
+	assert.deepEqual(pill('2027-02-26', '2027-03-01'), { kind: 'before', text: '접수 D-25' });
+	assert.deepEqual(pill(null, '2027-02-09'), { kind: 'due', text: '마감 D-8' });
+	assert.deepEqual(pill(today, '2027-02-08'), { kind: 'urgent', text: '마감 D-7' });
+	assert.deepEqual(pill('2027-01-20', today), { kind: 'urgent', text: '오늘 마감' });
+	assert.deepEqual(pill(today), { kind: 'open', text: '접수 중' });
+	assert.equal(pill(), null);
 });
 
 test('마감은 오늘부터 30일까지 고르고 같은 날 마감은 원래 탭 순서를 따른다', () => {

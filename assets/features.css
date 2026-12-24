@@ -31,21 +31,19 @@
 	.tools:has(.checks:not([hidden])) .total { order: 2; }
 }
 
-/* 마감 임박: 날짜 줄의 접수 상태와 남은 날, 목록 위 안내 */
-.schedule.has-date, .deadline { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
-.phase, .days, .fresh-mark { display: inline-block; padding: 2px 7px; border-radius: var(--radius-badge); font-size: .8125rem; font-weight: 800; line-height: 1.5; vertical-align: middle; }
-.phase { background: #e5f5e8; color: var(--accent); }
-.phase.before { background: #d5e3ff; color: #284580; }
-.days { background: #fff0dc; color: #8b3912; }
-.days.urgent { background: var(--tab); color: var(--ink); }
+/* 날짜 아래의 캡슐과 목록 위 마감 안내 */
+.pill.open { color: var(--accent); border-color: #8fae9a; }
+.pill.before { color: #284580; border-color: #9db4de; }
+.pill.due { color: #8b3912; border-color: #dcb18a; }
+.pill.urgent { background: var(--tab); color: var(--ink); border-color: var(--ink); }
+.pill.new { background: var(--accent); color: white; border-color: var(--accent); }
 #due-info { display: flex; flex-wrap: wrap; gap: 4px 12px; padding: 10px 0; color: var(--muted); font-size: .875rem; }
 #due-info strong { color: var(--ink); }
 @media (min-width: 960px) {
-	.schedule.has-date { margin-block: 4px; }
+	.schedule.has-date, .capsules { margin-block: 4px; }
 }
 
-/* 새 자료: 제목 옆 표시와 목록 위 한 줄 */
-.fresh-mark { margin-left: .25em; background: var(--tab); color: var(--ink); letter-spacing: -.02em; white-space: nowrap; }
+/* 새 자료 거르기 */
 #fresh { justify-content: flex-start; width: 100%; padding: 8px 0; border-bottom: 1px solid var(--rule); color: var(--accent); font-size: var(--small); font-weight: 750; text-align: left; }
 #fresh span { min-width: 0; }
 #fresh strong { color: var(--ink); background: linear-gradient(transparent 62%, var(--tab) 62%); }
