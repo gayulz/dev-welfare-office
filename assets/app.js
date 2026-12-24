@@ -7,6 +7,7 @@ import { setupCalendar, setupTransfer } from './dialogs.js?v=site-version';
 import { element, get } from './dom.js?v=site-version';
 import { setupRecord } from './record.js?v=site-version';
 import { setupNews } from './news.js?v=site-version';
+import { setupAds } from './ads.js?v=site-version';
 
 const today = todayKorea();
 const rows = prepare(DATA, today);
@@ -36,10 +37,13 @@ const expanded = new Set();
 // 관심만 보기에서 뺀 주소. 다시 그리기 전까지 모아 한 번에 되돌린다.
 let removed = [];
 const saveFailed = '관심 목록을 저장하지 못했습니다. 브라우저 저장 설정을 확인해 주세요.';
-const cardOf = url => [...get('list').children].find(card => card.dataset.url === url);
+// 목록에는 광고도 섞여 있어 자료 줄만 고른다.
+const cards = () => get('list').querySelectorAll(':scope > article');
+const cardOf = url => [...cards()].find(card => card.dataset.url === url);
 const buttons = document.querySelectorAll('[data-group]');
 // 카드를 쓰는 조건이다. style.css, features.css와 글자까지 같아야 한다.
 const media = matchMedia('(max-width: 959px), (max-width: 59.99em)');
+const ads = setupAds(get('list'), media);
 // 지금 목록을 그린 폭과, 화면 위쪽에서 읽던 자료의 주소.
 let narrow, reading;
 let state = parseState(location.search);
@@ -57,8 +61,12 @@ function onToggleSaved(url, card, updateStar) {
 		return;
 	}
 	if (state.saved && !isSaved(url)) {
-		const next = card.nextElementSibling?.querySelector('.star') || card.previousElementSibling?.querySelector('.star');
-		card.remove();
+		const left = [...cards()];
+		const at = left.indexOf(card);
+		left.splice(at, 1);
+		const next = (left[at] || left[at - 1])?.querySelector('.star');
+		// 줄을 빼면서 광고 자리도 남은 자료 수에 맞춘다.
+		ads.fill(left);
 		updateCounts();
 		const undo = showUndo(url);
 		(next || undo).focus();
@@ -179,10 +187,11 @@ function render() {
 	for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.group === state.tab));
 	updateCounts();
 	if (isNews) {
+		ads.fill([]);
 		renderNews();
 		return;
 	}
-	get('list').replaceChildren(...select(rows, view()).map(record));
+	ads.fill(select(rows, view()).map(record));
 }
 for (const button of buttons) button.addEventListener('click', () => {
 	if (state.tab === button.dataset.group) return;
@@ -216,7 +225,7 @@ window.addEventListener('storage', event => {
 		return;
 	}
 	// 목록이 그대로면 별과 숫자만 바꿔, 펼쳐 둔 상세와 초점을 지킨다.
-	for (const row of get('list').children) {
+	for (const row of cards()) {
 		row.querySelector('.star').setAttribute('aria-pressed', String(isSaved(row.dataset.url)));
 	}
 	updateCounts();
@@ -271,7 +280,9 @@ window.addEventListener('popstate', () => {
 function markReading() {
 	// 폭이 넘어간 뒤의 배치와 창이 떠 있는 화면은 보지 않는다. 목록 맨 위에 있으면 비운다.
 	if (media.matches !== narrow || document.querySelector('dialog[open]')) return;
-	const card = get('list').getBoundingClientRect().top < 0 && document.elementsFromPoint(innerWidth / 2, 60).find(node => node.matches('#list > article'));
+	// 광고를 보던 중이면 다음 자료를 기억한다. 광고 위아래의 빈틈에 걸리지 않게 두 점을 본다.
+	const hit = get('list').getBoundingClientRect().top < 0 && [60, 76].flatMap(y => document.elementsFromPoint(innerWidth / 2, y)).find(node => node.matches('#list > article, #list > .ad'));
+	const card = hit && hit.matches('.ad') ? hit.nextElementSibling || hit.previousElementSibling : hit;
 	reading = card ? card.dataset.url : null;
 }
 for (const type of ['scroll', 'resize']) window.addEventListener(type, markReading, { passive: true });

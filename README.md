@@ -20,6 +20,23 @@
 
 `data/support.js`는 언어와 DB의 지원 종료 일정입니다. 제품마다 `name`, `provider`, 공식 주소 `url`, 끝나는 날의 기준 설명 `basis`, 버전 목록 `versions`를 적습니다. 버전의 `end`는 `precision`이 `day`면 `YYYY-MM-DD`, `month`면 `YYYY-MM`으로 적습니다. 공식 페이지에 달까지만 나오면 `month`를 쓰고 날을 지어내지 않습니다. 최소 보장 시점만 공개한 버전에는 `atLeast: true`를 붙입니다. 공식 페이지와 다시 대조했으면 `checkedAt`을 그 날로 고치고 `node --test`를 실행합니다. 지원 중, 곧 종료(90일 이내), 지원 종료 상태는 보는 날짜로 계산하므로 적지 않습니다.
 
+## 광고
+
+첫 화면의 자료 목록에만 카카오 애드핏과 쿠팡 파트너스 광고를 넣습니다. 자리, 크기, 불러오기는 `assets/ads.js`가 맡습니다.
+
+- 화면에 나온 자료가 8건 이상일 때 나옵니다. 4, 8, 14, 22, 34, 50, 70, 94, 122, 154번째 자료 뒤(뒤에 두 건 이상 남을 때)와 목록 끝(직전 광고와 네 건 이상 떨어질 때)입니다.
+- 실제 광고는 `devbenefit.kr`에서만 부릅니다. `localhost` 같은 다른 주소에서는 크기만 같은 빈 칸이 보입니다.
+- 검색어를 치는 동안 요청이 쌓이지 않게, 0.5초 동안 자리를 지킨 광고만 부릅니다.
+- 애드핏은 자리가 화면 위아래 600px 안에 들어오면 부르고, 광고를 받지 못한 자리는 없앱니다. 크기는 목록 폭이 728px 이상이면 728x90, 320px 이상이면 320x100이고, 그보다 좁으면 화면 폭 410px 이하에서 양옆 여백을 빌려 300px이 될 때만 300x250입니다.
+- 쿠팡은 `g.js`를 받지 못하면(오프라인, 광고 차단) 그 방문에서는 넣지 않습니다.
+
+| 애드핏 자리 | 320x100 | 300x250 | 728x90 |
+|---|---|---|---|
+| 1 | DAN-0ApKpHbzsCGqGzu3 | DAN-GCpenH5sptIg2S11 | DAN-zJI1cTeAew9J4XUo |
+| 2 | DAN-yAbrmUSlj9IHW0zT | DAN-fkjTP8LrfM64WgSa | DAN-aDZS3u8Kt4hmA3kH |
+| 3 | DAN-qromxJXLmIxhJBM3 | DAN-tj0Rz1qQmcM7Hc4m | DAN-iUvQlbh2Kqiu9qDE |
+| 4 | DAN-PpbAbAsd99VQWd5d | DAN-g4Kx76oEybT9wpeX | DAN-uw8LezwzrEEdEWXV |
+
 ## 검색용 정적 페이지
 
 배포할 때 `data/resources.js`와 `data/news.json`을 읽어 분류별 목록과 날짜별 뉴스 페이지, 사이트맵, `llms.txt`, RSS를 만듭니다. 로컬에서 확인할 때는 저장소 루트에서 다음 명령을 실행합니다.

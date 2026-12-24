@@ -7,7 +7,7 @@ const shell = [
 	...[
 		'assets/style.css', 'assets/features.css',
 		'assets/app.js', 'assets/dom.js', 'assets/record.js', 'assets/news.js',
-		'assets/catalog.js', 'assets/share.js', 'assets/support.js', 'assets/calendar.js', 'assets/links.js', 'assets/dialogs.js',
+		'assets/catalog.js', 'assets/share.js', 'assets/support.js', 'assets/calendar.js', 'assets/links.js', 'assets/dialogs.js', 'assets/ads.js',
 		'data/resources.js', 'data/support.js'
 	].map(path => path + '?v=site-version')
 ];
