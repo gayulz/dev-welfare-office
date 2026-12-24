@@ -1,6 +1,6 @@
 import { DATA } from '../data/resources.js?v=site-version';
 import { SUPPORT } from '../data/support.js?v=site-version';
-import { prepare, select, countRows, parseState, stateUrl, validNews, safeUrl, selectNews, selectNewsItems, openNewsDate, readSaved, toggleSaved, costParts, supportSchedule } from './catalog.js?v=site-version';
+import { prepare, select, countRows, parseState, stateUrl, validNews, safeUrl, selectNews, selectNewsItems, openNewsDate, readSaved, toggleSaved, costView, supportSchedule } from './catalog.js?v=site-version';
 import { share, shareUrl } from './share.js?v=site-version';
 import { supportDetails } from './support.js?v=site-version';
 
@@ -64,12 +64,19 @@ function record(item, index) {
 	} else source.replaceWith(document.createTextNode('공식 링크 확인 필요'));
 	el.querySelector('.terms').hidden = media.matches && !item.conditionMobile;
 	const cost = el.querySelector('.cost');
-	const { prices, note } = costParts(item.cost);
+	const { prices, note, plain, line } = costView(item, media.matches);
 	const list = document.createElement('span');
 	list.className = 'prices';
 	list.append(...prices.flatMap((price, index) => index ? [' ', newsElement('span', '', price)] : [newsElement('span', '', price)]));
 	cost.replaceChildren(list, ...note ? [' ', newsElement('small', '', note)] : []);
+	cost.classList.toggle('plain', plain);
+	cost.hidden = !prices.length;
 	const detail = el.querySelector('.record-details');
+	if (line) {
+		const fee = newsElement('div', 'fee');
+		fee.append(newsElement('b', '', line[0]), line[1]);
+		detail.prepend(fee);
+	}
 	const shareButton = el.querySelector('.share-record');
 	shareButton.setAttribute('aria-label', item.title + ' 공유');
 	shareButton.addEventListener('click', () => share(item.title, shareUrl({ tab: item.group, q: item.title }), shareButton));

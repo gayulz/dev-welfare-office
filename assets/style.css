@@ -129,13 +129,18 @@ article + article { border-top: 1px solid var(--rule); }
 .overview { display: grid; gap: 4px; color: var(--body); }
 .title { display: grid; gap: 2px; color: var(--ink); }
 [data-key="provider"] { color: var(--muted); }
-[data-key="label"] { display: none; margin-right: 8px; font-weight: 700; }
+/* 상세의 비용 줄(.fee)은 '이용 조건' 줄과 같은 모양이다. */
+[data-key="label"], .fee b { margin-right: 8px; font-weight: 700; }
+[data-key="label"] { display: none; }
 [data-key="note"] { padding-left: 12px; border-left: 3px solid var(--caution-line); color: var(--caution); }
 .cost, .prices { display: inline-flex; flex-direction: column; align-items: center; }
-.cost { justify-self: center; max-width: 100%; padding: 4px 8px; border-radius: var(--radius-badge); background: #fff0dc; color: #8b3912; font-weight: 700; line-height: 1.4; text-align: center; }
+/* --fill은 색 면의 바탕이다. 표에서는 칸 전체에, 카드에서는 금액마다 칠한다. */
+.cost { --fill: #fff0dc; justify-self: center; max-width: 100%; padding: 4px 8px; border-radius: var(--radius-badge); background: var(--fill); color: #8b3912; font-weight: 700; line-height: 1.4; text-align: center; }
 .prices span, .cost small { text-wrap: balance; }
 .cost small { font-size: .8125rem; }
-.is-free .cost { background: #e5f5e8; color: #11633e; }
+.is-free .cost { --fill: #e5f5e8; color: #11633e; }
+/* 무료 학습의 '무료'는 표에서 색 면 없는 보통 글자다. 카드에서는 숨기고 상세에 적는다. */
+.cost.plain { background: none; color: inherit; font-weight: inherit; }
 .record-details { display: contents; }
 .reference { display: grid; gap: var(--gap); }
 /* 글자를 키우면 단추 글이 테두리에 붙지 않게 줄을 바꾼다. */
@@ -359,22 +364,15 @@ footer { display: flex; align-items: center; justify-content: space-between; gap
 	.kind > svg { width: 32px; height: 32px; padding: 6px; }
 	/* 44px 누름 영역은 분류 줄을 벌리지 않고 별 그림은 띠 끝에 맞춘다. */
 	.star { margin-block: -6px; margin-inline: auto -10px; }
-	.cost { justify-content: center; min-width: 0; min-height: 28px; padding-inline: 0; font-size: .875rem; }
-	.is-free .cost { background: rgb(229 245 232 / 72%); }
-	.cost > * { min-width: 0; max-width: 100%; }
-	.prices { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); width: 100%; }
-	.prices span { padding-inline: 3px; }
-	.prices span + span { border-left: 1px solid; }
-	.cost small { padding-inline: 6px; }
-	/* 폭 320 휴대폰에서도 금액 한 줄, 설명 한 줄로 두 줄을 넘지 않게 글자를 조금 줄인다. */
-	@container (max-width: 17rem) {
-		.cost { font-size: .8125rem; letter-spacing: -.03em; }
-		.cost small { padding-inline: 0; font-size: .75rem; }
-	}
-	/* 글자를 키워 칸이 좁아지면 금액마다 한 줄을 쓴다. */
-	@container (max-width: 15rem) {
-		.prices { grid-auto-flow: row; }
-		.prices span + span { border-left: 0; }
+	/* 카드의 비용은 칸 없이 금액마다 캡슐 하나다. 왼쪽부터 놓고 자리가 모자라면 다음 줄로 내린다. */
+	.cost { display: contents; font-size: .875rem; }
+	.prices { flex-flow: row wrap; flex-basis: 100%; gap: 6px; }
+	/* 모서리는 한 줄일 때 높이의 절반이다. 글자를 키워 캡슐 안에서 줄이 바뀌어도 글자를 덮지 않는다. */
+	.prices span { padding: 4px 10px; border-radius: calc(4px + .5lh); background: var(--fill); }
+	/* 폭 360 휴대폰(카드 안쪽 292px)에서도 금액 세 개가 한 줄에 들어가게 조금 줄인다. */
+	@container (max-width: 19rem) {
+		.prices { gap: 5px; font-size: .8125rem; letter-spacing: -.01em; }
+		.prices span { padding-inline: 9px; }
 	}
 	.overview { margin-top: 4px; }
 	[data-key="label"] { display: inline; }
@@ -406,8 +404,10 @@ footer { display: flex; align-items: center; justify-content: space-between; gap
 /* 애플 기본 글꼴은 줄 안에서 위로 치우쳐 있어, 글꼴 여백을 잘라 상하 여백을 같게 한다. */
 @supports (text-box: trim-both cap alphabetic) {
 	.button > span, .tabs span, .subs span, .prices span, .cost small, .check span { display: block; text-box: trim-both cap alphabetic; }
-	.cost, .prices { row-gap: calc(1lh - 1cap); }
+	/* 자른 줄 간격은 금액을 아래로 쌓는 표에서만 되돌린다. 카드의 캡슐 사이는 위의 gap 그대로다. */
+	@media (width > 959px) { .cost, .prices { row-gap: calc(1lh - 1cap); } }
 	.cost { padding-block: calc(4px + (1lh - 1cap) / 2); }
+	@media (max-width: 959px) { .prices span { padding-block: calc(4px + (1lh - 1cap) / 2); } }
 	.tabs button { row-gap: 9px; }
 }
 

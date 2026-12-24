@@ -149,6 +149,16 @@ export function costParts(text = '') {
 	return { prices: text.slice(0, text.length - note.length).split(/,\s+(?![^()]*\))/).filter(Boolean), note };
 }
 
+// 카드와 표에서 비용을 어디에 적을지 정한다. 카드는 괄호 설명과 무료 학습의 '무료'를 상세 첫 줄(line)로 옮긴다.
+// plain은 색 면 없이 적는 값이다. 무료 학습의 '무료'가 그렇고 표에서만 눈에 보인다.
+export function costView(item, card) {
+	const { prices, note } = costParts(item.cost);
+	const plain = item.group === 'learning' && item.free;
+	if (!card) return { prices, note, plain, line: null };
+	if (plain) return { prices: [], note: '', plain, line: ['비용', item.cost] };
+	return { prices, note: '', plain, line: note ? ['비용 안내', note.slice(1, -1)] : null };
+}
+
 // 지원 종료 일정. 끝나는 날 당일까지는 지원 중이고, 달까지만 나온 값은 그 달이 끝날 때까지 지원 중이다.
 const SOON_DAYS = 90;
 // 다음 달의 0일은 이번 달의 마지막 날이다.

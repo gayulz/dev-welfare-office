@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { prepare, select, countRows, parseState, stateUrl, selectNews, selectNewsItems, openNewsDate, readSaved, toggleSaved, costParts } from '../assets/catalog.js';
+import { prepare, select, countRows, parseState, stateUrl, selectNews, selectNewsItems, openNewsDate, readSaved, toggleSaved, costParts, costView } from '../assets/catalog.js';
 
 const data = {
 	benefits: [{ title: '지원 제도', provider: '기관', cost: '무료', tags: ['개발'] }],
@@ -254,4 +254,15 @@ test('비용 글은 괄호 속 쉼표에서 나누지 않고 금액과 괄호 �
 	assert.deepEqual(costParts('필기 19,400원, 실기 22,600원'), { prices: ['필기 19,400원', '실기 22,600원'], note: '' });
 	assert.deepEqual(costParts(''), { prices: [], note: '' });
 	assert.deepEqual(costParts(), { prices: [], note: '' });
+});
+
+test('카드는 괄호 설명과 무료 학습의 무료를 상세 줄로 옮기고 표는 칸에 그대로 둔다', () => {
+	const view = (group, cost, card) => costView(prepare({ [group]: [{ cost }] }, '2026-12-22')[0], card);
+	const fee = '1급 9,000원, 2급 8,000원(발급료 별도)';
+	assert.deepEqual(view('certificates', fee, true), { prices: ['1급 9,000원', '2급 8,000원'], note: '', plain: false, line: ['비용 안내', '발급료 별도'] });
+	assert.deepEqual(view('certificates', fee, false), { prices: ['1급 9,000원', '2급 8,000원'], note: '(발급료 별도)', plain: false, line: null });
+	assert.deepEqual(view('learning', '무료', true), { prices: [], note: '', plain: true, line: ['비용', '무료'] });
+	assert.deepEqual(view('learning', '무료', false), { prices: ['무료'], note: '', plain: true, line: null });
+	// 일부 무료와 다른 분류의 무료는 캡슐로 남는다
+	for (const [group, cost] of [['learning', '일부 무료'], ['events', '무료'], ['benefits', '무료']]) assert.deepEqual(view(group, cost, true), { prices: [cost], note: '', plain: false, line: null }, group + cost);
 });
