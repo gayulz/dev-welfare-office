@@ -8,6 +8,8 @@ const subNames = {
 	certificates: ['국가기술', '국가공인', '민간', '해외']
 };
 const labels = { benefits: '지원 대상', events: '일정과 장소', learning: '학습 정보', certificates: '이용 조건' };
+const languages = ['한국어', '영어'];
+const levels = ['입문', '중급', '고급'];
 export const todayKorea = () => new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Seoul' }).format(new Date());
 export const validDate = value => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value) && !Number.isNaN(Date.parse(value)) && new Date(value).toISOString().slice(0, 10) === value;
 const dateText = value => value ? value.replaceAll('-', '.') : '';
@@ -37,7 +39,14 @@ export function prepare(data, today = todayKorea()) {
 			const bOpen = !!b.applyStart && b.applyStart <= today;
 			return Number(bOpen) - Number(aOpen) || (a.applyStart || '9999').localeCompare(b.applyStart || '9999');
 		});
-		const round = rounds[0];
+		const round = group === 'certificates' ? rounds[0] : undefined;
+		const [start, end] = group === 'certificates' ? [round?.applyStart, round?.applyEnd]
+			: group === 'benefits' || group === 'events' ? [item.applyStart, item.applyBy] : [];
+		const expired = end && end < today;
+		const applyStart = expired ? '' : start || '';
+		const applyEnd = expired ? '' : end || '';
+		const daysLeft = applyEnd ? (Date.parse(applyEnd) - Date.parse(today)) / 86400000 : null;
+		const phase = !applyStart ? '' : applyStart > today ? '접수 전' : '접수 중';
 		const closesToday = round?.applyEnd === today;
 		const contest = isContest(item);
 		const deadline = eventDeadline(item.applyBy, today);
@@ -52,9 +61,17 @@ export function prepare(data, today = todayKorea()) {
 		const condition = ({ benefits: [item.target], events: byDeadline ? [deadline, held, item.place] : [schedule, item.place, deadline], learning: [item.field, item.language, item.level], certificates: [item.kind, item.target, item.validity] }[group]).filter(Boolean).map((value, index, values) => index < values.length - 1 ? value.replace(/\.$/, '') : value).join('\u00a0/ ') || '공식 페이지에서 확인';
 		const conditionMobile = group === 'events' ? (byDeadline ? [held, item.place] : [item.place, deadline]).filter(Boolean).join('\u00a0/ ') : condition;
 		const keywords = [names[group], ...Object.entries(item).filter(([key, value]) => key !== 'url' && typeof value === 'string').map(([, value]) => value), ...(item.tags || []), ...(item.subs || []), condition, schedule, exam].join(' ').replaceAll('\u00a0', ' ').normalize().toLowerCase();
-		return { ...item, subs: item.subs || [], order, group, category: (group === 'events' && item.subs?.[0]) || names[group], label: labels[group], condition, conditionMobile, schedule, exam, checked: dateText(item.checkedAt), free: item.cost === '무료', keywords, roundStart: round?.applyStart || '', roundOpen: !!round?.applyStart && round.applyStart <= today };
+		return {
+			...item, subs: item.subs || [], order, group, category: (group === 'events' && item.subs?.[0]) || names[group], label: labels[group],
+			condition, conditionMobile, schedule, exam, checked: dateText(item.checkedAt), free: item.cost === '무료', keywords,
+			roundStart: round?.applyStart || '', roundOpen: !!round?.applyStart && round.applyStart <= today,
+			applyStart, applyEnd, daysLeft, phase, examDate: round?.examDate || '', examEnd: round?.examEnd || ''
+		};
 	}));
 }
+
+const savedKey = 'dev-welfare-office-saved';
+const seenKey = 'dev-welfare-office-seen';
 
 function parseSaved(raw) {
 	try {
@@ -63,44 +80,99 @@ function parseSaved(raw) {
 	} catch { return []; }
 }
 export function readSaved(storage) {
-	try { return parseSaved(storage.getItem('dev-welfare-office-saved')); } catch { return []; }
+	try { return parseSaved(storage.getItem(savedKey)); } catch { return []; }
 }
 
 export function toggleSaved(storage, url) {
-	const saved = parseSaved(storage.getItem('dev-welfare-office-saved'));
+	const saved = parseSaved(storage.getItem(savedKey));
 	const next = saved.includes(url) ? saved.filter(item => item !== url) : [...saved, url];
-	storage.setItem('dev-welfare-office-saved', JSON.stringify(next));
+	storage.setItem(savedKey, JSON.stringify(next));
 	return next;
+}
+
+export function mergeSaved(storage, urls) {
+	const saved = parseSaved(storage.getItem(savedKey));
+	const next = [...new Set([...saved, ...urls])];
+	storage.setItem(savedKey, JSON.stringify(next));
+	return next;
+}
+
+function parseSeen(raw) {
+	try {
+		const seen = JSON.parse(raw);
+		const strings = values => Array.isArray(values) && values.every(value => typeof value === 'string');
+		return validDate(seen?.date) && [seen.urls, seen.titles, seen.fresh].every(strings) ? seen : null;
+	} catch { return null; }
+}
+
+export function freshUrls(storage, items, today) {
+	try {
+		const seen = parseSeen(storage.getItem(seenKey));
+		const urls = new Set(seen?.urls);
+		const titles = new Set(seen?.titles);
+		const fresh = new Set(seen?.date === today ? seen.fresh : []);
+		const found = new Set();
+		for (const { url, title } of items) {
+			if (fresh.has(url) || (seen && !urls.has(url) && !titles.has(title))) found.add(url);
+		}
+		for (const { url, title } of items) {
+			urls.add(url);
+			titles.add(title);
+		}
+		for (const url of found) fresh.add(url);
+		storage.setItem(seenKey, JSON.stringify({ date: today, urls: [...urls], titles: [...titles], fresh: [...fresh] }));
+		return [...found];
+	} catch { return []; }
+}
+
+function matchesLearning(row, { tab, lang, level }) {
+	if (tab !== 'learning') return true;
+	const language = typeof row.language === 'string' ? row.language : '';
+	if (lang && language !== '과정마다 다름' && !language.includes(lang)) return false;
+	if (!level || row.level === '모두') return true;
+	if (typeof row.level !== 'string') return false;
+	const range = row.level.trim().replaceAll('초급', '입문').split(/\s*부터\s*/).map(value => levels.indexOf(value));
+	const [first, last = first] = range;
+	const rank = levels.indexOf(level);
+	return range.length <= 2 && first >= 0 && first <= rank && rank <= last;
 }
 
 export function select(rows, state) {
 	const terms = (state.q || '').normalize().trim().toLowerCase().split(/\s+/).filter(Boolean);
-	const filtered = rows.filter(row => (!state.free || row.free) && (!state.saved || (state.savedUrls || []).includes(row.url)) && terms.every(term => row.keywords.includes(term)) && (state.tab === 'all' || row.group === state.tab) && (!state.sub || row.subs.includes(state.sub)));
-	if (state.tab === 'all') return filtered.sort((a, b) => a.order - b.order || groups.indexOf(a.group) - groups.indexOf(b.group));
-	if (state.tab === 'events') return filtered.sort((a, b) => {
+	const fresh = state.fresh ? new Set(state.freshUrls) : null;
+	const filtered = rows.filter(row => (state.tab === 'all' || row.group === state.tab) && (!state.sub || row.subs.includes(state.sub)) &&
+		(!state.free || row.free) && (!state.saved || (state.savedUrls || []).includes(row.url)) && (!fresh || fresh.has(row.url)) &&
+		(!state.due || (row.daysLeft != null && row.daysLeft >= 0 && row.daysLeft <= 30)) && matchesLearning(row, state) &&
+		terms.every(term => row.keywords.includes(term)));
+	if (state.tab === 'all') filtered.sort((a, b) => a.order - b.order || groups.indexOf(a.group) - groups.indexOf(b.group));
+	else if (state.tab === 'events') filtered.sort((a, b) => {
 		const rank = item => item.kind === 'directory' ? 2 : item.kind === 'recurring' ? 1 : 0;
 		// 대회는 접수 마감이 급한 순서가 보이도록 마감일을 먼저 쓴다.
 		const date = item => (isContest(item) && item.applyBy) || item.startDate || '9999';
 		return rank(a) - rank(b) || date(a).localeCompare(date(b)) || a.order - b.order;
 	});
-	if (state.tab === 'certificates') return filtered.sort((a, b) => Number(b.roundOpen) - Number(a.roundOpen) || (a.roundStart || '9999').localeCompare(b.roundStart || '9999') || a.order - b.order);
+	else if (state.tab === 'certificates') filtered.sort((a, b) => Number(b.roundOpen) - Number(a.roundOpen) || (a.roundStart || '9999').localeCompare(b.roundStart || '9999') || a.order - b.order);
+	if (state.due) filtered.sort((a, b) => a.daysLeft - b.daysLeft);
 	return filtered;
 }
 
 export function countRows(rows, state) {
-	// 탭 숫자와 작은 분류 숫자는 고른 작은 분류를 빼고 센다.
+	// 탭 숫자는 언어와 난이도를 빼고, 작은 분류 숫자는 고른 작은 분류만 빼고 센다.
 	const found = select(rows, { ...state, tab: 'all', sub: '' });
 	const tabs = Object.fromEntries(['all', ...groups].map(tab => [tab, found.filter(row => tab === 'all' || row.group === tab).length]));
-	const subs = (subNames[state.tab] || []).map(name => ({ name, count: found.filter(row => row.group === state.tab && row.subs.includes(name)).length }));
-	return { tabs, subs };
+	const current = state.tab === 'all' ? found : found.filter(row => row.group === state.tab && matchesLearning(row, state));
+	const subs = (subNames[state.tab] || []).map(name => ({ name, count: current.filter(row => row.subs.includes(name)).length }));
+	return { tabs, subs, total: current.length };
 }
 
 export function parseState(search) {
 	const params = new URLSearchParams(search);
 	const tab = ['all', ...groups, 'news'].includes(params.get('tab')) ? params.get('tab') : 'all';
-	const result = { tab, q: params.get('q') || '', free: params.get('free') === '1', saved: params.get('saved') === '1' };
+	const result = { tab, q: params.get('q') || '', free: params.get('free') === '1', saved: params.get('saved') === '1', due: tab !== 'news' && params.get('due') === '1' };
 	if (tab === 'news' && validDate(params.get('date'))) result.date = params.get('date');
 	if (subNames[tab]?.includes(params.get('sub'))) result.sub = params.get('sub');
+	if (tab === 'learning' && languages.includes(params.get('lang'))) result.lang = params.get('lang');
+	if (tab === 'learning' && levels.includes(params.get('level'))) result.level = params.get('level');
 	return result;
 }
 
@@ -111,6 +183,9 @@ export function stateUrl(state) {
 	if (state.q) params.set('q', state.q);
 	if (state.free) params.set('free', '1');
 	if (state.saved) params.set('saved', '1');
+	if (state.tab !== 'news' && state.due) params.set('due', '1');
+	if (state.tab === 'learning' && languages.includes(state.lang)) params.set('lang', state.lang);
+	if (state.tab === 'learning' && levels.includes(state.level)) params.set('level', state.level);
 	if (state.tab === 'news' && validDate(state.date)) params.set('date', state.date);
 	return params.toString() ? '?' + params : './';
 }

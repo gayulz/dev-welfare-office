@@ -1,12 +1,12 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { prepare, select, countRows, parseState, stateUrl, selectNews, selectNewsItems, openNewsDate, readSaved, toggleSaved, costParts, costView } from '../assets/catalog.js';
+import { prepare, select, countRows, parseState, stateUrl, selectNews, selectNewsItems, openNewsDate, readSaved, toggleSaved, mergeSaved, freshUrls, costParts, costView } from '../assets/catalog.js';
 
 const data = {
 	benefits: [{ title: '지원 제도', provider: '기관', cost: '무료', tags: ['개발'] }],
 	events: [
 		{ title: '지난 행사', endDate: '2026-12-21', cost: '무료' },
-		{ title: '오늘 행사', startDate: '2026-12-22', applyBy: '2026-12-21', kind: 'upcoming', cost: '무료' },
+		{ title: '오늘 행사', startDate: '2026-12-22', applyStart: '2026-12-20', applyBy: '2026-12-21', kind: 'upcoming', cost: '무료' },
 		{ title: '모음', kind: 'directory', cost: '일부 무료' },
 		{ title: '정기', kind: 'recurring', cost: '무료' },
 		{ title: '내일 행사', startDate: '2026-12-23', kind: 'upcoming', cost: '무료' }
@@ -16,7 +16,9 @@ const data = {
 const rows = prepare(data, '2026-12-22');
 test('지난 행사를 숨기고 마감 지난 오늘 행사는 유지한다', () => {
 	assert.equal(rows.some(row => row.title === '지난 행사'), false);
-	assert.match(rows.find(row => row.title === '오늘 행사').condition, /신청 마감 지남/);
+	const row = rows.find(row => row.title === '오늘 행사');
+	assert.match(row.condition, /신청 마감 지남/);
+	assert.deepEqual([row.applyStart, row.applyEnd, row.daysLeft, row.phase], ['', '', null, '']);
 });
 test('컨퍼런스는 날짜, 정기 행사, 모음 순서다', () => {
 	assert.deepEqual(select(rows, { tab: 'events', q: '', free: false }).map(row => row.title), ['오늘 행사', '내일 행사', '정기', '모음']);
@@ -30,8 +32,8 @@ test('검색어와 무료 조건을 함께 적용한다', () => {
 });
 test('주소 상태를 해석하고 잘못된 값은 기본값으로 처리한다', () => {
 	assert.equal(stateUrl({ tab: 'all', q: '', free: false }), './');
-	assert.deepEqual(parseState('?tab=bad&free=2&q=검색'), { tab: 'all', q: '검색', free: false, saved: false });
-	assert.deepEqual(parseState(stateUrl({ tab: 'events', q: '한글 검색', free: true })), { tab: 'events', q: '한글 검색', free: true, saved: false });
+	assert.deepEqual(parseState('?tab=bad&free=2&q=검색'), { tab: 'all', q: '검색', free: false, saved: false, due: false });
+	assert.deepEqual(parseState(stateUrl({ tab: 'events', q: '한글 검색', free: true })), { tab: 'events', q: '한글 검색', free: true, saved: false, due: false });
 });
 
 test('자격증은 접수 중, 다음 접수, 일정 없음 순서다', () => {
@@ -65,15 +67,19 @@ test('뉴스는 검색어를 모두 포함한 글만 최신순으로 보인다',
 test('접수 시작일이 없으면 시작 여부를 추측하지 않는다', () => {
 	const [row] = prepare({ certificates: [{ title: '일정', rounds: [{ applyStart: null, applyEnd: '2026-12-30' }] }] }, '2026-12-22');
 	assert.match(row.schedule, /접수 시작일 미발표/);
+	assert.deepEqual([row.applyStart, row.applyEnd, row.daysLeft, row.phase], ['', '2026-12-30', 8, '']);
 });
 
 test('자격증 회차 이름과 시험 기간을 선택한 접수 일정과 함께 표시한다', () => {
 	const [row] = prepare({ certificates: [{ title: '자격증', rounds: [
+		{ name: '지난 회차', applyStart: '2026-12-01', applyEnd: '2026-12-10', examDate: '2026-12-29' },
 		{ name: '1회 필기', applyStart: '2027-01-18', applyEnd: '2027-01-21', examDate: '2027-02-12', examEnd: '2027-03-02' }
 	] }] }, '2026-12-22');
 	assert.equal(row.schedule, '다음 접수 1회 필기 2027.01.18\u00a0~\u00a02027.01.21');
 	assert.ok(row.keywords.includes('2027.02.12 ~ 2027.03.02'));
 	assert.equal(row.exam, '시험 2027.02.12\u00a0~\u00a02027.03.02');
+	assert.deepEqual([row.applyStart, row.applyEnd, row.daysLeft, row.phase], ['2027-01-18', '2027-01-21', 30, '접수 전']);
+	assert.deepEqual([row.examDate, row.examEnd], ['2027-02-12', '2027-03-02']);
 	const [single] = prepare({ certificates: [{ rounds: [{ name: '1회', applyStart: '2027-01-18', examDate: '2027-02-12', examEnd: '2027-02-12' }] }] }, '2026-12-22');
 	assert.equal(single.exam, '시험 2027.02.12');
 });
@@ -106,7 +112,7 @@ test('관심 저장값을 해석하고 쓰기 직전에 다시 읽는다', () =>
 
 test('관심 조건을 검색, 무료, 탭과 결합하고 주소에서 복원한다', () => {
 	const items = prepare({ benefits: [{ title: '개발 지원', cost: '무료', url: 'a' }, { title: '개발 유료', cost: '유료', url: 'b' }], learning: [{ title: '개발 학습', cost: '무료', url: 'c' }] });
-	const state = { tab: 'benefits', q: '개발', free: true, saved: true };
+	const state = { tab: 'benefits', q: '개발', free: true, saved: true, due: false };
 	assert.deepEqual(parseState(stateUrl(state)), state);
 	assert.deepEqual(select(items, { ...state, savedUrls: ['a', 'b', 'c'] }).map(item => item.url), ['a']);
 });
@@ -145,7 +151,7 @@ test('탭마다 작은 분류가 표의 순서대로 나오고 주소에서 복�
 	for (const [tab, names] of Object.entries(subTable)) {
 		assert.deepEqual(countRows([], { tab, q: '' }).subs.map(sub => sub.name), names);
 		for (const sub of names) {
-			const state = { tab, sub, q: '', free: false, saved: false };
+			const state = { tab, sub, q: '', free: false, saved: false, due: false };
 			assert.deepEqual(parseState(stateUrl(state)), state);
 		}
 	}
@@ -245,6 +251,109 @@ test('접수 마감이 있는 대회는 일정에 마감을 쓰고 진행 기간
 	assert.deepEqual(view({ subs: ['해커톤'], kind: 'directory' }), ['대회 모음', '대회 모음\u00a0/ 온라인', '온라인']);
 	// 컨퍼런스는 바뀌지 않는다
 	assert.deepEqual(view({ subs: ['컨퍼런스'], kind: 'recurring', applyBy: '2027-01-04' }), ['정기 행사', '정기 행사\u00a0/ 온라인\u00a0/ 신청 마감 2027.01.04', '온라인\u00a0/ 신청 마감 2027.01.04']);
+});
+
+test('마감은 오늘부터 30일까지 고르고 같은 날 마감은 원래 탭 순서를 따른다', () => {
+	const today = '2027-01-04';
+	const items = prepare({
+		benefits: [
+			{ url: 'thirty', applyStart: today, applyBy: '2027-02-03', subs: ['국비 재직자'] },
+			{ url: 'today', applyBy: today, subs: ['국비 구직자'] },
+			{ url: 'thirty-one', applyBy: '2027-02-04' },
+			{ url: 'always' }
+		],
+		events: [
+			{ url: 'later-event', startDate: '2027-01-10', applyBy: '2027-01-05' },
+			{ url: 'earlier-event', startDate: '2027-01-09', applyBy: '2027-01-05' }
+		]
+	}, today);
+	assert.equal(items[0].phase, '접수 중');
+	assert.equal(items[1].daysLeft, 0);
+	assert.equal(items[4].phase, '');
+	assert.deepEqual(select(items, { tab: 'all', due: true }).map(row => row.url), ['today', 'later-event', 'earlier-event', 'thirty']);
+	assert.deepEqual(select(items, { tab: 'events', due: true }).map(row => row.url), ['earlier-event', 'later-event']);
+	const state = { tab: 'benefits', due: true, fresh: true, freshUrls: ['today', 'later-event', 'thirty-one'] };
+	assert.deepEqual(select(items, state).map(row => row.url), ['today']);
+	const { tabs, subs, total } = countRows(items, state);
+	assert.deepEqual(tabs, { all: 2, benefits: 1, events: 1, learning: 0, certificates: 0 });
+	assert.deepEqual(subs.map(sub => sub.count), [0, 1, 0, 0, 0, 0]);
+	assert.equal(total, 1);
+});
+
+test('학습 필터는 언어 안내와 난이도 범위를 읽고 작은 분류 숫자에만 반영한다', () => {
+	const items = prepare({ learning: [
+		{ title: '번역 강의', language: '영어, 한국어 번역 페이지 있음', level: '초급부터 고급', subs: ['대학 강의'] },
+		{ title: '입문 사이트', language: '한국어 안내', level: '초급', subs: ['학습 사이트'] },
+		{ title: '여러 과정', language: '과정마다 다름', level: '모두', subs: ['학습 사이트'] },
+		{ title: '영어 실습', language: '영어', level: '중급부터 고급', subs: ['체험형 학습'] },
+		{ title: '새 난이도', language: '한국어', level: '전문가부터 중급', subs: ['학습 사이트'] }
+	] }, '2027-01-04');
+	const titles = state => select(items, { tab: 'learning', ...state }).map(row => row.title);
+	assert.deepEqual(titles({ lang: '한국어', level: '입문' }), ['번역 강의', '입문 사이트', '여러 과정']);
+	assert.deepEqual(titles({ lang: '영어', level: '입문' }), ['번역 강의', '여러 과정']);
+	for (const level of ['중급', '고급']) assert.deepEqual(titles({ lang: '영어', level }), ['번역 강의', '여러 과정', '영어 실습']);
+	assert.ok(titles({ lang: '한국어' }).includes('새 난이도'));
+	assert.equal(titles({ tab: 'all', lang: '영어', level: '입문' }).length, items.length);
+	const { tabs, subs, total } = countRows(items, { tab: 'learning', lang: '한국어', level: '입문', sub: '대학 강의' });
+	assert.equal(tabs.learning, items.length);
+	assert.deepEqual(subs.map(sub => sub.count), [1, 2, 0, 0]);
+	assert.equal(total, 3);
+});
+
+test('학습 탭의 주소에만 언어와 난이도를 쓰고 마감 조건은 자료 탭에서 복원한다', () => {
+	const state = { tab: 'learning', q: '', free: false, saved: false, due: true, lang: '한국어', level: '중급' };
+	const url = stateUrl(state);
+	assert.equal(stateUrl({ ...state, fresh: true, freshUrls: ['a'] }), url);
+	assert.deepEqual(parseState(url), state);
+	assert.equal(stateUrl({ tab: 'learning', lang: '독일어', level: '초급' }), '?tab=learning');
+	assert.equal(stateUrl({ ...state, tab: 'events' }), '?tab=events&due=1');
+	assert.equal(stateUrl({ ...state, tab: 'news' }), '?tab=news');
+	assert.deepEqual(parseState('?tab=events&lang=한국어&level=중급&due=1&fresh=1'), { tab: 'events', q: '', free: false, saved: false, due: true });
+	assert.equal(parseState('?tab=news&due=1').due, false);
+	assert.equal(parseState('?due=2').due, false);
+	assert.equal(parseState('?tab=learning&lang=독일어&level=초급').lang, undefined);
+	assert.equal(parseState('?tab=learning&lang=독일어&level=초급').level, undefined);
+});
+
+function memoryStorage(initial = {}) {
+	const values = new Map(Object.entries(initial));
+	return { getItem: key => values.get(key) ?? null, setItem: (key, value) => values.set(key, value) };
+}
+
+test('처음 보는 주소와 제목만 새 자료로 표시하고 같은 날에는 표시를 유지한다', () => {
+	const storage = memoryStorage();
+	const first = [{ url: 'old-a', title: '주소 수정' }, { url: 'b', title: '제목 수정 전' }, { url: 'return', title: '복귀' }];
+	const second = [{ url: 'new-a', title: '주소 수정' }, { url: 'b', title: '제목 수정 뒤' }, { url: 'new', title: '새 자료' }];
+	assert.deepEqual(freshUrls(storage, first, '2026-12-22'), []);
+	assert.ok(storage.getItem('dev-welfare-office-seen'));
+	assert.deepEqual(freshUrls(storage, second, '2026-12-23'), ['new']);
+	assert.deepEqual(freshUrls(storage, second, '2026-12-23'), ['new']);
+	const later = [...second, { url: 'later', title: '당일 추가' }];
+	assert.deepEqual(freshUrls(storage, later, '2026-12-23'), ['new', 'later']);
+	assert.deepEqual(freshUrls(storage, [...later, first[2]], '2026-12-24'), []);
+});
+
+test('깨진 방문 기록은 다시 저장하고 저장이 막히면 새 자료를 표시하지 않는다', () => {
+	const first = [{ url: 'old', title: '기존' }];
+	const added = [...first, { url: 'new', title: '추가' }];
+	for (const raw of ['{', '{}', '{"date":"2026-12-22","urls":[],"titles":[3],"fresh":[]}']) {
+		const storage = memoryStorage({ 'dev-welfare-office-seen': raw });
+		assert.deepEqual(freshUrls(storage, first, '2026-12-22'), []);
+		assert.deepEqual(freshUrls(storage, added, '2026-12-23'), ['new']);
+	}
+	const storage = memoryStorage();
+	freshUrls(storage, first, '2026-12-22');
+	storage.setItem = () => { throw Error('쓰기 실패'); };
+	assert.deepEqual(freshUrls(storage, added, '2026-12-23'), []);
+	storage.getItem = () => { throw Error('읽기 실패'); };
+	assert.deepEqual(freshUrls(storage, added, '2026-12-23'), []);
+});
+
+test('받은 관심은 저장된 순서를 지키고 새 주소만 뒤에 붙인다', () => {
+	const storage = memoryStorage({ 'dev-welfare-office-saved': '["b","a"]' });
+	assert.deepEqual(mergeSaved(storage, ['a', 'c', 'd', 'c']), ['b', 'a', 'c', 'd']);
+	assert.deepEqual(readSaved(storage), ['b', 'a', 'c', 'd']);
+	assert.throws(() => mergeSaved({ getItem() { throw Error('읽기 실패'); }, setItem() { assert.fail('읽기 실패 후 덮어씀'); } }, ['x']), /읽기 실패/);
 });
 
 test('비용 글은 괄호 속 쉼표에서 나누지 않고 금액과 괄호 설명으로 나눈다', () => {

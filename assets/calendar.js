@@ -1,0 +1,71 @@
+const encoder = new TextEncoder();
+
+export function calendarDates(row, today) {
+	const eventLabel = ['해커톤', '공모전'].includes(row.subs?.[0]) ? '대회' : '행사';
+	return [
+		['접수 시작', row.applyStart],
+		['접수 마감', row.applyEnd],
+		['시험', row.examDate, row.examEnd],
+		[eventLabel, row.startDate, row.endDate]
+	].filter(([, start]) => start && start >= today)
+		.map(([label, start, end]) => ({ label, start, end: end || start }));
+}
+
+function eventFields(row, date) {
+	// 자료의 끝 날짜는 포함하고, 캘린더에 넘길 때만 다음 날로 바꾼다.
+	const next = new Date(Date.parse(date.end || date.start) + 86400000).toISOString().slice(0, 10);
+	return {
+		title: `${date.label}: ${row.title}`,
+		description: `${row.url}\n\n저장하기 전에 공식 일정을 확인해 주세요.`,
+		start: date.start.replaceAll('-', ''),
+		end: next.replaceAll('-', '')
+	};
+}
+
+export function googleCalendarUrl(row, date) {
+	const { title, description, start, end } = eventFields(row, date);
+	const params = new URLSearchParams({ action: 'TEMPLATE', text: title, dates: `${start}/${end}`, details: description });
+	return 'https://calendar.google.com/calendar/render?' + params;
+}
+
+const escapeText = value => value.replace(/[\\;,]/g, '\\$&').replace(/\r\n?|\n/g, '\\n');
+
+function foldLine(line) {
+	let folded = '';
+	let length = 0;
+	for (const character of line) {
+		const bytes = encoder.encode(character).length;
+		if (length + bytes > 75) {
+			folded += '\r\n ';
+			length = 1;
+		}
+		folded += character;
+		length += bytes;
+	}
+	return folded;
+}
+
+export function calendarFile(row, date, now) {
+	const { title, description, start, end } = eventFields(row, date);
+	const uid = `${encodeURIComponent(row.url)}#${encodeURIComponent(date.label)}@gayulz.github.io`;
+	const stamp = new Date(now).toISOString().replace(/[-:]|\.\d{3}/g, '');
+	return [
+		'BEGIN:VCALENDAR',
+		'VERSION:2.0',
+		'PRODID:-//gayulz.github.io//dev-welfare-office//KO',
+		'BEGIN:VEVENT',
+		`UID:${uid}`,
+		`DTSTAMP:${stamp}`,
+		`DTSTART;VALUE=DATE:${start}`,
+		`DTEND;VALUE=DATE:${end}`,
+		`SUMMARY:${escapeText(title)}`,
+		`DESCRIPTION:${escapeText(description)}`,
+		'BEGIN:VALARM',
+		'ACTION:DISPLAY',
+		'TRIGGER:-PT15H',
+		`DESCRIPTION:${escapeText(title)}`,
+		'END:VALARM',
+		'END:VEVENT',
+		'END:VCALENDAR'
+	].map(foldLine).join('\r\n') + '\r\n';
+}
