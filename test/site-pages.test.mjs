@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { pages, newsPage, SITE } from '../scripts/page-list.mjs';
+import { pages, newsPage, supportPage, SITE } from '../scripts/page-list.mjs';
 
 const read = path => readFile(new URL('../' + path, import.meta.url), 'utf8');
 // 손으로 쓴 페이지만 읽으므로 정규식으로 충분하다. 외부 패키지를 넣지 않는다.
@@ -38,7 +38,7 @@ test('첫 화면, 개인정보처리방침, 소개의 제목과 설명과 대표
 
 test('첫 화면의 분류 링크는 모든 정적 페이지와 뉴스를 가리킨다', async () => {
 	const drawers = (await read('index.html')).match(/<nav class="drawers"[\s\S]*?<\/nav>/)[0];
-	for (const { path } of [...pages, newsPage]) assert.ok(drawers.includes(`href="${path}"`), path);
+	for (const { path } of [...pages, newsPage, supportPage]) assert.ok(drawers.includes(`href="${path}"`), path);
 });
 
 test('404의 사이트 안 주소는 모두 저장소 경로로 시작한다', async () => {

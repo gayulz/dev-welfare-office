@@ -148,3 +148,34 @@ export function costParts(text = '') {
 	const note = text.match(/\([^()]*\)$/)?.[0] || '';
 	return { prices: text.slice(0, text.length - note.length).split(/,\s+(?![^()]*\))/).filter(Boolean), note };
 }
+
+// 지원 종료 일정. 끝나는 날 당일까지는 지원 중이고, 달까지만 나온 값은 그 달이 끝날 때까지 지원 중이다.
+const SOON_DAYS = 90;
+// 다음 달의 0일은 이번 달의 마지막 날이다.
+const lastDay = ({ end, precision }) => precision === 'month' ? new Date(Date.UTC(...end.split('-').map(Number), 0)).toISOString().slice(0, 10) : end;
+
+export function supportStatus(version, today) {
+	const last = lastDay(version);
+	// atLeast는 최소 보장 시점이라, 지난 뒤에는 끝났는지 알 수 없다.
+	if (version.atLeast) return last < today ? '확인 필요' : '지원 중';
+	if (last < today) return '지원 종료';
+	return Date.parse(last) - Date.parse(today) <= SOON_DAYS * 86400000 ? '곧 종료' : '지원 중';
+}
+
+export function supportDate({ end, atLeast }) {
+	const [year, month, day] = end.split('-').map(Number);
+	const text = `${year}년 ${month}월${day ? ` ${day}일` : ''}`;
+	return atLeast ? `최소 ${text}까지` : text;
+}
+
+const listFormat = new Intl.ListFormat('ko', { type: 'conjunction' });
+
+export function supportSchedule(data, today = todayKorea()) {
+	const products = data.products.map(product => ({ ...product, versions: product.versions.map(version => ({ ...version, label: supportDate(version), status: supportStatus(version, today) })) }));
+	const coming = products.flatMap(product => product.versions.filter(version => !version.atLeast && lastDay(version) >= today).map(version => ({ title: `${product.name} ${version.name}`, label: version.label, last: lastDay(version) })));
+	const first = coming.map(version => version.last).sort()[0];
+	const next = coming.filter(version => version.last === first);
+	// 같은 날 끝나는 버전은 모두 쓴다. 달까지만 나온 값이 섞이면 표기가 달라 나눠 잇는다.
+	const nextText = [...new Set(next.map(version => version.label))].map(label => `${listFormat.format(next.filter(version => version.label === label).map(version => version.title))}, ${label}`).join(' / ');
+	return { products, nextText, checked: dateText(data.checkedAt) };
+}

@@ -1,6 +1,8 @@
 import { DATA } from '../data/resources.js?v=site-version';
-import { prepare, select, countRows, parseState, stateUrl, validNews, safeUrl, selectNews, selectNewsItems, openNewsDate, readSaved, toggleSaved, costParts } from './catalog.js?v=site-version';
+import { SUPPORT } from '../data/support.js?v=site-version';
+import { prepare, select, countRows, parseState, stateUrl, validNews, safeUrl, selectNews, selectNewsItems, openNewsDate, readSaved, toggleSaved, costParts, supportSchedule } from './catalog.js?v=site-version';
 import { share, shareUrl } from './share.js?v=site-version';
+import { supportDetails } from './support.js?v=site-version';
 
 const rows = prepare(DATA);
 const get = id => document.getElementById(id);
@@ -112,6 +114,9 @@ function newsElement(tag, className, text) {
 	if (text != null) node.textContent = text;
 	return node;
 }
+// 뉴스 목록 밖에 두어 다시 그려도 펼친 상태가 남고, 뉴스를 불러오지 못해도 보인다.
+const support = supportDetails(supportSchedule(SUPPORT), { element: newsElement, icon: newsIcon, link });
+get('news').prepend(support);
 const newsDateText = date => new Date(date + 'T00:00:00').toLocaleDateString('ko-KR', { year: 'numeric', month: 'long', day: 'numeric', weekday: 'long' });
 function visitNews(node) {
 	if (node.tagName === 'H2') node.tabIndex = -1;
@@ -132,6 +137,7 @@ function renderNews() {
 	const list = get('news-list');
 	list.replaceChildren();
 	get('news-actions').hidden = true;
+	support.hidden = !!state.q.trim();
 	get('count-label').textContent = state.q.trim() ? '검색 결과' : '소식';
 	if (newsFailed) { list.textContent = '뉴스를 불러오지 못했습니다. 잠시 후 다시 확인해 주세요.'; get('count').textContent = '확인 불가'; return; }
 	if (!newsLoaded) { list.textContent = '뉴스를 불러오는 중입니다.'; get('count').textContent = ''; return; }

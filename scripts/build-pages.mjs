@@ -2,8 +2,9 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { DATA } from '../data/resources.js';
-import { prepare, select, safeUrl, validNews, selectNews, stateUrl, todayKorea, validDate } from '../assets/catalog.js';
-import { SITE, SITE_NAME, pages, newsPage } from './page-list.mjs';
+import { SUPPORT } from '../data/support.js';
+import { prepare, select, safeUrl, validNews, selectNews, stateUrl, todayKorea, validDate, supportSchedule } from '../assets/catalog.js';
+import { SITE, SITE_NAME, pages, newsPage, supportPage } from './page-list.mjs';
 
 const image = SITE + 'assets/share.png?v=2';
 const newsNotice = 'AI가 자료를 모아 정리한 글입니다. 자세한 내용은 출처의 원문을 확인해 주세요.';
@@ -128,10 +129,13 @@ function roundsTable(rounds) {
 	</table></div>`;
 }
 
+function officialLink(url, title) {
+	const href = safeUrl(url);
+	return href ? `<a class="button" target="_blank" rel="noopener noreferrer" href="${escape(href)}" aria-label="${escape(title)} 공식 링크 (새 창)"><span>공식 링크</span></a>` : '공식 링크 확인 필요';
+}
+
 function entry(row, id, today, heading) {
 	const rounds = remainingRounds(row, today);
-	const href = safeUrl(row.url);
-	const source = href ? `<a class="button" target="_blank" rel="noopener noreferrer" href="${escape(href)}" aria-label="${escape(row.title)} 공식 링크 (새 창)"><span>공식 링크</span></a>` : '공식 링크 확인 필요';
 	return `<section class="entry" id="${escape(id)}" data-kind="${row.group}">
 		<${heading}>${escape(row.title)}</${heading}>
 		${paragraph('provider', row.provider)}
@@ -139,7 +143,7 @@ function entry(row, id, today, heading) {
 		${resourceFacts(row, rounds)}
 		${roundsTable(rounds)}
 		${paragraph('note', row.note)}
-		<p class="source">${source}${validDate(row.checkedAt) ? `<span class="checked">확인일 ${time(row.checkedAt, row.checked)}</span>` : ''}</p>
+		<p class="source">${officialLink(row.url, row.title)}${validDate(row.checkedAt) ? `<span class="checked">확인일 ${time(row.checkedAt, row.checked)}</span>` : ''}</p>
 	</section>`;
 }
 
@@ -301,11 +305,42 @@ function newsArticle(post, posts, index, chrome) {
 	return layout(page, meta, contents, chrome);
 }
 
+// 좁은 화면에서 행을 다시 배치해도 표로 읽히도록 역할을 직접 적는다. 첫 화면은 assets/support.js가 같은 모양으로 그린다.
+function supportTable({ name, versions }) {
+	return `<div class="support-frame"><table class="support-table" role="table" aria-label="${escape(name)} 버전별 지원 종료 일정">
+		<thead role="rowgroup"><tr role="row">${['버전', '끝나는 날', '상태'].map(label => `<th scope="col" role="columnheader">${label}</th>`).join('')}</tr></thead>
+		<tbody role="rowgroup">${versions.map(version => `<tr role="row"><th scope="row" role="rowheader">${escape(version.name)}</th><td role="cell">${escape(version.label)}</td><td role="cell"><span class="support-status" data-status="${version.status}">${version.status}</span></td></tr>`).join('\n')}</tbody>
+	</table></div>`;
+}
+
+function supportArticle(support, today, chrome) {
+	const { products, nextText } = supportSchedule(support, today);
+	const answer = `${dateText(today)} 기준으로 ${nextText ? `다음 종료는 ${nextText}입니다.` : '안내할 다음 종료 일정이 없습니다.'}`;
+	const sections = products.map(product => `<section class="entry">
+		<h2>${escape(product.name)}</h2>
+		${paragraph('summary', product.basis)}
+		${supportTable(product)}
+		<p class="source">${officialLink(product.url, product.name)}<span class="checked">확인일 ${time(support.checkedAt)}</span></p>
+	</section>`);
+	const contents = `<div class="landing-head">
+		<h1>${escape(supportPage.heading)}</h1>
+		${paragraph('answer', answer)}
+		${paragraph('about', supportPage.about)}
+	</div>
+	<div class="entries">${sections.join('\n')}</div>`;
+	const schema = {
+		'@type': 'WebPage', url: urlOf(supportPage.path), name: supportPage.heading, description: `${answer} ${supportPage.about}`,
+		isPartOf: { '@id': SITE + '#website' }, dateModified: support.checkedAt
+	};
+	return layout(supportPage, { description: description(answer, ...sentences(supportPage.about)), parent: newsPage, schema }, contents, chrome);
+}
+
 function newsList(posts, chrome) {
 	const text = posts.length ? `날짜별로 정리한 개발자 뉴스는 ${posts.length}편입니다.` : '아직 올라온 개발자 뉴스가 없습니다.';
 	const items = posts.map(post => ({ name: post.title, url: urlOf(`news/${post.date}/`) }));
 	const contents = `<div class="landing-head">
 		<h1>${newsPage.heading}</h1>${paragraph('answer', text)}${paragraph('about', newsPage.about)}
+		<a class="button" href="${supportPage.path.slice(newsPage.path.length)}"><span>${supportPage.name} 보기</span></a>
 	</div>
 	<ul class="posts">${posts.map(post => `<li><a href="${post.date}/">${escape(post.title)}</a>${time(post.date, newsDate(post.date))}<p>${escape(post.intro)}</p></li>`).join('\n')}</ul>`;
 	return layout(newsPage, { description: description(...sentences(newsPage.about), text), schema: collectionSchema(newsPage, items, `${text} ${newsPage.about}`, posts[0]?.date) }, contents, chrome);
@@ -325,7 +360,7 @@ export function changedUrls(previous, current) {
 }
 
 const markdown = value => value.replace(/\s+/g, ' ').replace(/[\\\[\]`*_<>]/g, '\\$&');
-function llms(plan, posts) {
+function llms(plan, posts, support) {
 	return `# ${SITE_NAME}
 
 > 개발자를 위한 복지 지원, 행사와 대회, 무료 학습 자료, 자격증, 날짜별 개발자 뉴스를 모은 자료실입니다.
@@ -335,6 +370,10 @@ function llms(plan, posts) {
 ## 분류별 자료
 
 ${plan.map(page => `- [${markdown(page.heading)}](${urlOf(page.path)}): ${page.rows.length}건${page.modified ? `, 확인일 ${page.modified}` : ''}. ${page.about}`).join('\n')}
+
+## 지원 종료 일정
+
+- [${markdown(supportPage.heading)}](${urlOf(supportPage.path)}): 확인일 ${support.checkedAt}. ${supportPage.about}
 
 ## 최근 개발자 뉴스
 
@@ -364,7 +403,7 @@ function feed(posts) {
 `;
 }
 
-export function build({ data = DATA, news = JSON.parse(readFileSync(new URL('../data/news.json', import.meta.url), 'utf8')), today = todayKorea(), out }) {
+export function build({ data = DATA, news = JSON.parse(readFileSync(new URL('../data/news.json', import.meta.url), 'utf8')), support = SUPPORT, today = todayKorea(), out }) {
 	if (!validDate(today)) throw new Error('기준일 형식이 올바르지 않습니다.');
 	if (!validNews(news)) throw new Error('뉴스 형식이 올바르지 않습니다.');
 	const index = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
@@ -403,13 +442,15 @@ export function build({ data = DATA, news = JSON.parse(readFileSync(new URL('../
 		write(page.path + 'index.html', layout(page, meta, contents, chrome));
 	}
 	write(newsPage.path + 'index.html', newsList(posts, chrome));
+	write(supportPage.path + 'index.html', supportArticle(support, today, chrome));
 	posts.forEach((post, index) => write(`news/${post.date}/index.html`, newsArticle(post, posts, index, chrome)));
 	write('sitemap.xml', sitemap([
 		{ path: '', modified: latest([...rows.map(row => row.checkedAt), ...posts.map(post => post.date)]) },
 		{ path: 'about.html' }, ...plan.filter(page => page.rows.length), { path: 'news/', modified: posts[0]?.date },
+		{ path: supportPage.path, modified: support.checkedAt },
 		...posts.map(post => ({ path: `news/${post.date}/`, modified: post.date }))
 	]));
-	write('llms.txt', llms(plan, posts));
+	write('llms.txt', llms(plan, posts, support));
 	write('feed.xml', feed(posts));
 }
 

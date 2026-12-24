@@ -103,6 +103,14 @@ export const pages = [
 	}
 ];
 
+// 날짜별 뉴스(news/YYYY-MM-DD/)와 겹치지 않는 주소를 쓴다.
+export const supportPage = {
+	path: 'news/end-of-support/', name: '지원 종료 일정',
+	heading: 'Java, Spring Boot, Node.js, Python, PostgreSQL 지원 종료 일정',
+	title: 'Java, Spring Boot, Node.js, Python, PostgreSQL 지원 종료 일정',
+	about: '언어와 프레임워크, DB 버전의 지원이 언제 끝나는지 공식 페이지에서 확인해 모았습니다. 제품마다 끝나는 날의 기준이 달라 표 위에 적었습니다.'
+};
+
 export const newsPage = {
 	path: 'news/', name: '개발자 뉴스',
 	heading: '개발자 뉴스',
