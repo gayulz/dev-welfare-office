@@ -45,7 +45,7 @@ button { padding: 0; border: 0; background: none; word-break: inherit; overflow-
 svg { display: block; flex-shrink: 0; }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; box-shadow: 0 0 0 3px white; }
 /* 위아래로 글이 붙어 있는 줄은 초점 테두리가 이웃 글자를 가리지 않게 바짝 붙인다. */
-.toggle:focus-visible, summary:focus-visible { outline-offset: 0; box-shadow: none; }
+header h1 a:focus-visible, .toggle:focus-visible, summary:focus-visible { outline-offset: 0; box-shadow: none; }
 [hidden] { display: none !important; }
 .sr, .skip:not(:focus) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .skip:focus { position: fixed; top: 8px; left: 8px; z-index: 10; background: white; padding: 0 16px; }
@@ -62,6 +62,7 @@ svg { display: block; flex-shrink: 0; }
 	.tabs button:not([aria-pressed="true"]):hover { background: white; }
 	.subs button:not([aria-pressed="true"]):hover { background: var(--page); }
 	.text-link:hover { text-decoration-thickness: 2px; }
+	header h1 a:hover { text-decoration: underline 3px var(--tab); text-underline-offset: 6px; }
 }
 @media (prefers-reduced-motion: no-preference) {
 	.button, .channel, .close, #share-site { transition: scale 150ms ease-out, background-color 150ms ease-out; }
@@ -71,6 +72,8 @@ svg { display: block; flex-shrink: 0; }
 .page { width: min(1144px, 91%); margin: auto; }
 header { display: grid; grid-template-columns: minmax(0, 1fr) 31%; grid-template-rows: 52px auto; align-items: start; column-gap: 16px; padding-block: env(safe-area-inset-top) 16px; }
 header h1 { font-size: clamp(2rem, 4.2vw, 3.375rem); font-weight: 900; letter-spacing: -.065em; }
+/* 누름 높이(44px)가 휴대폰의 작은 제목 줄을 벌리지 않게 한다. */
+header h1 a { margin-block: min(0px, (1lh - 44px) / 2); }
 header p { margin-top: 8px; font-size: clamp(1rem, 1.45vw, 1.1875rem); color: var(--body); }
 header .intro { grid-row: 1 / 3; align-self: center; padding-top: 24px; }
 /* 오른쪽 위에 늘어뜨린 서류철 탭 모양의 공유 단추 */
@@ -114,11 +117,15 @@ input::placeholder { color: var(--muted); opacity: 1; }
 article { grid-template-rows: auto 1fr; row-gap: 12px; align-items: start; padding-block: 20px; font-size: var(--small); }
 article + article { border-top: 1px solid var(--rule); }
 .kind { display: flex; align-items: center; gap: var(--gap); font-weight: 700; }
-.kind svg { display: none; width: 36px; height: 36px; padding: 7px; border-radius: var(--radius); }
+.kind > svg { display: none; width: 36px; height: 36px; padding: 7px; border-radius: var(--radius); }
 [data-kind="benefits"] .benefits { display: block; color: #264f40; background: #c9eed7; }
 [data-kind="events"] .events { display: block; color: #743625; background: #ffdac5; }
 [data-kind="learning"] .learning { display: block; color: #284580; background: #d5e3ff; }
 [data-kind="certificates"] .certificates { display: block; color: #53377a; background: #e7dcfa; }
+.star { flex: none; width: 44px; color: var(--accent); }
+/* 이웃한 글자를 가리지 않게 초점 테두리를 단추 안쪽에 그린다. */
+.star:focus-visible { outline-offset: -4px; box-shadow: none; }
+.star[aria-pressed="true"] svg { fill: var(--tab); }
 .overview { display: grid; gap: 4px; color: var(--body); }
 .title { display: grid; gap: 2px; color: var(--ink); }
 [data-key="provider"] { color: var(--muted); }
@@ -138,7 +145,9 @@ article + article { border-top: 1px solid var(--rule); }
 .toggle { display: none; }
 @media (min-width: 960px) {
 	.kind, .cost, .reference { grid-row: 1 / 3; }
-	.kind { grid-column: 1; margin-top: -4px; }
+	.kind { position: relative; grid-column: 1; margin-top: -4px; }
+	/* 분류 아래 빈 공간에 별을 두어 행 높이를 유지한다. */
+	.star { position: absolute; top: 100%; left: -4px; margin-top: 4px; }
 	.overview { grid-column: 2; grid-row: 1; }
 	.terms { grid-column: 3; grid-row: 1; padding-top: 2px; }
 	.cost { grid-column: 4; margin-top: -1px; }
@@ -267,6 +276,7 @@ footer { display: flex; align-items: center; justify-content: space-between; gap
 @media (max-width: 1159px) {
 	.ruling, article { grid-template-columns: 72px minmax(0, 1.4fr) minmax(0, 1fr) 120px 6.5rem; column-gap: 16px; padding-inline: 4px; }
 	.kind { flex-direction: column; gap: 4px; text-align: center; }
+	.star { left: calc(50% - 22px); }
 	.ruling span:first-child { text-align: center; }
 }
 @media (max-width: 959px) {
@@ -305,15 +315,29 @@ footer { display: flex; align-items: center; justify-content: space-between; gap
 	footer > a:last-of-type { margin-right: auto; }
 	.tools { gap: 16px; border-bottom: 1px solid var(--rule); }
 	.subs { padding-block: 12px; border-bottom: 1px solid var(--rule); }
-	article { display: flex; flex-wrap: wrap; gap: 8px; padding: 20px 0; }
-	article > :is(.kind, .cost) { order: -1; }
-	article > .kind { flex: 1 0 auto; flex-direction: row; align-self: center; gap: var(--gap); }
-	.kind svg { width: 32px; height: 32px; padding: 6px; }
-	article > .cost { align-self: center; align-items: flex-start; justify-content: center; min-height: 32px; overflow: hidden; padding-inline: 6px; font-size: .875rem; text-align: left; }
-	/* 나눔 막대는 칸 사이 틈에 둔다. 줄 맨 앞에 온 칸의 막대는 배지 밖으로 나가 잘린다. */
-	.prices { flex-flow: row wrap; column-gap: 13px; }
-	.prices span { margin-left: -7px; padding-left: 6px; border-left: 1px solid currentColor; }
-	article > :not(.kind, .cost), .record-details > * { flex-basis: 100%; }
+	article { display: flex; flex-wrap: wrap; gap: 8px; padding: 20px 0; container-type: inline-size; }
+	article > *, .record-details > * { flex-basis: 100%; }
+	.kind { flex-direction: row; gap: var(--gap); }
+	.kind > svg { width: 32px; height: 32px; padding: 6px; }
+	/* 44px 누름 영역은 분류 줄을 벌리지 않고 별 그림은 띠 끝에 맞춘다. */
+	.star { margin-block: -6px; margin-inline: auto -10px; }
+	.cost { justify-content: center; min-width: 0; min-height: 28px; padding-inline: 0; font-size: .875rem; }
+	.is-free .cost { background: rgb(229 245 232 / 72%); }
+	.cost > * { min-width: 0; max-width: 100%; }
+	.prices { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); width: 100%; }
+	.prices span { padding-inline: 3px; }
+	.prices span + span { border-left: 1px solid; }
+	.cost small { padding-inline: 6px; }
+	/* 폭 320 휴대폰에서도 금액 한 줄, 설명 한 줄로 두 줄을 넘지 않게 글자를 조금 줄인다. */
+	@container (max-width: 17rem) {
+		.cost { font-size: .8125rem; letter-spacing: -.03em; }
+		.cost small { padding-inline: 0; font-size: .75rem; }
+	}
+	/* 글자를 키워 칸이 좁아지면 금액마다 한 줄을 쓴다. */
+	@container (max-width: 15rem) {
+		.prices { grid-auto-flow: row; }
+		.prices span + span { border-left: 0; }
+	}
 	.overview { margin-top: 4px; }
 	[data-key="label"] { display: inline; }
 	.schedule, [data-key="summary"], .exam { color: var(--body); }
@@ -352,13 +376,6 @@ footer { display: flex; align-items: center; justify-content: space-between; gap
 /* 켤 때마다 오류 문구가 스치지 않게, 5초가 지나도 스크립트가 숨기지 못했을 때만 보인다. */
 #loading { animation: show-loading 0s 5s both; }
 @keyframes show-loading { from { visibility: hidden; } }
-/* 별 단추(44px)는 제목 첫 줄(1.3125rem * 1.3)의 가운데에 두어 글자를 키워도 어긋나지 않게 한다. */
-.title-line { display: flex; align-items: flex-start; }
-.title-line h2 { flex: 1; min-width: 0; }
-.star { flex: none; width: 44px; margin-block: calc((1.70625rem - 44px) / 2); color: var(--accent); }
-/* 이웃한 제목과 비용 표시를 침범하지 않게 초점 테두리를 단추 안쪽에 그린다. */
-.star:focus-visible { outline-offset: -4px; box-shadow: none; }
-.star[aria-pressed="true"] svg { fill: var(--tab); }
 /* 목록 아래쪽에서 눌러도 보이게 화면 위에 붙인다. */
 #saved-status:not(:empty) { position: sticky; top: 8px; z-index: 3; margin-bottom: 8px; padding: 12px 16px; border: 1px solid var(--caution-line); border-radius: var(--radius); background: #fff0dc; color: var(--caution); font-size: var(--small); }
 html:has(#saved-status:not(:empty)) { scroll-padding-top: 96px; }
@@ -369,9 +386,6 @@ html:has(#saved-status:not(:empty)) { scroll-padding-top: 96px; }
 .privacy section a { margin: -10px; padding-inline: 10px; }
 .privacy section a:focus-visible { outline-offset: -10px; box-shadow: none; }
 .privacy > p:last-child { margin-top: 16px; }
-@media (max-width: 959px) {
-	.star { margin-right: -10px; }
-}
 @media (max-width: 650px) {
 	.check { white-space: nowrap; }
 	.count-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
