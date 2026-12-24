@@ -62,6 +62,8 @@ export function openSheet(mode, { heading = '공유하기', title, text, prose =
 	for (const id of ['channels', 'calendar-sheet', 'receive']) get(id).hidden = id !== mode;
 	const dialog = get('share-dialog');
 	if (!dialog.open) dialog.showModal();
+	// 낮은 화면에서는 속지만 스크롤한다. 지난번에 내린 자리가 남지 않게 맨 위로 돌린다. 창이 뜬 뒤에야 값이 먹는다.
+	dialog.querySelector('.paper').scrollTop = 0;
 }
 
 export function share(title, url, trigger, { heading, text } = {}) {
@@ -77,10 +79,10 @@ if (typeof document !== 'undefined') {
 	get('share-site').addEventListener('click', event => share('개발자 혜택서랍', shareUrl(), event.currentTarget));
 	const dialog = get('share-dialog');
 	// 창 바깥(가림막)을 누르면 닫는다. 가림막을 눌러도 대상은 dialog라서 좌표로 가른다.
-	dialog.addEventListener('click', event => {
-		if (event.target !== dialog) return;
-		const box = dialog.getBoundingClientRect();
-		if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) dialog.close();
+	for (const modal of [dialog, get('news-archive'), get('install-dialog')]) modal.addEventListener('click', event => {
+		if (event.target !== modal) return;
+		const box = modal.getBoundingClientRect();
+		if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) modal.close();
 	});
 	// Safari는 눌러도 단추에 초점을 주지 않으므로, 연 단추를 기억해 두었다가 돌려준다.
 	dialog.addEventListener('close', () => opener?.focus({ preventScroll: true }));

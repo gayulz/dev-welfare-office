@@ -220,7 +220,9 @@ test('지나간 행사는 빼고 직접 답과 회차는 기준일에 맞게 적
 	assert.match(certificates, /2027년 1월 2일에 접수를 시작하는 회차 시험 다음 회차/);
 	assert.match(certificates, /오늘 마감 회차/);
 	assert.match(certificates, /다음 회차/);
-	assert.match(certificates, /시작일 미정 회차<\/th><td>미발표 ~ <time datetime="2027-02-01">[^<]+<\/time><\/td><td>미발표<\/td>/);
+	assert.match(certificates, /<\/time>\u00a0~ <time datetime="2026-12-24">/);
+	assert.match(certificates, /시작일 미정 회차<\/th><td>미발표\u00a0~ <time datetime="2027-02-01">[^<]+<\/time><\/td><td>미발표<\/td>/);
+	assert.doesNotMatch(certificates.split('</head>')[0], /\u00a0/);
 	assert.doesNotMatch(certificates, /끝난 회차|접수일 미정 회차/);
 	const unscheduled = html(synthetic, 'certificates/global/');
 	assert.match(unscheduled, /접수 일정<\/dt><dd>다음 일정 미발표/);

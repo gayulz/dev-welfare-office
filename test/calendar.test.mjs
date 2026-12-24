@@ -34,7 +34,7 @@ test('구글 링크는 제목과 공식 주소를 보존하고 종일 일정의 
 	assert.equal(url.origin + url.pathname, 'https://calendar.google.com/calendar/render');
 	assert.deepEqual(Object.fromEntries(url.searchParams), {
 		action: 'TEMPLATE', text: '접수 마감: 개발 & 시험', dates: '20280228/20280301',
-		details: row.url + '\n\n저장하기 전에 공식 일정을 확인해 주세요.'
+		details: row.url + '\n\n일정이 바뀔 수 있으니 공식 페이지에서 확인해 주세요.'
 	});
 });
 
@@ -53,7 +53,7 @@ test('캘린더 파일은 CRLF, UTF-8 줄 접기, 이스케이프, 종일 날짜
 		'BEGIN:VCALENDAR', 'VERSION:2.0', 'BEGIN:VEVENT', 'DTSTAMP:20271222T033456Z',
 		'DTSTART;VALUE=DATE:20271231', 'DTEND;VALUE=DATE:20280101',
 		'SUMMARY:접수 마감: ' + escapedTitle,
-		String.raw`DESCRIPTION:https://example.test/info?a=1\,2\;b=3\n\n저장하기 전에 공식 일정을 확인해 주세요.`,
+		String.raw`DESCRIPTION:https://example.test/info?a=1\,2\;b=3\n\n일정이 바뀔 수 있으니 공식 페이지에서 확인해 주세요.`,
 		'BEGIN:VALARM', 'ACTION:DISPLAY', 'TRIGGER:-PT15H', 'DESCRIPTION:접수 마감: ' + escapedTitle, 'END:VALARM', 'END:VEVENT'
 	]) assert.ok(lines.includes(line), line);
 });

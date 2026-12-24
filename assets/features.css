@@ -8,10 +8,13 @@
 	.tools:has(.checks:not([hidden])) { gap: 4px 12px; padding-block: 12px 4px; }
 	.checks { gap: 4px 12px; }
 }
-@container (max-width: 38rem) {
-	.tools .checks { order: 1; justify-content: space-between; width: 100%; gap: 0 4px; }
-	.checks .check { gap: 4px; font-size: .875rem; }
+@container (max-width: 44rem) {
+	.tools .checks { order: 1; width: 100%; }
 	.tools:has(.checks:not([hidden])) .search { flex-basis: 0; max-width: none; }
+}
+@container (max-width: 38rem) {
+	.tools .checks { justify-content: space-between; gap: 0 4px; }
+	.checks .check { gap: 4px; font-size: .875rem; }
 	.tools:has(.checks:not([hidden])) .count-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 	.tools:has(.checks:not([hidden])) .search svg { left: 12px; }
 	.tools:has(.checks:not([hidden])) .search input { padding-inline: 40px 6px; }
@@ -60,7 +63,7 @@
 #study-selects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 #study-selects select { width: 100%; min-width: 0; min-height: 44px; padding: 6px 8px; border: 1px solid var(--line); border-radius: var(--radius); background: white; color: var(--accent); font: inherit; font-size: var(--small); font-weight: 700; letter-spacing: inherit; }
 #study-selects select.active { border-color: var(--ink); background: var(--tab); color: var(--ink); }
-@container (max-width: 50rem) {
+@container (max-width: 60rem) {
 	#study-selects { order: 3; width: 100%; padding-bottom: 8px; }
 }
 @container (max-width: 15rem) {
@@ -73,9 +76,10 @@
 .report { justify-self: end; font-size: .875rem; }
 @media (min-width: 960px) {
 	.reference .button { padding-inline: 4px; }
-	.report { grid-row: 3; justify-self: center; }
+	.report { justify-self: center; }
 }
 @media (max-width: 959px) {
+	#study-selects select { font-size: 1rem; }
 	.reference { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
 	.reference .actions { grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: row; width: 100%; }
 	.calendar { grid-column: 1 / -1; }

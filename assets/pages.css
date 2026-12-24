@@ -47,8 +47,11 @@
 .facts dd { flex: 1 1 9em; min-width: 0; margin: 0; }
 /* 표는 낱말 사이에서만 줄을 바꾼다. 그래도 넘치면 페이지가 아니라 표만 옆으로 밀린다. */
 .rounds { overflow-x: auto; overflow-wrap: break-word; container-type: inline-size; }
+/* 시작일이 미발표인 칸은 날짜 대신 안내 글에서 줄을 바꿔 표가 넓어지지 않게 한다. */
+.rounds td { word-break: normal; }
+.rounds time { word-break: keep-all; }
 /* 자리가 있을 때만 날짜 하나를 한 줄에 둔다. em 기준이라 글자를 키우면 다시 줄을 바꾼다. */
-@container (min-width: 18em) { .rounds time { white-space: nowrap; } }
+@container (min-width: 19em) { .rounds time { white-space: nowrap; } }
 .rounds table { width: 100%; border-collapse: collapse; font-size: var(--small); }
 .rounds caption { padding-bottom: 6px; font-weight: 700; text-align: left; }
 .rounds :is(th, td) { padding: 8px 6px; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
@@ -68,8 +71,10 @@
 .brief .when { color: var(--accent); font-size: var(--small); font-weight: 700; text-align: left; }
 .price { padding: 2px 8px; border-radius: var(--radius-badge); background: var(--tab-idle); font-size: var(--small); font-weight: 700; }
 .brief p { flex-basis: 100%; color: var(--body); font-size: var(--small); }
-/* 휴대폰에서는 이름, 마감과 비용, 소개 순서를 줄마다 같게 둔다. */
-@media (max-width: 650px) { .brief a { flex-basis: 100%; } }
+@media (max-width: 650px) {
+	.facts dd { flex-basis: auto; }
+	.brief a { flex-basis: 100%; }
+}
 
 .posts > li { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; }
 .posts a { justify-content: flex-start; font-size: 1.0625rem; font-weight: 800; text-decoration: underline; text-underline-offset: 4px; }

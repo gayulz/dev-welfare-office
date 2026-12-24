@@ -28,7 +28,7 @@ export function readSavedLink(hash, items) {
 export function reportUrl(row) {
 	const params = new URLSearchParams({
 		title: `[정보 수정] ${row.title}`,
-		body: `자료명: ${row.title}\n공식 주소: ${row.url}\n확인일: ${row.checkedAt || row.checked || ''}\n\n달라진 정보:\n`
+		body: `<!-- 공개 게시판입니다. 개인정보는 적지 마세요. -->\n자료명: ${row.title}\n공식 주소: ${row.url}\n확인일: ${row.checkedAt || row.checked || ''}\n\n달라진 정보:\n`
 	});
 	return 'https://github.com/gayulz/dev-welfare-office/issues/new?' + params;
 }

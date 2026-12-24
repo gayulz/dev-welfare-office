@@ -62,11 +62,12 @@ export function setupTransfer({ share, openSheet, savedLink, readSavedLink, merg
 		pending = { urls, total };
 		get('merge').hidden = !urls.length;
 		get('cancel').firstElementChild.textContent = urls.length ? '취소' : '닫기';
+		const here = kept.length ? `이 기기에 관심 자료가 ${kept.length}건 있습니다.` : '이 기기에는 아직 관심 자료가 없습니다.';
 		openSheet('receive', {
 			heading: '관심 목록 받기',
 			title: `관심 ${urls.length}건을 받았습니다`,
 			text: [
-				urls.length && `이 기기에 관심 자료가 ${kept.length}건 있습니다.${overlap ? ` 겹치는 ${overlap}건은 한 번만 담습니다.` : ''} 합치면 총 ${total}건입니다.`,
+				urls.length && `${here}${overlap ? ` 겹치는 ${overlap}건은 한 번만 담습니다.` : ''} 합치면 총 ${total}건입니다.`,
 				missing && `${missing}건은 지금 목록에 없어 빠집니다.`
 			].filter(Boolean).join(' '),
 			prose: true,
@@ -77,15 +78,15 @@ export function setupTransfer({ share, openSheet, savedLink, readSavedLink, merg
 		let next;
 		try { next = mergeSaved(localStorage, pending.urls); }
 		catch { get('share-status').textContent = '관심 목록을 저장하지 못했습니다. 브라우저 저장 설정을 확인해 주세요.'; return; }
-		pending.merged = true;
-		onMerged(next, pending.total);
+		pending.merged = onMerged(next, pending.total);
 		dialog.close();
 	});
 	get('cancel').addEventListener('click', () => dialog.close());
 	// 합치기, 취소, 닫기 어느 쪽이든 주소의 #saved= 를 지워 새로 고쳐도 다시 묻지 않는다.
 	dialog.addEventListener('close', () => {
 		if (!pending) return;
-		if (pending.merged) get('move').focus({ preventScroll: true });
+		// 화면 읽기 프로그램이 듣도록, 창이 닫히고 초점이 돌아온 뒤에 합쳤다고 적는다.
+		if (pending.merged) { get('move').focus({ preventScroll: true }); pending.merged(); }
 		pending = null;
 		if (location.hash.startsWith('#saved=')) history.replaceState(history.state, '', location.pathname + location.search);
 	});

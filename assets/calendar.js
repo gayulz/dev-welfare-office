@@ -19,7 +19,7 @@ function eventFields(row, date) {
 	const next = new Date(Date.parse(date.end || date.start) + 86400000).toISOString().slice(0, 10);
 	return {
 		title: `${date.label}: ${row.title}${roundSuffix(row, ' ')}`,
-		description: `${row.url}\n\n저장하기 전에 공식 일정을 확인해 주세요.`,
+		description: `${row.url}\n\n일정이 바뀔 수 있으니 공식 페이지에서 확인해 주세요.`,
 		start: date.start.replaceAll('-', ''),
 		end: next.replaceAll('-', '')
 	};

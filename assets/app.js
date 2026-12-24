@@ -26,12 +26,16 @@ try { freshList = freshUrls(localStorage, rows, today); } catch {}
 const fresh = new Set(freshList);
 // 다시 그려도 펼쳐 둔 상세는 그대로 둔다.
 const expanded = new Set();
+// 관심만 보기에서 뺀 주소. 다시 그리기 전까지 모아 한 번에 되돌린다.
+let removed = [];
+const saveFailed = '관심 목록을 저장하지 못했습니다. 브라우저 저장 설정을 확인해 주세요.';
+const cardOf = url => [...get('list').children].find(card => card.dataset.url === url);
 const buttons = document.querySelectorAll('[data-group]');
 const media = matchMedia('(max-width: 959px)');
+// 지금 목록을 그린 폭과, 화면 위쪽에서 읽던 자료의 주소.
+let narrow, reading;
 let state = parseState(location.search);
-let news = null;
-let newsFailed = false;
-let newsLoaded = false;
+let news = null, newsFailed = false, newsLoaded = false;
 const view = () => ({ ...state, savedUrls, freshUrls: freshList });
 
 function save(push = false) {
@@ -57,14 +61,14 @@ function record(item, index) {
 	updateStar();
 	star.addEventListener('click', () => {
 		try { savedUrls = toggleSaved(localStorage, item.url); }
-		catch { get('saved-status').textContent = '관심 목록을 저장하지 못했습니다. 브라우저 저장 설정을 확인해 주세요.'; return; }
-		get('saved-status').textContent = '';
+		catch { get('saved-status').textContent = saveFailed; return; }
 		if (state.saved && !savedUrls.includes(item.url)) {
-			const next = el.nextElementSibling?.querySelector('.star') || el.previousElementSibling?.querySelector('.star') || saved;
+			const next = el.nextElementSibling?.querySelector('.star') || el.previousElementSibling?.querySelector('.star');
 			el.remove();
 			updateCounts();
-			next.focus();
-		} else { updateStar(); updateCounts(); }
+			const undo = showUndo(item.url);
+			(next || undo).focus();
+		} else { get('saved-status').textContent = ''; updateStar(); updateCounts(); }
 	});
 	el.classList.toggle('is-free', item.free);
 	for (const part of el.querySelectorAll('[data-key]')) {
@@ -121,6 +125,20 @@ function record(item, index) {
 	if (!media.matches) el.querySelector('.overview').append(el.querySelector('.exam'), el.querySelector('[data-key="summary"]'));
 	return el;
 }
+// 뺀 주소를 모으고, 건수와 되돌리기 단추를 알림 자리에 적은 뒤 그 단추를 돌려준다.
+function showUndo(url) {
+	removed.push(url);
+	const undo = newsElement('button', 'button'); undo.type = 'button'; undo.append(newsElement('span', '', '되돌리기'));
+	undo.addEventListener('click', () => {
+		const last = removed.at(-1);
+		try { savedUrls = mergeSaved(localStorage, removed); }
+		catch { get('saved-status').textContent = saveFailed; return; }
+		render();
+		cardOf(last)?.querySelector('.star').focus();
+	});
+	get('saved-status').replaceChildren(`관심에서 ${removed.length}건을 뺐습니다. `, undo);
+	return undo;
+}
 // 상세의 공유, 정보 수정 요청, 캘린더 단추를 자료에 잇는다.
 function wireActions(el, item) {
 	const shareButton = el.querySelector('.share-record');
@@ -128,7 +146,7 @@ function wireActions(el, item) {
 	shareButton.addEventListener('click', () => share(item.title, shareUrl({ tab: item.group, q: item.title }), shareButton));
 	const report = el.querySelector('.report');
 	report.href = reportUrl(item);
-	report.setAttribute('aria-label', item.title + ' 정보가 달라요 (GitHub 계정 필요, 새 창)');
+	report.setAttribute('aria-label', item.title + ' 정보가 달라요 (GitHub 공개 게시판, 계정 필요, 새 창)');
 	const calendar = el.querySelector('.calendar');
 	calendar.hidden = !calendarDates(item, today).length;
 	calendar.setAttribute('aria-label', item.title + ' 캘린더에 넣기');
@@ -204,8 +222,8 @@ function renderNews() {
 	list.replaceChildren();
 	get('news-actions').hidden = true;
 	support.hidden = !!state.q.trim();
-	get('count-label').textContent = state.q.trim() ? '검색 결과' : '소식';
-	if (newsFailed) { list.textContent = '뉴스를 불러오지 못했습니다. 잠시 후 다시 확인해 주세요.'; get('count').textContent = '확인 불가'; return; }
+	get('count-label').textContent = newsFailed ? '' : state.q.trim() ? '검색 결과' : '소식';
+	if (newsFailed) { list.append(newsFailure()); get('count').textContent = ''; return; }
 	if (!newsLoaded) { list.textContent = '뉴스를 불러오는 중입니다.'; get('count').textContent = ''; return; }
 	if (!news.length) { list.textContent = '아직 올라온 글이 없습니다'; get('count').textContent = '0건'; return; }
 	const posts = selectNews(news, '');
@@ -286,6 +304,21 @@ function renderNews() {
 	expand.addEventListener('click', () => { const value = expand.getAttribute('aria-expanded') === 'false'; for (const entry of entries) if (!entry.row.hidden) entry.open(value); updateExpand(); });
 	filter(false);
 }
+// 뉴스만 다시 받는 단추를 둔다. 다시 그리면 단추가 사라지므로 초점을 새로 그린 자리로 옮긴다.
+function newsFailure() {
+	const box = newsElement('div', 'empty');
+	const retry = newsElement('button', 'button'); retry.type = 'button'; retry.append(newsElement('span', '', '다시 불러오기'));
+	retry.addEventListener('click', async () => {
+		newsFailed = false; newsLoaded = false; renderNews();
+		await loadNews();
+		if (state.tab !== 'news') return;
+		const headline = get('news-headline');
+		if (headline) headline.tabIndex = -1;
+		(headline || get('news-list').querySelector('button'))?.focus({ preventScroll: true });
+	});
+	box.append(newsElement('p', '', '뉴스를 불러오지 못했습니다. 잠시 후 다시 확인해 주세요.'), retry);
+	return box;
+}
 get('news-past').prepend(newsIcon('archive'));
 get('news-share').prepend(newsIcon('share'));
 get('news-past').addEventListener('click', () => {
@@ -352,10 +385,18 @@ function updateCounts() {
 	get('fresh').setAttribute('aria-pressed', String(!!state.fresh));
 	get('fresh-count').textContent = `새 자료 ${freshCount}건`;
 	get('move').hidden = isNews || !state.saved || !favorites().length;
-	get('empty-message').textContent = !isNews && state.saved && !savedUrls.length ? '별을 누르면 관심 자료가 여기에 모입니다.' : '검색어나 선택한 조건에 맞는 결과가 없습니다.';
+	// 관심만 보기에서 지금 목록에 남은 것이 없으면, 담은 적이 없는지 목록에서 빠졌는지 나눠 알린다.
+	get('empty-message').textContent = isNews || !state.saved || favorites().length ? '검색어나 선택한 조건에 맞는 결과가 없습니다.'
+		: savedUrls.length ? `담아 둔 자료 ${savedUrls.length}건이 지금 목록에 없습니다. 끝났거나 주소가 바뀐 자료는 목록에서 빠집니다.` : '별을 누르면 관심 자료가 여기에 모입니다.';
 }
+// 좁은 화면에서는 검색칸이 건수와 한 줄을 나눠 써서 안내 글을 줄인다.
+const compact = matchMedia('(max-width: 26rem)');
+const fitPlaceholder = () => { search.placeholder = state.tab === 'news' ? (compact.matches ? '뉴스 검색' : '뉴스 제목과 내용 검색') : compact.matches ? '자료명, 기관 검색' : '자료명, 기관, 키워드 검색'; };
+compact.addEventListener('change', fitPlaceholder);
 function render() {
 	get('saved-status').textContent = '';
+	removed = [];
+	narrow = media.matches;
 	search.value = state.q;
 	free.checked = state.free;
 	saved.checked = state.saved;
@@ -369,8 +410,7 @@ function render() {
 	get('study-selects').hidden = state.tab !== 'learning';
 	get('news-actions').hidden = true;
 	get('count-label').textContent = '검색 결과';
-	// 좁은 화면에서는 검색칸이 건수와 한 줄을 나눠 써서 안내 글을 줄인다.
-	search.placeholder = isNews ? '뉴스 제목과 내용 검색' : matchMedia('(max-width: 26rem)').matches ? '자료명, 기관 검색' : '자료명, 기관, 키워드 검색';
+	fitPlaceholder();
 	get('catalog').hidden = isNews;
 	get('news').hidden = !isNews;
 	get('empty').hidden = true;
@@ -413,17 +453,48 @@ const transfer = setupTransfer({
 		savedUrls = next;
 		state = { tab: 'all', q: '', free: false, saved: true };
 		save(); render();
-		get('saved-status').textContent = `관심 목록을 합쳤습니다. 총 ${total}건입니다.`;
+		// 받기 창이 닫힌 뒤에 dialogs.js가 부른다.
+		return () => { get('saved-status').textContent = `관심 목록을 합쳤습니다. 총 ${total}건입니다.`; };
 	}
 });
 get('move').addEventListener('click', () => transfer.move(get('move')));
-get('reset').addEventListener('click', () => { state = { tab: 'all', q: '', free: false, saved: false }; save(true); render(); search.focus(); });
+// 보던 탭은 남기고 나머지 조건만 지운다.
+get('reset').addEventListener('click', () => {
+	state = { tab: state.tab, q: '', free: false, saved: false };
+	save(true); render();
+	[...buttons].find(button => button.dataset.group === state.tab).focus();
+});
 window.addEventListener('popstate', () => { state = parseState(location.search); render(); });
-media.addEventListener('change', () => { if (state.tab !== 'news') render(); });
+// 폭이 959와 960을 넘나들면 카드를 새로 만든다. 읽던 자료는 화면 위쪽 한 점만 보고 기억해 둔다.
+function markReading() {
+	// 폭이 넘어간 뒤의 배치와 창이 떠 있는 화면은 보지 않는다. 목록 맨 위에 있으면 비운다.
+	if (media.matches !== narrow || document.querySelector('dialog[open]')) return;
+	const card = get('list').getBoundingClientRect().top < 0 && document.elementsFromPoint(innerWidth / 2, 60).find(node => node.matches('#list > article'));
+	reading = card ? card.dataset.url : null;
+}
+for (const type of ['scroll', 'resize']) window.addEventListener(type, markReading, { passive: true });
+media.addEventListener('change', () => {
+	if (state.tab === 'news') return;
+	const from = document.activeElement?.closest('#list > article');
+	const kind = from && ['.star', '.toggle', '.source', '.share-record', '.calendar', '.report'].find(name => document.activeElement.matches(name));
+	render();
+	cardOf(reading)?.scrollIntoView({ block: 'start' });
+	if (!kind) return;
+	// 같은 단추가 없거나 접혀 있으면 '상세 보기', 넓은 화면이라 그것도 없으면 별로 간다.
+	const card = cardOf(from.dataset.url);
+	[kind, '.toggle', '.star'].map(name => card?.querySelector(name)).find(node => node?.getClientRects().length)?.focus({ preventScroll: true });
+});
 render();
 get('loading').hidden = true;
 transfer.receive();
-fetch('data/news.json', { cache: 'no-store' }).then(response => { if (!response.ok) throw new Error(); return response.json(); }).then(data => {
-	if (!validNews(data)) throw new Error();
-	news = data;
-}).catch(() => { newsFailed = true; }).finally(() => { newsLoaded = true; if (state.tab === 'news') render(); });
+function loadNews() {
+	return fetch('data/news.json', { cache: 'no-store' }).then(response => { if (!response.ok) throw new Error(); return response.json(); }).then(data => {
+		if (!validNews(data)) throw new Error();
+		news = data;
+	}).catch(() => { newsFailed = true; }).finally(() => { newsLoaded = true; if (state.tab === 'news') render(); });
+}
+loadNews();
+// 켜 둔 채 날이 바뀌면 남은 날이 어제 기준으로 남는다. 다시 보일 때와 뒤로 가기로 되살아날 때 새로 고친다.
+const reloadOnNewDay = () => { if (!document.hidden && todayKorea() !== today) location.reload(); };
+document.addEventListener('visibilitychange', reloadOnNewDay);
+window.addEventListener('pageshow', reloadOnNewDay);

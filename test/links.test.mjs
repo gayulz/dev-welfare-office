@@ -27,5 +27,5 @@ test('정정 링크에 자료명, 공식 주소, 확인일과 입력할 자리�
 	const url = new URL(reportUrl(row));
 	assert.equal(url.origin + url.pathname, 'https://github.com/gayulz/dev-welfare-office/issues/new');
 	assert.equal(url.searchParams.get('title'), '[정보 수정] 한글 & 개발');
-	assert.equal(url.searchParams.get('body'), '자료명: 한글 & 개발\n공식 주소: https://example.test/info?a=1&b=2#info\n확인일: 2027-04-05\n\n달라진 정보:\n');
+	assert.equal(url.searchParams.get('body'), '<!-- 공개 게시판입니다. 개인정보는 적지 마세요. -->\n자료명: 한글 & 개발\n공식 주소: https://example.test/info?a=1&b=2#info\n확인일: 2027-04-05\n\n달라진 정보:\n');
 });

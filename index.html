@@ -133,9 +133,10 @@
 				<div class="subs" id="subs" role="group" aria-label="작은 분류" hidden></div>
 				<button type="button" id="move" class="button" aria-haspopup="dialog" hidden><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h17l-5-5M21 16H4l5 5"/></svg><span>다른 기기로 옮기기</span></button>
 				<p id="saved-status" role="status"></p>
-				<p id="loading">자료를 불러오지 못했습니다. 스크립트 사용을 허용하고 다시 열거나, 아래 분류별 목록에서 보세요.</p>
+				<p id="loading">자료를 불러오지 못했습니다. <a class="text-link" href="">다시 불러오기</a>를 누르거나, 아래 분류별 목록에서 보세요.</p>
+				<noscript><p>스크립트가 꺼져 있습니다. 스크립트 사용을 허용하고 다시 열거나, 아래 분류별 목록에서 보세요.</p></noscript>
 				<p id="due-info" hidden><strong>30일 이내 마감순</strong><span id="due-summary"></span></p>
-				<button type="button" id="fresh" aria-pressed="false" hidden><span>지난 방문 뒤 <strong id="fresh-count"></strong></span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg><span class="undo">해제</span></button>
+				<button type="button" id="fresh" aria-pressed="false" hidden><span>지난 방문 뒤 <strong id="fresh-count"></strong></span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg><span class="undo" aria-hidden="true">해제</span></button>
 				<div id="catalog" hidden><div class="ruling" aria-hidden="true"><span>분류</span><span>자료명과 제공처</span><span>이용 조건</span><span>비용</span><span>확인일과 링크</span></div><div id="list"></div></div>
 				<div id="news" hidden><div id="news-list"></div></div>
 				<div id="empty" class="empty" hidden><strong id="empty-message">검색어나 선택한 조건에 맞는 결과가 없습니다.</strong><button type="button" class="button" id="reset"><span>모든 조건 지우기</span></button></div>
@@ -194,7 +195,7 @@
 			<p data-key="note"></p>
 			<div class="reference">
 				<span class="when"><b>확인일 </b><time data-key="checked"></time></span>
-				<a class="text-link report" target="_blank" rel="noopener noreferrer" title="GitHub 계정 필요, 새 창">정보가 달라요</a>
+				<a class="text-link report" target="_blank" rel="noopener noreferrer" title="GitHub 공개 게시판, 계정 필요, 새 창">정보가 달라요</a>
 				<div class="actions">
 					<a class="button source" target="_blank" rel="noopener noreferrer"><span>공식 링크</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 19 5M7 5h12v12"/></svg></a>
 					<button type="button" class="button share-record"><span>공유</span></button>

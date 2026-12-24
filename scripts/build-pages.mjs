@@ -23,7 +23,8 @@ const relativeRoot = path => '../'.repeat(path.split('/').length - 1);
 const paragraph = (cls, text) => text ? `<p class="${cls}">${escape(text)}</p>` : '';
 
 function dateRange(start, end) {
-	return (start ? time(start) : '미발표') + (end && end !== start ? ` ~ ${time(end)}` : '');
+	// 회차 표가 좁으면 물결표를 앞 날짜에 붙이고 뒷 날짜는 다음 줄로 넘긴다.
+	return (start ? time(start) : '미발표') + (end && end !== start ? `\u00a0~ ${time(end)}` : '');
 }
 
 function description(...parts) {
@@ -131,7 +132,8 @@ function roundsTable(rounds) {
 
 function officialLink(url, title) {
 	const href = safeUrl(url);
-	return href ? `<a class="button" target="_blank" rel="noopener noreferrer" href="${escape(href)}" aria-label="${escape(title)} 공식 링크 (새 창)"><span>공식 링크</span></a>` : '공식 링크 확인 필요';
+	const arrow = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 19 5M7 5h12v12"/></svg>';
+	return href ? `<a class="button" target="_blank" rel="noopener noreferrer" href="${escape(href)}" aria-label="${escape(title)} 공식 링크 (새 창)"><span>공식 링크</span>${arrow}</a>` : '공식 링크 확인 필요';
 }
 
 function entry(row, id, today, heading) {

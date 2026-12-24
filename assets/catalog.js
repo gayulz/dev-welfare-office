@@ -60,7 +60,9 @@ export function prepare(data, today = todayKorea()) {
 		const kindText = contest ? { recurring: '정기 대회', directory: '대회 모음' } : { recurring: '정기 행사', directory: '행사 모음' };
 		const eventSchedule = byDeadline ? deadline : period || kindText[item.kind] || '일정 미발표';
 		const schedule = group === 'events' ? eventSchedule : group === 'benefits' ? recruitText(item, today) : group === 'certificates' ? (round && !round.applyStart ? `접수 시작일 미발표${round.name ? ' ' + round.name : ''} / ${closesToday ? '오늘 접수 마감' : '접수 마감 ' + dateText(round.applyEnd)}` : round ? `${closesToday ? '오늘 접수 마감' : round.applyStart <= today ? '접수 중' : '다음 접수'}${round.name ? ' ' + round.name : ''} ${dateText(round.applyStart)}${round.applyEnd && round.applyEnd !== round.applyStart ? '\u00a0~\u00a0' + dateText(round.applyEnd) : ''}` : '다음 일정 미발표') : '';
-		const exam = group === 'certificates' && round?.examDate ? `시험 ${dateText(round.examDate)}${round.examEnd && round.examEnd !== round.examDate ? '\u00a0~\u00a0' + dateText(round.examEnd) : ''}` : '';
+		const examDates = group === 'certificates' && round?.examDate ? `시험 ${dateText(round.examDate)}${round.examEnd && round.examEnd !== round.examDate ? '\u00a0~\u00a0' + dateText(round.examEnd) : ''}` : '';
+		// 대표 회차 말고도 남은 접수 일정이 있으면 알린다. 이 안내 문장은 검색어에 넣지 않는다.
+		const others = group === 'certificates' && rounds.length > 1 ? `다른 접수 일정 ${rounds.length - 1}건은 공식 링크에서 확인하세요` : '';
 		const noTerms = '공식 페이지에서 확인';
 		const condition = joinTerms({ benefits: [item.target], events: byDeadline ? [deadline, held, item.place] : [schedule, item.place, deadline], learning: [item.field, item.language, item.level], certificates: [item.kind, item.target, item.validity] }[group]) || noTerms;
 		const conditionMobile = group === 'events' ? (byDeadline ? [held, item.place] : [item.place, deadline]).filter(Boolean).join('\u00a0/ ') : condition;
@@ -68,10 +70,10 @@ export function prepare(data, today = todayKorea()) {
 		const dated = group === 'events' && !!applyEnd;
 		const cardCondition = dated ? joinTerms([byDeadline ? held : schedule, item.place]) || noTerms : condition;
 		const cardConditionMobile = dated ? joinTerms([byDeadline ? held : period ? '행사 ' + period : schedule, item.place]) : conditionMobile;
-		const keywords = [names[group], ...Object.entries(item).filter(([key, value]) => key !== 'url' && typeof value === 'string').map(([, value]) => value), ...(item.tags || []), ...(item.subs || []), condition, schedule, exam].join(' ').replaceAll('\u00a0', ' ').normalize().toLowerCase();
+		const keywords = [names[group], ...Object.entries(item).filter(([key, value]) => key !== 'url' && typeof value === 'string').map(([, value]) => value), ...(item.tags || []), ...(item.subs || []), condition, schedule, examDates].join(' ').replaceAll('\u00a0', ' ').normalize().toLowerCase();
 		return {
 			...item, subs: item.subs || [], order, group, category: (group === 'events' && item.subs?.[0]) || names[group], label: labels[group],
-			condition, conditionMobile, cardCondition, cardConditionMobile, schedule, exam, checked: dateText(item.checkedAt), free: item.cost === '무료', keywords,
+			condition, conditionMobile, cardCondition, cardConditionMobile, schedule, exam: [examDates, others].filter(Boolean).join(', '), checked: dateText(item.checkedAt), free: item.cost === '무료', keywords,
 			roundName: round?.name || '', roundStart: round?.applyStart || '', roundOpen: !!round?.applyStart && round.applyStart <= today,
 			applyStart, applyEnd, daysLeft, phase, examDate: round?.examDate || '', examEnd: round?.examEnd || ''
 		};
@@ -153,8 +155,11 @@ function matchesLearning(row, { tab, lang, level }) {
 	return range.length <= 2 && first >= 0 && first <= rank && rank <= last;
 }
 
+// 검색어와 제목을 같은 방식으로 낱말로 나눈다.
+const searchTerms = text => text.normalize().trim().toLowerCase().split(/\s+/).filter(Boolean);
+
 export function select(rows, state) {
-	const terms = (state.q || '').normalize().trim().toLowerCase().split(/\s+/).filter(Boolean);
+	const terms = searchTerms(state.q || '');
 	const fresh = state.fresh ? new Set(state.freshUrls) : null;
 	const filtered = rows.filter(row => (state.tab === 'all' || row.group === state.tab) && (!state.sub || row.subs.includes(state.sub)) &&
 		(!state.free || row.free) && (!state.saved || (state.savedUrls || []).includes(row.url)) && (!fresh || fresh.has(row.url)) &&
@@ -168,7 +173,11 @@ export function select(rows, state) {
 		return rank(a) - rank(b) || date(a).localeCompare(date(b)) || a.order - b.order;
 	});
 	else if (state.tab === 'certificates') filtered.sort((a, b) => Number(b.roundOpen) - Number(a.roundOpen) || (a.roundStart || '9999').localeCompare(b.roundStart || '9999') || a.order - b.order);
+	// 공유 주소는 제목을 검색어로 쓰므로 제목이 똑같은 자료를 맨 앞에 둔다. 마감순일 때는 마감순을 지킨다.
+	const exact = terms.join(' ');
+	const isExact = row => searchTerms(row.title || '').join(' ') === exact;
 	if (state.due) filtered.sort((a, b) => a.daysLeft - b.daysLeft);
+	else if (exact) filtered.sort((a, b) => isExact(b) - isExact(a));
 	return filtered;
 }
 
@@ -214,18 +223,17 @@ export function safeUrl(value) {
 	try { const url = new URL(value); return url.protocol === 'https:' ? url.href : ''; } catch { return ''; }
 }
 
-const newsTerms = query => query.normalize().trim().toLowerCase().split(/\s+/).filter(Boolean);
 const newsHeading = post => [post.date, dateText(post.date), new Date(post.date + 'T00:00:00').toLocaleDateString('ko-KR', { year: 'numeric', month: 'long', day: 'numeric', weekday: 'long' }), post.title, post.intro];
 const newsItemText = item => [item.kind, item.title, item.body, item.who, item.action, ...item.sources.map(source => source.name)];
 const matchesNews = (values, terms) => { const text = values.join(' ').normalize().toLowerCase(); return terms.every(term => text.includes(term)); };
 
 export function selectNews(news, query) {
-	const terms = newsTerms(query);
+	const terms = searchTerms(query);
 	return news.filter(post => matchesNews([...newsHeading(post), ...post.items.flatMap(newsItemText)], terms)).sort((a, b) => b.date.localeCompare(a.date));
 }
 
 export function selectNewsItems(post, query) {
-	const terms = newsTerms(query);
+	const terms = searchTerms(query);
 	return post.items.filter(item => matchesNews([...newsHeading(post), ...newsItemText(item)], terms));
 }
 

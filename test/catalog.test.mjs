@@ -398,3 +398,23 @@ test('날짜 줄에 마감을 쓰는 행사는 카드 조건에서 마감을 빼
 	// 마감이 지나 날짜 줄에 마감을 쓰지 않는 행사는 조건을 그대로 둔다.
 	assert.deepEqual([closed.cardCondition, closed.cardConditionMobile], [closed.condition, closed.conditionMobile]);
 });
+
+test('자격증에 남은 접수 일정이 더 있으면 시험 글에 알리고 검색어에는 넣지 않는다', () => {
+	const exam = rounds => prepare({ certificates: [{ title: '자격증', rounds }] }, '2027-01-01')[0];
+	const round = (applyStart, examDate) => ({ applyStart, applyEnd: applyStart, examDate });
+	const many = exam([round('2027-02-01', '2027-03-01'), round('2027-04-01'), round('2027-05-01')]);
+	assert.equal(many.exam, '시험 2027.03.01, 다른 접수 일정 2건은 공식 링크에서 확인하세요');
+	assert.doesNotMatch(many.keywords, /다른 접수|공식 링크/);
+	assert.equal(exam([round('2027-02-01'), round('2027-04-01')]).exam, '다른 접수 일정 1건은 공식 링크에서 확인하세요');
+	// 지난 회차는 세지 않는다
+	assert.equal(exam([round('2026-12-01'), round('2027-04-01')]).exam, '');
+});
+
+test('검색어가 제목과 똑같은 자료를 맨 앞에 두고 마감순일 때는 마감순을 지킨다', () => {
+	const event = (title, day) => ({ title, summary: '.NET Conf', subs: ['컨퍼런스'], startDate: `2027-01-1${day}`, applyStart: '2027-01-01', applyBy: `2027-01-0${day}` });
+	const items = prepare({ events: [event('UnoConf', 1), event('.NET  Conf', 3), event('.NET Conf 뒤풀이', 2)] }, '2027-01-01');
+	const titles = state => select(items, { tab: 'events', q: ' .net CONF ', ...state }).map(row => row.title);
+	assert.deepEqual(titles({}), ['.NET  Conf', 'UnoConf', '.NET Conf 뒤풀이']);
+	assert.deepEqual(titles({ tab: 'all' }), ['.NET  Conf', 'UnoConf', '.NET Conf 뒤풀이']);
+	assert.deepEqual(titles({ due: true }), ['UnoConf', '.NET Conf 뒤풀이', '.NET  Conf']);
+});

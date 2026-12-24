@@ -33,7 +33,9 @@ export function supportDetails({ products, nextText, checked }, { element, icon,
 	const details = element('details', 'support');
 	const summary = element('summary');
 	const heading = element('span', 'support-head');
-	heading.append(element('strong', '', '지원 종료 일정'), ' ', element('span', '', '다음 종료: ' + (nextText || '안내할 일정이 없습니다')));
+	// 요약 한 줄은 날짜가 연도와 월 사이에서 갈리지 않게, 날짜 안의 공백만 붙임 공백으로 바꾼다.
+	const next = (nextText || '안내할 일정이 없습니다').replace(/\d{4}년 \d{1,2}월( \d{1,2}일)?/g, date => date.replaceAll(' ', '\u00a0'));
+	heading.append(element('strong', '', '지원 종료 일정'), ' ', element('span', '', '다음 종료: ' + next));
 	summary.append(heading, icon('down'));
 	const body = element('div', 'support-body');
 	body.append(element('h2', 'sr', '제품별 지원 종료 일정'), ...products.map(product => {
