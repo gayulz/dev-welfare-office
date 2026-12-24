@@ -2,12 +2,8 @@ export const DATA = {
 	"benefits": [
 		{
 			"title": "국민내일배움카드",
-			"subs": [
-				"국비 재직자",
-				"국비 구직자"
-			],
 			"provider": "고용노동부",
-			"summary": "직업훈련이 필요한 사람에게 5년간 300만원까지 훈련비를 지원하는 카드입니다. 정해진 조건에 맞으면 200만원을 더 받을 수 있습니다.",
+			"summary": "직업능력개발훈련이 필요한 국민에게 카드 유효기간 5년 동안 훈련비 300만원을 지원하는 카드입니다. 정해진 조건에 맞으면 200만원을 추가로 받을 수 있고, 국가 기간산업이나 첨단 산업 관련 훈련은 1회에 한해 본인부담 없이 전액 지원될 수 있습니다.",
 			"target": "직업훈련이 필요한 국민. 공무원, 사립학교 교직원, 일부 고소득 근로자와 자영업자, 일부 재학생 등은 제외됩니다.",
 			"cost": "일부 자기부담",
 			"note": "훈련비의 15%에서 55%는 보통 본인이 냅니다. 저소득층 등은 부담이 줄 수 있고, 과정마다 다르니 고용24에서 확인하세요.",
@@ -17,7 +13,13 @@ export const DATA = {
 				"재직자",
 				"구직자"
 			],
-			"checkedAt": "2026-12-22"
+			"checkedAt": "2026-12-24",
+			"subs": [
+				"국비 재직자",
+				"국비 구직자"
+			],
+			"applyStart": null,
+			"applyBy": null
 		},
 		{
 			"title": "K-디지털 트레이닝",
@@ -567,47 +569,47 @@ export const DATA = {
 	"events": [
 		{
 			"title": "HACK:ON 겨울 AI 해커톤",
-			"subs": [
-				"해커톤"
-			],
+			"provider": "HACK:ON",
 			"summary": "AI 도구로 서비스 하나를 하루 만에 만들어 배포하는 개인전 해커톤입니다.",
-			"startDate": "2027-01-09",
-			"endDate": "2027-01-09",
-			"applyBy": "2027-01-04",
-			"place": "서울 마포구 디캠프 마포 5층",
 			"cost": "무료",
-			"note": "신청자 중에서 선정하며 결과는 1월 5일에 발표합니다.",
+			"note": "신청자 중에서 선정하며, 선정 결과는 1월 5일(화) 무렵 메일로 알려 드립니다. 신청은 1월 4일(월) 23:59에 닫힙니다.",
 			"url": "https://hackon.kr/e/629ff289",
 			"tags": [
 				"AI",
 				"해커톤",
 				"서울"
 			],
-			"provider": "HACK:ON",
+			"checkedAt": "2026-12-24",
+			"subs": [
+				"해커톤"
+			],
 			"kind": "upcoming",
-			"checkedAt": "2026-12-22"
+			"place": "서울 마포구 디캠프 마포 5층",
+			"startDate": "2027-01-09",
+			"endDate": "2027-01-09",
+			"applyBy": "2027-01-04"
 		},
 		{
 			"title": "AgentOps 2027",
-			"subs": [
-				"컨퍼런스"
-			],
-			"provider": "전자신문인터넷, 케이모바일",
+			"provider": "전자신문인터넷",
 			"summary": "AI 에이전트 운영을 다루는 무료 온라인 세미나입니다.",
-			"kind": "upcoming",
-			"startDate": "2027-01-14",
-			"endDate": "2027-01-14",
-			"applyBy": "2027-01-13",
-			"place": "온라인",
 			"cost": "무료",
-			"note": "14:00부터 16:40까지입니다. 신청은 1월 13일 15:00에 마감합니다. 업체 홍보가 포함될 수 있습니다.",
+			"note": "14:00부터 16:40까지입니다. 신청은 1월 13일 15:00에 마감합니다. 취소 마감도 같은 시각입니다.",
 			"url": "https://event-us.kr/etnewsinternet/event/142793",
 			"tags": [
 				"AI 에이전트",
 				"세미나",
 				"온라인"
 			],
-			"checkedAt": "2026-12-22"
+			"checkedAt": "2026-12-24",
+			"subs": [
+				"컨퍼런스"
+			],
+			"kind": "upcoming",
+			"place": "온라인",
+			"startDate": "2027-01-14",
+			"endDate": "2027-01-14",
+			"applyBy": "2027-01-13"
 		},
 		{
 			"title": "Conf42 DevOps 2027",
@@ -698,26 +700,26 @@ export const DATA = {
 			"checkedAt": "2026-12-22"
 		},
 		{
-			"title": "Ignite //localhost Daegu",
+			"title": "Ignite //localhost - Daegu",
 			"subs": [
 				"컨퍼런스"
 			],
-			"provider": "맞다AI가",
-			"summary": "대구에서 열리는 무료 개발자 커뮤니티 행사입니다. 노트북과 충전기를 가져가야 합니다.",
+			"provider": "Global AI Daegu",
+			"summary": "대구에서 열리는 무료 AI 실습 워크숍입니다. 전공이나 직업, 경력과 관계없이 참여할 수 있으며, 노트북과 충전기를 가져가야 합니다.",
 			"kind": "upcoming",
 			"startDate": "2027-01-30",
 			"endDate": "2027-01-30",
 			"applyBy": null,
 			"place": "대구 스케일업 허브(DASH) 5층 대회의실",
 			"cost": "무료",
-			"note": "12:00부터 18:00까지입니다. 참가 신청은 공식 페이지에서 합니다.",
+			"note": "행사는 12:00부터 18:00까지입니다. 참가 신청은 페이지의 Register now 버튼으로 합니다. 행사장 주변은 주차가 어려우니 대중교통을 이용해 주세요.",
 			"url": "https://globalai.community/e/kvw3behi",
 			"tags": [
 				"AI",
 				"대구",
 				"커뮤니티"
 			],
-			"checkedAt": "2026-12-22"
+			"checkedAt": "2026-12-24"
 		},
 		{
 			"title": "제23회 투빅스 컨퍼런스",
@@ -1029,11 +1031,6 @@ export const DATA = {
 			"title": "Speed Demon II: Golden Gate Grand Prix",
 			"provider": "Hackathon Raptors",
 			"summary": "AI 에이전트를 활용해 느린 언어의 실행 속도를 높이는 48시간 온라인 해커톤입니다.",
-			"kind": "upcoming",
-			"startDate": "2027-01-30",
-			"endDate": "2027-01-31",
-			"applyBy": "2027-01-29",
-			"place": "온라인",
 			"cost": "무료",
 			"note": "만 18세 이상, 1~4명 팀. 등록 양식과 규칙은 영어입니다. 접수 마감은 2027년 1월 29일 23:59(한국 시간)입니다. 상금 표기 금액에는 보너스가 함께 들어 있으므로 규칙에서 현금 상금을 확인해야 합니다.",
 			"url": "https://speeddemon.dev/2027/kr/",
@@ -1042,10 +1039,15 @@ export const DATA = {
 				"AI 에이전트",
 				"성능"
 			],
-			"checkedAt": "2026-12-23",
+			"checkedAt": "2026-12-24",
 			"subs": [
 				"해커톤"
-			]
+			],
+			"kind": "upcoming",
+			"place": "온라인",
+			"startDate": "2027-01-30",
+			"endDate": null,
+			"applyBy": "2027-01-29"
 		},
 		{
 			"title": "제1회 키움증권 AI 트레이딩 에이전트 해커톤",
