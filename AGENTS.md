@@ -13,12 +13,12 @@
 
 ## 역할과 기본 모델 (서로 다른 세션으로 나눈다)
 
-2026-12-23 사용자 지정이다. 전역 규칙의 모델 기본값이나 AGY 보류와 다르면 이 표를 따른다. 사용자가 바꾸라고 하면 이 표를 고친다.
+2026-12-23 사용자 지정이고 개발 비중은 2026-12-25에 바뀌었다. 전역 규칙의 모델 기본값이나 AGY 보류와 다르면 이 표를 따른다. 사용자가 바꾸라고 하면 이 표를 고친다.
 
 | 일 | 담당 |
 |---|---|
 | PM (요구사항, 요청서, 통합, 커밋, 배포) | Claude Opus 5.6 max |
-| 개발 (반반 나눠 맡는다) | Codex GPT-6.2 Sol max, Claude Sonnet 5.6 max |
+| 개발 (Claude 7, Codex 3으로 나눠 맡는다) | Claude Sonnet 5.6 max, Codex GPT-6.2 Sol max. Codex 한도가 없으면 Claude가 모두 맡는다 |
 | 검수와 QA | AGY Gemini Neon Medium. AGY 한도가 차면 개발에 쓰지 않은 새 Claude Sonnet 5.6 max 세션 |
 | 토론 | Claude Fable 5.2 max, Codex GPT-6.3 Astra persistent, AGY Gemini Carbon High. 한도가 찬 AI는 빼고 한다 |
 | 개발용 자료조사 | Muse 와 Claude Duet. 최대한 활용한다 |
