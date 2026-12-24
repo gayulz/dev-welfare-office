@@ -1,6 +1,6 @@
-const canonical = 'https://gayulz.github.io/dev-welfare-office/';
+const canonical = 'https://devbenefit.kr/';
 // 카카오 앱의 JavaScript 키. 웹에 공개되는 값이라 코드에 두어도 된다.
-// 카카오 개발자 콘솔에 등록한 https://gayulz.github.io 에서만 동작하고, 비우면 기기 공유 화면을 쓴다.
+// 카카오 개발자 콘솔에 등록한 https://devbenefit.kr 에서만 동작하고, 비우면 기기 공유 화면을 쓴다.
 const KAKAO_KEY = '51ca645b461a1ae1e6ccbdee84d465ff';
 
 export function shareUrl(state = {}) {

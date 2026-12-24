@@ -1,7 +1,7 @@
 // 검색에 보여 줄 정적 페이지 표. 주소와 제목은 여기 한 곳에만 둔다.
 // 자료마다 한 쪽씩 만들지 않는다. 내용이 짧고 비슷한 쪽이 많으면 사이트 전체의 평가가 떨어진다.
 // title의 {year}는 그 페이지에 실린 일정 중 가장 많은 해로 바뀐다. 일정이 없으면 뺀다.
-export const SITE = 'https://gayulz.github.io/dev-welfare-office/';
+export const SITE = 'https://devbenefit.kr/';
 export const SITE_NAME = '개발자 혜택서랍';
 
 export const pages = [

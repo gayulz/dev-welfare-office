@@ -1,0 +1,12 @@
+[
+	{
+		"relation": ["delegate_permission/common.handle_all_urls"],
+		"target": {
+			"namespace": "android_app",
+			"package_name": "io.github.gayulz.devbenefits",
+			"sha256_cert_fingerprints": [
+				"31:F9:F1:A0:13:C9:C1:EB:B3:2E:F0:1D:C0:A4:3E:55:A1:02:EF:F8:46:AE:1E:C4:7E:E9:D4:B6:2C:58:64:B2"
+			]
+		}
+	}
+]

@@ -306,7 +306,7 @@ test('정적 바닥글은 외부 주소와 현재 위치 링크를 보존하고 
 	const input = `<footer class="bottom">
 		<a href="https://example.com/">사이트</a>
 		<a href='mailto:contact@example.com'>문의</a>
-		<a href="/dev-welfare-office/about.html">소개</a>
+		<a href="/about.html">소개</a>
 		<a href="//example.com/">외부 문서</a>
 		<a href="about.html#faq">질문</a>
 		<a href="privacy.html">개인정보처리방침</a>
@@ -314,7 +314,7 @@ test('정적 바닥글은 외부 주소와 현재 위치 링크를 보존하고 
 	</footer>`;
 	const footer = staticFooter(input, '../../');
 	assert.deepEqual([...footer.matchAll(/href=(["'])(.*?)\1/g)].map(match => match[2]), [
-		'https://example.com/', 'mailto:contact@example.com', '/dev-welfare-office/about.html', '//example.com/', '../../about.html#faq', '../../privacy.html', '../../about.html', '#top'
+		'https://example.com/', 'mailto:contact@example.com', '/about.html', '//example.com/', '../../about.html#faq', '../../privacy.html', '../../about.html', '#top'
 	]);
 	assert.doesNotMatch(footer, /<button\b|홈 화면에 설치/i);
 	const actual = html(real, 'events/hackathons/').match(/<footer\b[^>]*>[\s\S]*?<\/footer>/)[0];

@@ -6,14 +6,14 @@
 	<meta name="text-scale" content="scale">
 	<title>개발자 지원금, 해커톤, 무료 강의, 자격증 일정 | 개발자 혜택서랍</title>
 	<meta name="description" content="개발자가 받을 수 있는 지원금과 국비지원, 해커톤과 컨퍼런스 일정, 무료 강의와 책, IT 자격증 시험 일정을 공식 링크와 확인일을 붙여 모았습니다. 개발자 뉴스도 날짜별로 정리합니다.">
-	<link rel="canonical" href="https://gayulz.github.io/dev-welfare-office/">
+	<link rel="canonical" href="https://devbenefit.kr/">
 	<meta property="og:type" content="website">
 	<meta property="og:site_name" content="개발자 혜택서랍">
 	<meta property="og:locale" content="ko_KR">
 	<meta property="og:title" content="개발자 혜택서랍">
 	<meta property="og:description" content="개발자가 받을 수 있는 지원금과 국비지원, 해커톤과 컨퍼런스 일정, 무료 강의와 책, IT 자격증 시험 일정을 공식 링크와 확인일을 붙여 모았습니다. 개발자 뉴스도 날짜별로 정리합니다.">
-	<meta property="og:url" content="https://gayulz.github.io/dev-welfare-office/">
-	<meta property="og:image" content="https://gayulz.github.io/dev-welfare-office/assets/share.png?v=2">
+	<meta property="og:url" content="https://devbenefit.kr/">
+	<meta property="og:image" content="https://devbenefit.kr/assets/share.png?v=2">
 	<meta property="og:image:width" content="1200">
 	<meta property="og:image:height" content="630">
 	<meta property="og:image:alt" content="개발자 혜택서랍. 지원 혜택, 무료 컨퍼런스, 무료 학습, 자격증, 개발자 뉴스라는 글과 노란 서류함 그림">
@@ -31,20 +31,20 @@
 		"@graph": [
 			{
 				"@type": "WebSite",
-				"@id": "https://gayulz.github.io/dev-welfare-office/#website",
+				"@id": "https://devbenefit.kr/#website",
 				"name": "개발자 혜택서랍",
 				"alternateName": "혜택서랍",
-				"url": "https://gayulz.github.io/dev-welfare-office/",
+				"url": "https://devbenefit.kr/",
 				"description": "개발자를 위한 지원 혜택, 무료 행사와 학습 자료, 자격증과 뉴스를 모은 자료실입니다. 개인이 운영하며 정부 기관과 관계가 없습니다.",
 				"inLanguage": "ko-KR",
-				"publisher": { "@id": "https://gayulz.github.io/dev-welfare-office/#site" }
+				"publisher": { "@id": "https://devbenefit.kr/#site" }
 			},
 			{
 				"@type": "Organization",
-				"@id": "https://gayulz.github.io/dev-welfare-office/#site",
+				"@id": "https://devbenefit.kr/#site",
 				"name": "개발자 혜택서랍",
-				"url": "https://gayulz.github.io/dev-welfare-office/",
-				"logo": "https://gayulz.github.io/dev-welfare-office/assets/icon-512.png",
+				"url": "https://devbenefit.kr/",
+				"logo": "https://devbenefit.kr/assets/icon-512.png",
 				"sameAs": ["https://github.com/gayulz/dev-welfare-office"]
 			}
 		]
@@ -139,7 +139,11 @@
 				<button type="button" id="fresh" aria-pressed="false" hidden><span>지난 방문 뒤 <strong id="fresh-count"></strong></span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg><span class="undo" aria-hidden="true">해제</span></button>
 				<div id="catalog" hidden><div class="ruling" aria-hidden="true"><span>분류</span><span>자료명과 제공처</span><span>이용 조건</span><span>비용</span><span>확인일과 링크</span></div><div id="list"></div></div>
 				<div id="news" hidden><div id="news-list"></div></div>
-				<div id="empty" class="empty" hidden><strong id="empty-message">검색어나 선택한 조건에 맞는 결과가 없습니다.</strong><button type="button" class="button" id="reset"><span>모든 조건 지우기</span></button></div>
+				<div id="empty" class="empty" hidden>
+					<strong id="empty-message">검색어나 선택한 조건에 맞는 결과가 없습니다.</strong>
+					<a id="import-saved" class="text-link" href="https://gayulz.github.io/move-saved/" hidden>예전 주소에서 저장한 관심 가져오기</a>
+					<button type="button" class="button" id="reset"><span>모든 조건 지우기</span></button>
+				</div>
 			</div></div>
 		</main>
 		<nav class="drawers" aria-labelledby="drawers-title">

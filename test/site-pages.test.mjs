@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
+import { readFile, readdir } from 'node:fs/promises';
 import { pages, newsPage, supportPage, SITE } from '../scripts/page-list.mjs';
 
 const read = path => readFile(new URL('../' + path, import.meta.url), 'utf8');
@@ -41,13 +41,32 @@ test('첫 화면의 분류 링크는 모든 정적 페이지와 뉴스를 가리
 	for (const { path } of [...pages, newsPage, supportPage]) assert.ok(drawers.includes(`href="${path}"`), path);
 });
 
-test('404의 사이트 안 주소는 모두 저장소 경로로 시작한다', async () => {
+test('404의 사이트 안 주소는 모두 도메인 루트에서 시작한다', async () => {
 	const html = await read('404.html');
 	const base = new URL(SITE).pathname;
 	assert.match(html, /<meta name="robots" content="noindex">/);
 	const links = [...html.matchAll(/(?:href|src)="([^"]+)"/g)].map(([, url]) => url);
 	for (const url of links) assert.ok(url.startsWith(base), url);
 	for (const path of ['', 'benefits/', 'events/', 'learning/', 'certificates/', newsPage.path]) assert.ok(links.includes(base + path), path);
+});
+
+test('배포 파일은 새 주소를 쓰고 검색 및 앱 연결 파일을 함께 배포한다', async () => {
+	const files = ['robots.txt'];
+	for (const [dir, suffix] of [['', '.html'], ['assets/', '.js'], ['scripts/', '.mjs']]) {
+		const names = await readdir(new URL('../' + dir, import.meta.url));
+		files.push(...names.filter(name => name.endsWith(suffix)).map(name => dir + name));
+	}
+	const old = /gayulz\.github\.io\/dev-welfare-office|["'`]\/dev-welfare-office\//;
+	for (const file of files) assert.ok(!old.test(await read(file)), file + '에 옛 주소가 남았습니다.');
+	assert.equal(SITE, 'https://devbenefit.kr/');
+	assert.equal(await read('robots.txt'), 'User-agent: *\nAllow: /\n\nSitemap: https://devbenefit.kr/sitemap.xml\n');
+	const [statement] = JSON.parse(await read('.well-known/assetlinks.json'));
+	assert.equal(statement.target.package_name, 'io.github.gayulz.devbenefits');
+
+	const workflow = await read('.github/workflows/pages.yml');
+	assert.match(workflow, /^\s*cp .* robots\.txt _site\/$/m);
+	assert.match(workflow, /^\s*cp \.well-known\/assetlinks\.json _site\/\.well-known\/$/m);
+	assert.match(workflow, /uses: actions\/upload-pages-artifact@v5\s+with:\s+path: _site\s+include-hidden-files: 'true'/);
 });
 
 // 조건이 서로 다르면 카드인데 상세를 열 수 없는 화면이 생긴다.

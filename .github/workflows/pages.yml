@@ -24,13 +24,15 @@ jobs:
         run: node --test
       - name: 공개 파일 준비
         run: |
-          mkdir -p _site
+          mkdir -p _site/.well-known
           cp index.html privacy.html manifest.webmanifest sw.js _site/
           cp -R assets data _site/
-          cp about.html 404.html google81183a82ad382e90.html BingSiteAuth.xml "${INDEXNOW_KEY}.txt" _site/
+          cp about.html 404.html google81183a82ad382e90.html BingSiteAuth.xml navere21dab5b3a779f96aa70810abef6c505.html "${INDEXNOW_KEY}.txt" robots.txt _site/
+          cp .well-known/assetlinks.json _site/.well-known/
           node scripts/build-pages.mjs _site
           find _site -type f -name '*.html' -exec sed -i "s/site-version/$GITHUB_SHA/g" {} +
           sed -i "s/site-version/$GITHUB_SHA/g" _site/assets/*.js _site/sw.js
+          test "$(find _site -name '.*')" = _site/.well-known
       - name: 바뀐 검색 주소 확인
         id: indexnow
         continue-on-error: true
@@ -53,6 +55,7 @@ jobs:
       - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
+          include-hidden-files: 'true'
   deploy:
     needs: build
     runs-on: ubuntu-latest

@@ -142,6 +142,7 @@ function updateCounts() {
 	get('fresh').setAttribute('aria-pressed', String(!!state.fresh));
 	get('fresh-count').textContent = `새 자료 ${freshCount}건`;
 	get('move').hidden = isNews || !state.saved || !favorites().length;
+	get('import-saved').hidden = isNews || !state.saved || savedUrls.length > 0;
 	// 관심만 보기에서 지금 목록에 남은 것이 없으면, 담은 적이 없는지 목록에서 빠졌는지 나눠 알린다.
 	get('empty-message').textContent = isNews || !state.saved || favorites().length ? '검색어나 선택한 조건에 맞는 결과가 없습니다.'
 		: savedUrls.length ? `담아 둔 자료 ${savedUrls.length}건이 지금 목록에 없습니다. 끝났거나 주소가 바뀐 자료는 목록에서 빠집니다.` : '별을 누르면 관심 자료가 여기에 모입니다.';

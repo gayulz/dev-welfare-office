@@ -6,7 +6,7 @@ test('관심 이동 링크는 해시 조각으로 짧은 값을 전송하고 중
 	const one = 'https://example.test/items/one';
 	const two = 'https://example.test/items/two';
 	const link = new URL(savedLink([one, two, one]));
-	assert.equal(link.href, 'https://gayulz.github.io/dev-welfare-office/#saved=gnm2iq,b3xntk');
+	assert.equal(link.href, 'https://devbenefit.kr/#saved=gnm2iq,b3xntk');
 	assert.equal(link.search, '');
 	assert.deepEqual(readSavedLink(link.hash, [{ url: two }, { url: one }]), { urls: [one, two], missing: 0 });
 	assert.deepEqual(readSavedLink(link.hash + ',gnm2iq,%ZZ,%ZZ,', [{ url: one }]), { urls: [one], missing: 2 });

@@ -50,6 +50,7 @@ function foldLine(line) {
 
 export function calendarFile(row, date, now) {
 	const { title, description, start, end } = eventFields(row, date);
+	// UID가 바뀌면 이미 넣은 일정이 두 번 생기므로 UID와 PRODID는 그대로 둔다.
 	const uid = `${encodeURIComponent(row.url)}#${encodeURIComponent(date.label)}${roundSuffix(row, '#', encodeURIComponent)}@gayulz.github.io`;
 	const stamp = new Date(now).toISOString().replace(/[-:]|\.\d{3}/g, '');
 	return [

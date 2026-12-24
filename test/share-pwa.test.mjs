@@ -13,7 +13,7 @@ test('자료 공유 주소는 한글과 특수문자를 보존하며 모든 자�
 	for (const row of rows) {
 		const url = new URL(shareUrl({ tab: row.group, q: row.title }));
 		assert.equal(new URL(shareUrl({ tab: row.group, q: row.title, saved: true })).searchParams.has('saved'), false);
-		assert.equal(url.origin + url.pathname, 'https://gayulz.github.io/dev-welfare-office/');
+		assert.equal(url.origin + url.pathname, 'https://devbenefit.kr/');
 		assert.ok(select(rows, parseState(url.search)).some(found => found.title === row.title), row.title);
 	}
 	const title = '한글 & C++ / 개발? #1';

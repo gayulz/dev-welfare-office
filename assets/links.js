@@ -8,7 +8,7 @@ function urlCode(url) {
 }
 
 export function savedLink(urls) {
-	return 'https://gayulz.github.io/dev-welfare-office/#saved=' + [...new Set(urls.map(urlCode))].join(',');
+	return 'https://devbenefit.kr/#saved=' + [...new Set(urls.map(urlCode))].join(',');
 }
 
 export function readSavedLink(hash, items) {

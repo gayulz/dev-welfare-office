@@ -176,6 +176,8 @@ article + article { border-top: 1px solid var(--rule); }
 
 .empty { display: grid; justify-items: center; gap: 16px; padding: 48px 16px; text-align: center; }
 .empty strong { font-size: 1.125rem; text-wrap: balance; }
+/* 축소 화면에서 누름 높이가 44px보다 작아지지 않도록 1px을 더 둔다. */
+#import-saved { min-height: 45px; }
 .sources { display: flex; flex-wrap: wrap; column-gap: 20px; }
 #news-list { padding-bottom: 28px; line-height: 1.65; }
 #news-list:empty { padding: 0; }
