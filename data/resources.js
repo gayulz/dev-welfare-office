@@ -186,7 +186,7 @@ export const DATA = {
 		{
 			"title": "GitHub Student Developer Pack",
 			"subs": [
-				"그 밖의 지원"
+				"무료 개발 도구"
 			],
 			"provider": "GitHub",
 			"summary": "인증된 학생에게 GitHub Pro, Copilot Student, 여러 개발 도구 혜택을 제공합니다.",
@@ -204,7 +204,7 @@ export const DATA = {
 		{
 			"title": "GitHub Copilot Free",
 			"subs": [
-				"그 밖의 지원"
+				"무료 개발 도구"
 			],
 			"provider": "GitHub",
 			"summary": "개인 개발자가 AI 코드 도우미를 제한된 양만큼 무료로 씁니다. 코드 자동완성은 월 2,000회입니다.",
@@ -221,7 +221,7 @@ export const DATA = {
 		{
 			"title": "JetBrains 비상업용 무료 라이선스",
 			"subs": [
-				"그 밖의 지원"
+				"무료 개발 도구"
 			],
 			"provider": "JetBrains",
 			"summary": "돈을 벌지 않는 개인 작업이라면 일부 JetBrains 개발 도구를 무료로 쓸 수 있습니다. 1년 단위입니다.",
@@ -239,7 +239,7 @@ export const DATA = {
 		{
 			"title": "JetBrains 오픈소스 개발 라이선스",
 			"subs": [
-				"그 밖의 지원"
+				"무료 개발 도구"
 			],
 			"provider": "JetBrains",
 			"summary": "오픈소스 프로젝트에 활발히 기여하는 개발자에게 개발 도구를 무료로 줍니다. 1년 단위이며 심사가 있습니다.",
@@ -257,7 +257,7 @@ export const DATA = {
 		{
 			"title": "Azure for Students",
 			"subs": [
-				"그 밖의 지원"
+				"무료 개발 도구"
 			],
 			"provider": "Microsoft",
 			"summary": "대학생에게 12개월 동안 쓸 수 있는 100달러 클라우드 크레딧을 줍니다. 신용카드가 필요 없습니다.",
@@ -275,7 +275,7 @@ export const DATA = {
 		{
 			"title": "Oracle Cloud Always Free",
 			"subs": [
-				"그 밖의 지원"
+				"무료 개발 도구"
 			],
 			"provider": "Oracle",
 			"summary": "작은 가상 서버와 저장 공간을 무료로 제공합니다. Arm 서버는 합계 2 OCPU와 메모리 12GB까지입니다.",
@@ -293,7 +293,7 @@ export const DATA = {
 		{
 			"title": "Cloudflare Workers 무료 요금제",
 			"subs": [
-				"그 밖의 지원"
+				"무료 개발 도구"
 			],
 			"provider": "Cloudflare",
 			"summary": "서버를 직접 관리하지 않고 코드를 실행하는 서비스를 무료 한도 안에서 씁니다. 요청은 하루 10만 건까지입니다.",
@@ -564,6 +564,286 @@ export const DATA = {
 			"subs": [
 				"국비 구직자"
 			]
+		},
+		{
+			"title": "Google Summer of Code 2027",
+			"provider": "Google",
+			"summary": "멘토와 함께 오픈소스 프로젝트를 개발하는 프로그램입니다. 평가를 통과하면 지원금을 받습니다.",
+			"target": "가입 시점에 만 18세 이상인 학생 또는 오픈소스 초보자이며, 거주국에서 일할 자격이 있어야 합니다.",
+			"cost": "본인 부담 안내 없음",
+			"note": "참여자 신청 마감은 2027-03-30 18:00 UTC(한국 시간 3월 31일 03:00)입니다. 참여 이력과 거주국 제한 조건이 있습니다.",
+			"url": "https://developers.google.com/open-source/gsoc/timeline",
+			"tags": [
+				"오픈소스",
+				"멘토링",
+				"지원금"
+			],
+			"checkedAt": "2026-12-24",
+			"subs": [
+				"오픈소스 참여"
+			],
+			"applyStart": "2027-03-15",
+			"applyBy": "2027-03-30"
+		},
+		{
+			"title": "오픈소스 컨트리뷰션 아카데미",
+			"provider": "Open UP",
+			"summary": "선배 개발자의 멘토링을 받으며 국내외 오픈소스 프로젝트에 기여하는 연례 프로그램입니다. 체험형은 약 6주, 참여형은 약 13주 동안 진행합니다.",
+			"target": "예비 및 초급 개발자가 대상입니다. 참여형은 오픈소스 기본 역량이 필요합니다.",
+			"cost": "본인 부담 안내 없음",
+			"note": "2026년 과정은 종료됐습니다. 다음 모집 공고를 확인해 주세요.",
+			"url": "https://www.contribution.ac/",
+			"tags": [
+				"오픈소스",
+				"멘토링",
+				"국내"
+			],
+			"checkedAt": "2026-12-24",
+			"subs": [
+				"오픈소스 참여"
+			],
+			"applyStart": null,
+			"applyBy": null
+		},
+		{
+			"title": "LFX Mentorship",
+			"provider": "The Linux Foundation",
+			"summary": "멘토의 검토를 받으며 오픈소스에 기여하는 프로그램입니다. 일부 과정은 지원금을 줍니다.",
+			"target": "만 18세 이상이며 과정 기간 동안 꾸준히 시간을 낼 수 있어야 합니다.",
+			"cost": "본인 부담 안내 없음",
+			"note": "모든 과정에 지원금이 있는 것은 아닙니다. 평생 한 과정에만 참여할 수 있습니다.",
+			"url": "https://mentorship.linuxfoundation.org/",
+			"tags": [
+				"오픈소스",
+				"멘토링",
+				"해외"
+			],
+			"checkedAt": "2026-12-24",
+			"subs": [
+				"오픈소스 참여"
+			],
+			"applyStart": null,
+			"applyBy": null
+		},
+		{
+			"title": "GitHub Codespaces 무료 사용량",
+			"provider": "GitHub",
+			"summary": "브라우저에서 쓰는 클라우드 개발 환경입니다. 개인 Free 계정은 매달 120코어 시간과 저장 공간 15GB를 쓸 수 있습니다.",
+			"target": "GitHub 개인 계정 사용자",
+			"cost": "무료",
+			"note": "120은 코어 시간이라 2코어 환경은 약 60시간을 쓸 수 있습니다. 조직 계정에는 무료 사용량이 없습니다.",
+			"url": "https://docs.github.com/en/billing/concepts/product-billing/github-codespaces",
+			"tags": [
+				"개발환경",
+				"클라우드",
+				"무료한도"
+			],
+			"checkedAt": "2026-12-24",
+			"subs": [
+				"무료 개발 도구"
+			],
+			"applyStart": null,
+			"applyBy": null
+		},
+		{
+			"title": "Supabase Free",
+			"provider": "Supabase",
+			"summary": "PostgreSQL 데이터베이스와 인증, 파일 저장을 제공하는 서비스의 무료 요금제입니다.",
+			"target": "개인 프로젝트를 만드는 개발자",
+			"cost": "무료",
+			"note": "1주 동안 사용하지 않으면 프로젝트가 일시 정지됩니다. 활성 프로젝트는 2개까지입니다.",
+			"url": "https://supabase.com/pricing",
+			"tags": [
+				"DB",
+				"백엔드",
+				"무료요금제"
+			],
+			"checkedAt": "2026-12-24",
+			"subs": [
+				"무료 개발 도구"
+			],
+			"applyStart": null,
+			"applyBy": null
+		},
+		{
+			"title": "Vercel Hobby",
+			"provider": "Vercel",
+			"summary": "프런트엔드와 서버 함수를 배포하는 무료 요금제입니다.",
+			"target": "개인 또는 비상업 용도의 프로젝트를 배포하는 개발자",
+			"cost": "무료",
+			"note": "광고나 판매가 있는 상업 서비스에는 쓸 수 없습니다. 사용 한도를 넘으면 기능이 일시 중지될 수 있습니다.",
+			"url": "https://vercel.com/docs/plans/hobby",
+			"tags": [
+				"배포",
+				"프런트엔드",
+				"무료요금제"
+			],
+			"checkedAt": "2026-12-24",
+			"subs": [
+				"무료 개발 도구"
+			],
+			"applyStart": null,
+			"applyBy": null
+		},
+		{
+			"title": "Gemini API 무료 등급",
+			"provider": "Google",
+			"summary": "일부 모델의 입력과 출력 토큰을 무료로 쓸 수 있는 AI API입니다. 한국이 제공 지역에 포함됩니다.",
+			"target": "Gemini API를 처음 쓰는 개발자와 소규모 프로젝트",
+			"cost": "무료",
+			"note": "무료 등급에 넣은 내용은 제품 개선에 쓰입니다. 비밀값과 회사 코드를 넣지 마세요. 쓸 수 있는 모델과 한도가 제한됩니다.",
+			"url": "https://ai.google.dev/gemini-api/docs/pricing",
+			"tags": [
+				"AI",
+				"API",
+				"무료한도"
+			],
+			"checkedAt": "2026-12-24",
+			"subs": [
+				"무료 개발 도구"
+			],
+			"applyStart": null,
+			"applyBy": null
+		},
+		{
+			"title": "2026년 적용 SW기술자 평균임금",
+			"provider": "한국인공지능·소프트웨어산업협회",
+			"summary": "직무별 SW기술자의 월, 일, 시간 평균임금 공표 자료입니다. 2026년 1월 1일부터 12월 31일까지 적용합니다.",
+			"target": "SW 사업의 인건비 기준을 확인하려는 개발자와 프리랜서",
+			"cost": "본인 부담 안내 없음",
+			"note": "개인 연봉이 아니라 사업 대가 산정용 인건비입니다. 기본급, 수당, 상여금, 퇴직급여충당금, 법인 부담 4대 보험이 모두 포함된 값입니다.",
+			"url": "https://www.sw.or.kr/site/sw/ex/board/View.do?cbIdx=304&bcIdx=64717",
+			"tags": [
+				"임금",
+				"프리랜서",
+				"공표자료"
+			],
+			"checkedAt": "2026-12-24",
+			"subs": [
+				"계약과 임금"
+			],
+			"applyStart": null,
+			"applyBy": null
+		},
+		{
+			"title": "SW분야 표준계약서 6종",
+			"provider": "과학기술정보통신부",
+			"summary": "SW종사자 표준근로계약서와 표준도급계약서, SW사업 표준계약서 4종을 내려받을 수 있습니다.",
+			"target": "SW 분야에서 근로계약이나 도급계약을 맺는 사람",
+			"cost": "본인 부담 안내 없음",
+			"note": "2020-12-31에 배포한 서식입니다. 계약 전에 최신 법령에 맞는지 확인하세요.",
+			"url": "https://www.msit.go.kr/bbs/view.do?sCode=user&mId=123&mPid=122&bbsSeqNo=96&nttSeqNo=3179216",
+			"tags": [
+				"계약서",
+				"프리랜서",
+				"서식"
+			],
+			"checkedAt": "2026-12-24",
+			"subs": [
+				"계약과 임금"
+			],
+			"applyStart": null,
+			"applyBy": null
+		},
+		{
+			"title": "표준 근로계약서(2025년 개정)",
+			"provider": "고용노동부",
+			"summary": "고용노동부가 2025년에 게시한 개정 표준 근로계약서와 표준 취업규칙입니다.",
+			"target": "근로계약을 맺는 근로자와 사업주",
+			"cost": "본인 부담 안내 없음",
+			"note": "",
+			"url": "https://www.moel.go.kr/policy/policydata/view.do?bbs_seq=20250300356",
+			"tags": [
+				"계약서",
+				"근로",
+				"서식"
+			],
+			"checkedAt": "2026-12-24",
+			"subs": [
+				"계약과 임금"
+			],
+			"applyStart": null,
+			"applyBy": null
+		},
+		{
+			"title": "프리랜서 지원 컨설팅",
+			"provider": "서울특별시",
+			"summary": "계약서 검토, 미수금, 저작권, 분쟁, 세무를 전문가에게 상담받을 수 있습니다. 전화, 온라인, 대면 중에서 고릅니다.",
+			"target": "서울에서 활동하는 프리랜서",
+			"cost": "무료",
+			"note": "서울 프리랜서 온에 가입한 뒤 컨설팅 메뉴에서 신청합니다.",
+			"url": "https://freelancer.seoul.go.kr/",
+			"tags": [
+				"상담",
+				"프리랜서",
+				"서울"
+			],
+			"checkedAt": "2026-12-24",
+			"subs": [
+				"계약과 임금"
+			],
+			"applyStart": null,
+			"applyBy": null
+		},
+		{
+			"title": "취업날개 서비스(면접 정장 무료 대여)",
+			"provider": "서울특별시",
+			"summary": "취업 면접에 필요한 정장과 넥타이, 벨트, 구두를 연 10회까지 빌려줍니다.",
+			"target": "서울에 사는 고교 졸업예정자부터 39세 이하 청년",
+			"cost": "무료",
+			"note": "서울일자리포털에서 예약합니다.",
+			"url": "https://news.seoul.go.kr/economy/jobplan/freesuits",
+			"tags": [
+				"면접",
+				"정장대여",
+				"서울"
+			],
+			"checkedAt": "2026-12-24",
+			"subs": [
+				"그 밖의 지원"
+			],
+			"applyStart": null,
+			"applyBy": null
+		},
+		{
+			"title": "드림옷장(면접 정장 무료 대여)",
+			"provider": "부산광역시",
+			"summary": "입사 면접용 정장과 구두 등을 3박 4일 동안 빌려줍니다.",
+			"target": "부산에 거주(거소)하는 만 15세 이상 39세 이하 청년 구직자",
+			"cost": "무료",
+			"note": "면접 증빙 자료가 필요하며 모의 면접과 대학원 면접은 지원하지 않습니다. 택배 반납은 배송비를 본인이 냅니다.",
+			"url": "https://young.busan.go.kr/index.nm?menuCd=32",
+			"tags": [
+				"면접",
+				"정장대여",
+				"부산"
+			],
+			"checkedAt": "2026-12-24",
+			"subs": [
+				"그 밖의 지원"
+			],
+			"applyStart": null,
+			"applyBy": null
+		},
+		{
+			"title": "청년드림옷장(면접 정장 무료 대여)",
+			"provider": "파주시",
+			"summary": "면접용 정장과 구두를 4박 5일 동안 빌려줍니다. 1인당 연 4회까지 이용할 수 있습니다.",
+			"target": "파주시에 주민등록을 둔 만 18세 이상 39세 이하 청년",
+			"cost": "무료",
+			"note": "2026년 1월부터 예산이 소진될 때까지 운영합니다. 잡아바 어플라이에서 신청합니다.",
+			"url": "https://www.paju.go.kr/www/www_02/www_02_01/www_02_01_10/www_02_01_10_03.jsp",
+			"tags": [
+				"면접",
+				"정장대여",
+				"경기"
+			],
+			"checkedAt": "2026-12-24",
+			"subs": [
+				"그 밖의 지원"
+			],
+			"applyStart": null,
+			"applyBy": null
 		}
 	],
 	"events": [

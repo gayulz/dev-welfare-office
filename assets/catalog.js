@@ -2,7 +2,7 @@ export const names = { benefits: '복지 지원', events: '행사와 대회', le
 const groups = Object.keys(names);
 // 작은 분류 표는 여기 한 곳에만 둔다.
 const subNames = {
-	benefits: ['국비 재직자', '국비 구직자', '그 밖의 지원'],
+	benefits: ['국비 재직자', '국비 구직자', '무료 개발 도구', '오픈소스 참여', '계약과 임금', '그 밖의 지원'],
 	events: ['컨퍼런스', '해커톤', '공모전'],
 	learning: ['대학 강의', '학습 사이트', '체험형 학습', 'PDF와 전자책'],
 	certificates: ['국가기술', '국가공인', '민간', '해외']

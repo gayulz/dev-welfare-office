@@ -129,7 +129,7 @@ test('뉴스 검색은 선택 필드와 글 정보를 함께 찾되 해당 소�
 
 // 작은 분류 표는 화면 코드에서 가져오지 않고 따로 적어 대조한다.
 const subTable = {
-	benefits: ['국비 재직자', '국비 구직자', '그 밖의 지원'],
+	benefits: ['국비 재직자', '국비 구직자', '무료 개발 도구', '오픈소스 참여', '계약과 임금', '그 밖의 지원'],
 	events: ['컨퍼런스', '해커톤', '공모전'],
 	learning: ['대학 강의', '학습 사이트', '체험형 학습', 'PDF와 전자책'],
 	certificates: ['국가기술', '국가공인', '민간', '해외']
@@ -161,16 +161,16 @@ test('탭에 없는 sub는 버린다', () => {
 test('작은 분류를 골라도 탭 숫자는 그대로이고 한 자료는 두 작은 분류에 다 나온다', () => {
 	const counted = countRows(subRows, { tab: 'benefits', sub: '국비 재직자', q: '' });
 	assert.deepEqual(counted.tabs, { all: 5, benefits: 2, events: 2, learning: 1, certificates: 0 });
-	assert.deepEqual(counted.subs.map(sub => sub.count), [1, 1, 1]);
+	assert.deepEqual(counted.subs.map(sub => sub.count), [1, 1, 0, 0, 0, 1]);
 	assert.deepEqual(counted, countRows(subRows, { tab: 'benefits', q: '' }));
 	for (const sub of ['국비 재직자', '국비 구직자']) assert.deepEqual(select(subRows, { tab: 'benefits', sub, q: '' }).map(row => row.title), ['카드']);
 });
 
 test('작은 분류 숫자는 검색어, 무료만, 관심만을 따른다', () => {
 	const counts = state => countRows(subRows, { tab: 'benefits', sub: '국비 재직자', q: '', ...state }).subs.map(sub => sub.count);
-	assert.deepEqual(counts({ q: '상담' }), [0, 0, 1]);
-	assert.deepEqual(counts({ free: true }), [0, 0, 1]);
-	assert.deepEqual(counts({ saved: true, savedUrls: ['a'] }), [1, 1, 0]);
+	assert.deepEqual(counts({ q: '상담' }), [0, 0, 0, 0, 0, 1]);
+	assert.deepEqual(counts({ free: true }), [0, 0, 0, 0, 0, 1]);
+	assert.deepEqual(counts({ saved: true, savedUrls: ['a'] }), [1, 1, 0, 0, 0, 0]);
 });
 
 test('행사는 첫 작은 분류를 분류로 보이고 작은 분류 이름으로 찾는다', () => {

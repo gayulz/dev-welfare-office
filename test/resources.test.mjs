@@ -6,7 +6,7 @@ import { validDate, safeUrl, validNews } from '../assets/catalog.js';
 
 // 작은 분류 표는 화면 코드에서 가져오지 않고 따로 적어 대조한다.
 const subTable = {
-	benefits: ['국비 재직자', '국비 구직자', '그 밖의 지원'],
+	benefits: ['국비 재직자', '국비 구직자', '무료 개발 도구', '오픈소스 참여', '계약과 임금', '그 밖의 지원'],
 	events: ['컨퍼런스', '해커톤', '공모전'],
 	learning: ['대학 강의', '학습 사이트', '체험형 학습', 'PDF와 전자책'],
 	certificates: ['국가기술', '국가공인', '민간', '해외']

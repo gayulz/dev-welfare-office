@@ -24,6 +24,24 @@ export const pages = [
 		about: '취업을 준비하는 사람이 들을 수 있는 국비지원 개발 과정과 부트캠프를 지원 대상, 비용, 모집 기간과 함께 정리했습니다.'
 	},
 	{
+		path: 'benefits/dev-tools/', tab: 'benefits', sub: '무료 개발 도구', name: '무료 개발 도구',
+		heading: '개발자가 무료로 쓸 수 있는 개발 도구',
+		title: '무료 개발 도구 모음과 사용 조건',
+		about: '개발 환경, IDE, 클라우드 서비스, AI 도구의 무료 이용 조건과 사용 한도를 정리했습니다.'
+	},
+	{
+		path: 'benefits/open-source/', tab: 'benefits', sub: '오픈소스 참여', name: '오픈소스 참여',
+		heading: '멘토와 함께하는 오픈소스 참여 프로그램',
+		title: '오픈소스 멘토링 프로그램과 참여 조건',
+		about: '멘토의 도움을 받아 오픈소스에 기여하는 프로그램을 모았습니다. 참여 자격과 확인된 모집 일정을 정리했습니다.'
+	},
+	{
+		path: 'benefits/contracts/', tab: 'benefits', sub: '계약과 임금', name: '계약과 임금',
+		heading: '개발자를 위한 계약서와 임금 자료',
+		title: 'SW 표준계약서, 기술자 평균임금, 프리랜서 상담',
+		about: 'SW 표준계약서와 표준 근로계약서를 찾아볼 수 있습니다. SW 사업의 인건비 산정에 쓰는 평균임금 자료와 서울시 프리랜서 상담도 담았습니다.'
+	},
+	{
 		path: 'events/', tab: 'events', name: '행사와 대회',
 		heading: '개발자 행사와 대회 일정',
 		title: '{year} 개발자 행사 일정: 컨퍼런스, 해커톤, 공모전',
