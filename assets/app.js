@@ -1,5 +1,5 @@
 import { DATA } from '../data/resources.js?v=site-version';
-import { prepare, todayKorea, select, countRows, parseState, stateUrl, readSaved, toggleSaved, mergeSaved, freshUrls } from './catalog.js?v=site-version';
+import { prepare, todayKorea, select, countRows, parseState, stateUrl, readSaved, toggleSaved, mergeSaved, freshUrls, subLabels } from './catalog.js?v=site-version';
 import { share, openSheet, inApp } from './share.js?v=site-version';
 import { calendarDates, googleCalendarUrl, calendarFile } from './calendar.js?v=site-version';
 import { savedLink, readSavedLink } from './links.js?v=site-version';
@@ -38,7 +38,8 @@ let removed = [];
 const saveFailed = '관심 목록을 저장하지 못했습니다. 브라우저 저장 설정을 확인해 주세요.';
 const cardOf = url => [...get('list').children].find(card => card.dataset.url === url);
 const buttons = document.querySelectorAll('[data-group]');
-const media = matchMedia('(max-width: 959px)');
+// 카드를 쓰는 조건이다. style.css, features.css와 글자까지 같아야 한다.
+const media = matchMedia('(max-width: 959px), (max-width: 59.99em)');
 // 지금 목록을 그린 폭과, 화면 위쪽에서 읽던 자료의 주소.
 let narrow, reading;
 let state = parseState(location.search);
@@ -102,7 +103,7 @@ function updateSubs(subs, total) {
 			const button = element('button');
 			button.type = 'button';
 			button.dataset.sub = name;
-			button.append(element('span', '', name || '전체'), ' ', element('span', 'number'));
+			button.append(element('span', '', subLabels[name] || name || '전체'), ' ', element('span', 'number'));
 			button.addEventListener('click', () => {
 				if ((state.sub || '') === name) return;
 				if (name) state.sub = name;
@@ -265,7 +266,7 @@ window.addEventListener('popstate', () => {
 	state = parseState(location.search);
 	render();
 });
-// 폭이 959와 960을 넘나들면 카드를 새로 만든다. 읽던 자료는 화면 위쪽 한 점만 보고 기억해 둔다.
+// 카드와 표가 바뀌면 목록을 새로 만든다. 읽던 자료는 화면 위쪽 한 점만 보고 기억해 둔다.
 function markReading() {
 	// 폭이 넘어간 뒤의 배치와 창이 떠 있는 화면은 보지 않는다. 목록 맨 위에 있으면 비운다.
 	if (media.matches !== narrow || document.querySelector('dialog[open]')) return;
@@ -273,8 +274,8 @@ function markReading() {
 	reading = card ? card.dataset.url : null;
 }
 for (const type of ['scroll', 'resize']) window.addEventListener(type, markReading, { passive: true });
-media.addEventListener('change', () => {
-	if (state.tab === 'news') return;
+function relayout() {
+	if (state.tab === 'news' || media.matches === narrow) return;
 	const from = document.activeElement?.closest('#list > article');
 	const kind = from && ['.star', '.toggle', '.source', '.share-record', '.calendar', '.report'].find(name => document.activeElement.matches(name));
 	render();
@@ -283,8 +284,14 @@ media.addEventListener('change', () => {
 	// 같은 단추가 없거나 접혀 있으면 '상세 보기', 넓은 화면이라 그것도 없으면 별로 간다.
 	const card = cardOf(from.dataset.url);
 	[kind, '.toggle', '.star'].map(name => card?.querySelector(name)).find(node => node?.getClientRects().length)?.focus({ preventScroll: true });
-});
+}
+media.addEventListener('change', relayout);
 render();
+// 열어 둔 채 기본 글자 크기를 바꾸면 CSS만 넘어가고 change는 오지 않아 상세를 못 열 수 있다. 1rem 크기를 함께 지켜본다.
+const rem = element('span');
+rem.style.cssText = 'position:fixed;width:1rem;visibility:hidden';
+document.body.append(rem);
+new ResizeObserver(relayout).observe(rem);
 get('loading').hidden = true;
 transfer.receive();
 loadNews();

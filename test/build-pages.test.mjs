@@ -213,8 +213,9 @@ test('지나간 행사는 빼고 직접 답과 회차는 기준일에 맞게 적
 	assert.doesNotMatch(events, /지난 행사|접수 끝난 대회/);
 	assert.match(events, /2027 개발자 행사 일정/);
 	assert.match(events, /2026년 12월 24일 기준으로 행사와 대회 3건을 안내합니다/);
-	assert.match(events, /신청 마감이 가장 가까운 것은 2026년 12월 24일에 접수를 마치는 오늘 마감 대회/);
+	assert.match(events, /접수 마감이 가장 가까운 것은 2026년 12월 24일에 접수를 마치는 오늘 마감 대회/);
 	assert.match(html(synthetic, 'events/conferences/'), /<dt>일정<\/dt><dd>정기 행사<\/dd>/);
+	assert.match(html(synthetic, 'events/conferences/'), /<dt>접수 마감<\/dt>/);
 	const certificates = html(synthetic, 'certificates/national/');
 	assert.match(certificates, /접수 일정이 발표된 시험 가운데 지금 접수 중인 것은 1건입니다/);
 	assert.match(certificates, /2027년 1월 2일에 접수를 시작하는 회차 시험 다음 회차/);

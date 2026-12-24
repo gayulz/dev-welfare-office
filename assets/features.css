@@ -4,7 +4,7 @@
 .checks { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; }
 .tools:has(.checks:not([hidden])) { gap: 8px 16px; }
 .tools:has(.checks:not([hidden])) .search { flex: 1 1 15rem; }
-@media (max-width: 959px) {
+@media (max-width: 959px), (max-width: 59.99em) {
 	.tools:has(.checks:not([hidden])) { gap: 4px 12px; padding-block: 12px 4px; }
 	.checks { gap: 4px 12px; }
 }
@@ -42,7 +42,7 @@
 .pill.new { background: var(--accent); color: white; border-color: var(--accent); }
 #due-info { display: flex; flex-wrap: wrap; gap: 4px 12px; padding: 10px 0; color: var(--muted); font-size: .875rem; }
 #due-info strong { color: var(--ink); }
-@media (min-width: 960px) {
+@media (min-width: 960px) and (min-width: 60em) {
 	.schedule.has-date, .capsules { margin-block: 4px; }
 }
 
@@ -55,7 +55,7 @@
 #fresh[aria-pressed="false"] .undo, #fresh[aria-pressed="true"] svg { display: none; }
 #fresh[aria-pressed="true"] { border-bottom: 2px solid var(--accent); }
 @media (hover: hover) { #fresh:hover span:first-child { text-decoration: underline; text-underline-offset: 4px; } }
-@media (min-width: 960px) {
+@media (min-width: 960px) and (min-width: 60em) {
 	#fresh { margin-bottom: 12px; border-top: 1px solid var(--rule); }
 }
 
@@ -74,11 +74,13 @@
 .reference .actions { grid-auto-columns: minmax(0, 1fr); }
 .reference .button { padding-inline: 6px; gap: 4px; }
 .report { justify-self: end; font-size: .875rem; }
-@media (min-width: 960px) {
+.calendar svg { stroke-linecap: butt; }
+@media (min-width: 960px) and (min-width: 60em) {
 	.reference .button { padding-inline: 4px; }
+	.reference .calendar { padding-inline: 2px; font-size: .875rem; white-space: nowrap; }
 	.report { justify-self: center; }
 }
-@media (max-width: 959px) {
+@media (max-width: 959px), (max-width: 59.99em) {
 	#study-selects select { font-size: 1rem; }
 	.reference { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
 	.reference .actions { grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: row; width: 100%; }
@@ -99,7 +101,7 @@
 #dates legend { padding: 0 0 6px; font-size: var(--small); font-weight: 750; }
 #dates label { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-height: 44px; padding: 8px 10px; border: 1px solid var(--line); border-radius: var(--radius); cursor: pointer; }
 #dates input { flex: none; width: 18px; height: 18px; min-height: 0; padding: 0; appearance: auto; accent-color: var(--accent); }
-#dates label:has(:checked) { border-color: var(--accent); background: #e5f5e8; font-weight: 750; }
+#dates label:has(:checked) { border-color: var(--ink); background: var(--tab); font-weight: 750; }
 #dates time { margin-left: auto; text-align: right; }
 #reminder { color: var(--accent); font-size: var(--small); font-weight: 700; }
 #calendar-options { display: grid; gap: 8px; }
@@ -114,3 +116,23 @@
 /* 주소 자리에 안내 문장을 적을 때는 낱말 가운데에서 자르지 않는다. */
 #share-address.prose { word-break: keep-all; user-select: text; }
 #share-hint { text-wrap: pretty; }
+
+/* 가로로 돌린 휴대폰: 책상 그림을 빼고 머리글, 탭, 도구 줄을 좁혀 첫 자료를 당긴다. 위 규칙을 덮어야 해서 파일 끝에 둔다. */
+@media (orientation: landscape) and (max-height: 480px) and (min-width: 560px) and (max-width: 959px) {
+	header { grid-template-columns: minmax(0, 1fr) 52px; grid-template-rows: auto; padding-block-end: var(--gap); }
+	header .desk { display: none; }
+	header .intro { grid-row: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; padding-block: 4px; }
+	header h1 { font-size: 1.625rem; }
+	header h1 a { margin-block: 0; }
+	header p { flex: 1 1 24rem; margin-top: 0; font-size: var(--small); line-height: 1.4; }
+	.tabs button { min-height: calc(44px + var(--bottom)); padding-block: 4px calc(4px + var(--bottom)); }
+	.tools:has(.checks:not([hidden])), .tabs:has(.news-tab[aria-pressed="true"]) + .folder .tools { padding-block: 6px; row-gap: 4px; }
+	#study-selects { padding-bottom: 0; }
+	.subs { padding-block: var(--gap); }
+	@container (min-width: 42rem) and (max-width: 44rem) {
+		.tools .checks { order: 0; width: auto; column-gap: var(--gap); }
+		.checks .check { gap: 4px; font-size: .875rem; }
+		.search svg { left: 12px; }
+		.search input { padding-inline: 40px 6px; }
+	}
+}

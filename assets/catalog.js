@@ -7,6 +7,8 @@ const subNames = {
 	learning: ['대학 강의', '학습 사이트', '체험형 학습', 'PDF와 전자책'],
 	certificates: ['국가기술', '국가공인', '민간', '해외']
 };
+// 작은 분류 단추에 보이는 글자만 바꾼다. 값, 주소의 sub, 자료의 이름은 위 표 그대로다.
+export const subLabels = { '국비 재직자': '재직자 국비', '국비 구직자': '구직자 국비' };
 const labels = { benefits: '지원 대상', events: '일정과 장소', learning: '학습 정보', certificates: '이용 조건' };
 const languages = ['한국어', '영어'];
 const levels = ['입문', '중급', '고급'];
@@ -14,7 +16,7 @@ export const todayKorea = () => new Intl.DateTimeFormat('sv-SE', { timeZone: 'As
 export const validDate = value => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value) && !Number.isNaN(Date.parse(value)) && new Date(value).toISOString().slice(0, 10) === value;
 const dateText = value => value ? value.replaceAll('-', '.') : '';
 const daysUntil = (date, today) => (Date.parse(date) - Date.parse(today)) / 86400000;
-const eventDeadline = (applyBy, today) => applyBy && (applyBy < today ? '신청 마감 지남' : applyBy === today ? '오늘 접수 마감' : '신청 마감 ' + dateText(applyBy));
+const eventDeadline = (applyBy, today) => applyBy && (applyBy < today ? '접수 마감 지남' : applyBy === today ? '오늘 접수 마감' : '접수 마감 ' + dateText(applyBy));
 // 이용 조건을 잇는다. 마지막이 아닌 값의 마침표는 뗀다.
 const joinTerms = values => values.filter(Boolean).map((value, index, list) => index < list.length - 1 ? value.replace(/\.$/, '') : value).join('\u00a0/ ');
 
@@ -64,15 +66,19 @@ export function prepare(data, today = todayKorea()) {
 		// 대표 회차 말고도 남은 접수 일정이 있으면 알린다. 이 안내 문장은 검색어에 넣지 않는다.
 		const others = group === 'certificates' && rounds.length > 1 ? `다른 접수 일정 ${rounds.length - 1}건은 공식 링크에서 확인하세요` : '';
 		const noTerms = '공식 페이지에서 확인';
-		const condition = joinTerms({ benefits: [item.target], events: byDeadline ? [deadline, held, item.place] : [schedule, item.place, deadline], learning: [item.field, item.language, item.level], certificates: [item.kind, item.target, item.validity] }[group]) || noTerms;
+		// 난이도 '초급'은 여기서 '입문'으로 바꿔 조건, 거르기, 정적 페이지가 같은 값을 쓴다. 원자료는 자동 수집이 써서 그대로 둔다.
+		const level = typeof item.level === 'string' ? item.level.replaceAll('초급', '입문') : item.level;
+		const condition = joinTerms({ benefits: [item.target], events: byDeadline ? [deadline, held, item.place] : [schedule, item.place, deadline], learning: [item.field, item.language, level], certificates: [item.kind, item.target, item.validity] }[group]) || noTerms;
 		const conditionMobile = group === 'events' ? (byDeadline ? [held, item.place] : [item.place, deadline]).filter(Boolean).join('\u00a0/ ') : condition;
 		// 날짜 줄에 마감을 쓰는 행사는 카드 조건에서 마감을 빼고, 날짜 줄에서 밀려난 행사 날짜를 적는다.
 		const dated = group === 'events' && !!applyEnd;
 		const cardCondition = dated ? joinTerms([byDeadline ? held : schedule, item.place]) || noTerms : condition;
 		const cardConditionMobile = dated ? joinTerms([byDeadline ? held : period ? '행사 ' + period : schedule, item.place]) : conditionMobile;
-		const keywords = [names[group], ...Object.entries(item).filter(([key, value]) => key !== 'url' && typeof value === 'string').map(([, value]) => value), ...(item.tags || []), ...(item.subs || []), condition, schedule, examDates].join(' ').replaceAll('\u00a0', ' ').normalize().toLowerCase();
+		// 이름을 바꾼 것은 옛 이름으로도 찾는다. 작은 분류는 낱말을 따로 맞춰서 순서를 바꿔도 찾힌다.
+		const oldNames = [group === 'events' && item.applyBy && '신청 마감', typeof level === 'string' && level.includes('입문') && '초급'].filter(Boolean);
+		const keywords = [names[group], ...Object.entries(item).filter(([key, value]) => key !== 'url' && typeof value === 'string').map(([, value]) => value), ...(item.tags || []), ...(item.subs || []), condition, schedule, examDates, ...oldNames].join(' ').replaceAll('\u00a0', ' ').normalize().toLowerCase();
 		return {
-			...item, subs: item.subs || [], order, group, category: (group === 'events' && item.subs?.[0]) || names[group], label: labels[group],
+			...item, level, subs: item.subs || [], order, group, category: (group === 'events' && item.subs?.[0]) || names[group], label: labels[group],
 			condition, conditionMobile, cardCondition, cardConditionMobile, schedule, exam: [examDates, others].filter(Boolean).join(', '), checked: dateText(item.checkedAt), free: item.cost === '무료', keywords,
 			roundName: round?.name || '', roundStart: round?.applyStart || '', roundOpen: !!round?.applyStart && round.applyStart <= today,
 			applyStart, applyEnd, daysLeft, phase, examDate: round?.examDate || '', examEnd: round?.examEnd || ''
@@ -149,7 +155,7 @@ function matchesLearning(row, { tab, lang, level }) {
 	if (lang && language !== '과정마다 다름' && !language.includes(lang)) return false;
 	if (!level || row.level === '모두') return true;
 	if (typeof row.level !== 'string') return false;
-	const range = row.level.trim().replaceAll('초급', '입문').split(/\s*부터\s*/).map(value => levels.indexOf(value));
+	const range = row.level.trim().split(/\s*부터\s*/).map(value => levels.indexOf(value));
 	const [first, last = first] = range;
 	const rank = levels.indexOf(level);
 	return range.length <= 2 && first >= 0 && first <= rank && rank <= last;

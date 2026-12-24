@@ -49,3 +49,20 @@ test('404의 사이트 안 주소는 모두 저장소 경로로 시작한다', a
 	for (const url of links) assert.ok(url.startsWith(base), url);
 	for (const path of ['', 'benefits/', 'events/', 'learning/', 'certificates/', newsPage.path]) assert.ok(links.includes(base + path), path);
 });
+
+// 조건이 서로 다르면 카드인데 상세를 열 수 없는 화면이 생긴다.
+test('카드와 표를 가르는 조건은 CSS와 app.js에서 글자까지 같다', async () => {
+	const card = '(max-width: 959px), (max-width: 59.99em)';
+	const table = '(min-width: 960px) and (min-width: 60em)';
+	const script = await read('assets/app.js');
+	assert.equal(script.match(/const media = matchMedia\('([^']*)'\)/)?.[1], card);
+	assert.doesNotMatch(script.replaceAll(card, ''), /9\d\dpx/);
+	// 글자 크기만 바꾸면 change가 오지 않아서 1rem 크기를 지켜보는 장치가 함께 있어야 한다.
+	assert.match(script, /new ResizeObserver\(relayout\)\.observe\(/);
+	for (const file of ['assets/style.css', 'assets/features.css']) {
+		const queries = [...(await read(file)).matchAll(/@media\s+([^{]+?)\s*\{/g)].map(([, query]) => query)
+			// 900px대나 em을 쓰는 폭 조건만 본다. 방향과 높이를 보는 조건, 뉴스의 960px 이하는 카드와 표를 가르지 않는다.
+			.filter(query => /9\d\dpx|\dr?em\b/.test(query) && !/orientation|height/.test(query) && query !== '(max-width: 960px)');
+		assert.deepEqual([...new Set(queries)].sort(), [card, table].sort(), file);
+	}
+});

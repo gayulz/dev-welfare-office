@@ -78,7 +78,7 @@ function answer(page, today) {
 	const count = `${date} 기준으로 ${label} ${rows.length}건을 안내합니다.`;
 	if (tab === 'events') {
 		const closest = rows.filter(row => validDate(row.applyBy) && row.applyBy >= today).sort((a, b) => a.applyBy.localeCompare(b.applyBy))[0];
-		return closest ? [count, `신청 마감이 가장 가까운 것은 ${dateText(closest.applyBy)}에 접수를 마치는 ${closest.title}입니다.`] : [count];
+		return closest ? [count, `접수 마감이 가장 가까운 것은 ${dateText(closest.applyBy)}에 접수를 마치는 ${closest.title}입니다.`] : [count];
 	}
 	if (tab === 'benefits') {
 		const open = rows.filter(row => row.schedule.startsWith('모집 중') || row.schedule === '오늘 모집 마감').length;
@@ -112,7 +112,7 @@ function resourceFacts(row, rounds) {
 		}
 		case 'events': {
 			const schedule = row.startDate || row.endDate ? dateRange(row.startDate, row.endDate) : escape(row.applyBy && row.schedule.includes('마감') ? '일정 미발표' : row.schedule);
-			return facts([['신청 마감', row.applyBy && time(row.applyBy)], ['일정', schedule], ['장소', escape(row.place)], ['비용', cost]]);
+			return facts([['접수 마감', row.applyBy && time(row.applyBy)], ['일정', schedule], ['장소', escape(row.place)], ['비용', cost]]);
 		}
 		case 'learning':
 			return facts([['분야', escape(row.field)], ['언어', escape(row.language)], ['난이도', escape(row.level)], ['비용', cost]]);

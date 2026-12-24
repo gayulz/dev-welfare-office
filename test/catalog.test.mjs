@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { prepare, datePill, select, countRows, parseState, stateUrl, selectNews, selectNewsItems, openNewsDate, readSaved, toggleSaved, mergeSaved, freshUrls, costParts, costView } from '../assets/catalog.js';
+import { prepare, datePill, select, countRows, parseState, stateUrl, selectNews, selectNewsItems, openNewsDate, readSaved, toggleSaved, mergeSaved, freshUrls, costParts, costView, subLabels } from '../assets/catalog.js';
 
 const data = {
 	benefits: [{ title: '지원 제도', provider: '기관', cost: '무료', tags: ['개발'] }],
@@ -17,7 +17,7 @@ const rows = prepare(data, '2026-12-22');
 test('지난 행사를 숨기고 마감 지난 오늘 행사는 유지한다', () => {
 	assert.equal(rows.some(row => row.title === '지난 행사'), false);
 	const row = rows.find(row => row.title === '오늘 행사');
-	assert.match(row.condition, /신청 마감 지남/);
+	assert.match(row.condition, /접수 마감 지남/);
 	assert.deepEqual([row.applyStart, row.applyEnd, row.daysLeft, row.phase], ['', '', null, '']);
 });
 test('컨퍼런스는 날짜, 정기 행사, 모음 순서다', () => {
@@ -87,7 +87,7 @@ test('자격증 회차 이름과 시험 기간을 선택한 접수 일정과 함
 test('행사 모바일 조건에는 접힌 화면에 보이는 날짜를 반복하지 않는다', () => {
 	const [row] = prepare({ events: [{ startDate: '2027-01-01', place: '서울', applyBy: '2026-12-31' }] }, '2026-12-22');
 	assert.match(row.condition, /2027\.01\.01/);
-	assert.equal(row.conditionMobile, '서울\u00a0/ 신청 마감 2026.12.31');
+	assert.equal(row.conditionMobile, '서울\u00a0/ 접수 마감 2026.12.31');
 });
 
 test('뉴스 날짜가 목록에 없으면 최신 글을 선택한다', () => {
@@ -199,7 +199,7 @@ test('접수 마감 당일은 모두 보이고 다음 날에는 해커톤과 공
 		if (contest) assert.doesNotMatch(row.conditionMobile, /접수 마감/);
 	}
 	assert.deepEqual(rows('2027-01-05').map(row => row.title), ['컨퍼런스']);
-	assert.match(rows('2027-01-05')[0].condition, /신청 마감 지남/);
+	assert.match(rows('2027-01-05')[0].condition, /접수 마감 지남/);
 	// 접수 마감이 없으면 끝난 날로 숨긴다
 	const open = [{ subs: ['해커톤'], startDate: '2027-01-09', applyBy: null }];
 	assert.equal(prepare({ events: open }, '2027-01-09').length, 1);
@@ -243,14 +243,14 @@ test('접수 마감이 있는 대회는 일정에 마감을 쓰고 진행 기간
 		return [row.schedule, row.condition, row.conditionMobile];
 	};
 	const hackathon = { subs: ['해커톤'], applyBy: '2027-01-04' };
-	assert.deepEqual(view({ ...hackathon, startDate: '2026-12-02', endDate: '2027-01-29' }), ['신청 마감 2027.01.04', '신청 마감 2027.01.04\u00a0/ 진행 2026.12.02\u00a0~ 2027.01.29\u00a0/ 온라인', '진행 2026.12.02\u00a0~ 2027.01.29\u00a0/ 온라인']);
-	assert.deepEqual(view(hackathon), ['신청 마감 2027.01.04', '신청 마감 2027.01.04\u00a0/ 온라인', '온라인']);
+	assert.deepEqual(view({ ...hackathon, startDate: '2026-12-02', endDate: '2027-01-29' }), ['접수 마감 2027.01.04', '접수 마감 2027.01.04\u00a0/ 진행 2026.12.02\u00a0~ 2027.01.29\u00a0/ 온라인', '진행 2026.12.02\u00a0~ 2027.01.29\u00a0/ 온라인']);
+	assert.deepEqual(view(hackathon), ['접수 마감 2027.01.04', '접수 마감 2027.01.04\u00a0/ 온라인', '온라인']);
 	// 접수 마감이 없는 대회
 	assert.deepEqual(view({ subs: ['해커톤'], startDate: '2027-01-29' }), ['2027.01.29', '2027.01.29\u00a0/ 온라인', '온라인']);
 	assert.deepEqual(view({ subs: ['공모전'], kind: 'recurring' }), ['정기 대회', '정기 대회\u00a0/ 온라인', '온라인']);
 	assert.deepEqual(view({ subs: ['해커톤'], kind: 'directory' }), ['대회 모음', '대회 모음\u00a0/ 온라인', '온라인']);
 	// 컨퍼런스는 바뀌지 않는다
-	assert.deepEqual(view({ subs: ['컨퍼런스'], kind: 'recurring', applyBy: '2027-01-04' }), ['정기 행사', '정기 행사\u00a0/ 온라인\u00a0/ 신청 마감 2027.01.04', '온라인\u00a0/ 신청 마감 2027.01.04']);
+	assert.deepEqual(view({ subs: ['컨퍼런스'], kind: 'recurring', applyBy: '2027-01-04' }), ['정기 행사', '정기 행사\u00a0/ 온라인\u00a0/ 접수 마감 2027.01.04', '온라인\u00a0/ 접수 마감 2027.01.04']);
 });
 
 test('날짜 캡슐은 접수 전에는 시작일까지, 접수 중에는 마감일까지 센다', () => {
@@ -417,4 +417,26 @@ test('검색어가 제목과 똑같은 자료를 맨 앞에 두고 마감순일 
 	assert.deepEqual(titles({}), ['.NET  Conf', 'UnoConf', '.NET Conf 뒤풀이']);
 	assert.deepEqual(titles({ tab: 'all' }), ['.NET  Conf', 'UnoConf', '.NET Conf 뒤풀이']);
 	assert.deepEqual(titles({ due: true }), ['UnoConf', '.NET Conf 뒤풀이', '.NET  Conf']);
+});
+
+test('이름을 바꾼 난이도, 마감, 작은 분류는 옛 이름과 새 이름으로 같은 자료를 찾는다', () => {
+	const items = prepare({
+		benefits: [{ title: '국비 과정', subs: ['국비 재직자'] }],
+		events: [{ title: '마감 있는 행사', applyBy: '2027-01-04' }, { title: '마감 없는 행사', startDate: '2027-01-05' }],
+		learning: [{ title: '옛 난이도 강의', level: '초급부터 중급' }, { title: '새 난이도 강의', level: '입문' }, { title: '중급 강의', level: '중급' }]
+	}, '2027-01-01');
+	const titles = q => select(items, { tab: 'all', q }).map(row => row.title).sort();
+	for (const q of ['초급', '입문']) assert.deepEqual(titles(q), ['새 난이도 강의', '옛 난이도 강의'], q);
+	for (const q of ['신청 마감', '접수 마감']) assert.deepEqual(titles(q), ['마감 있는 행사'], q);
+	for (const [name, label] of Object.entries(subLabels)) {
+		assert.deepEqual(titles(label), titles(name), label);
+	}
+	assert.deepEqual(titles('재직자 국비'), ['국비 과정']);
+});
+
+test('난이도 초급은 입문으로 보이고 글이 아닌 난이도 값은 그대로 둔다', () => {
+	const items = prepare({ learning: [{ title: '글', field: '개발', level: '초급부터 중급' }, { title: '숫자', level: 3 }, { title: '없음' }] });
+	assert.deepEqual(items.map(row => row.level), ['입문부터 중급', 3, undefined]);
+	assert.equal(items[0].condition, '개발\u00a0/ 입문부터 중급');
+	assert.deepEqual(select(items, { tab: 'learning', level: '입문' }).map(row => row.title), ['글']);
 });
