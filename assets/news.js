@@ -217,6 +217,8 @@ function showArchive(date, showNewsPost) {
 		});
 		dates.append(button);
 	}
+	// 사파리는 눌러도 단추에 초점을 주지 않으므로, 열기 전에 주어 닫을 때 브라우저가 돌려주게 한다.
+	get('news-past').focus({ preventScroll: true });
 	get('news-archive').showModal();
 }
 

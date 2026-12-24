@@ -50,7 +50,10 @@ let state = parseState(location.search);
 const view = () => ({ ...state, savedUrls, freshUrls: freshList });
 
 function save(push = false) {
-	history[push ? 'pushState' : 'replaceState'](null, '', stateUrl(state));
+	// 사파리는 10초에 100번 넘게 주소를 바꾸면 예외를 던진다. 주소를 못 바꿔도 화면은 그려야 해서 넘긴다.
+	try {
+		history[push ? 'pushState' : 'replaceState'](null, '', stateUrl(state));
+	} catch {}
 }
 
 function onToggleSaved(url, card, updateStar) {

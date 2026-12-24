@@ -61,8 +61,13 @@
 
 /* 무료 학습 거르기 */
 #study-selects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-#study-selects select { width: 100%; min-width: 0; min-height: 44px; padding: 6px 8px; border: 1px solid var(--line); border-radius: var(--radius); background: white; color: var(--accent); font: inherit; font-size: var(--small); font-weight: 700; letter-spacing: inherit; }
-#study-selects select.active { border-color: var(--ink); background: var(--tab); color: var(--ink); }
+/* 사파리의 기본 선택칸은 높이와 안쪽 여백을 따르지 않아, 기본 모양을 끄고 화살표를 직접 그린다. 화살표 색은 --accent와 같다. */
+#study-selects select { width: 100%; min-width: 0; min-height: 44px; padding: 6px 30px 6px 8px; border: 1px solid var(--line); border-radius: var(--radius); appearance: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23254d36' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 9 7 7 7-7'/%3E%3C/svg%3E") right 10px center / 14px no-repeat white; color: var(--accent); font: inherit; font-size: var(--small); font-weight: 700; letter-spacing: inherit; }
+#study-selects select.active { border-color: var(--ink); background-color: var(--tab); color: var(--ink); }
+/* 고대비 모드에서는 직접 그린 화살표가 바탕에 묻힐 수 있어 기본 선택칸 모양으로 돌린다. */
+@media (forced-colors: active) {
+	#study-selects select { padding-right: 8px; appearance: auto; background-image: none; }
+}
 @container (max-width: 60rem) {
 	#study-selects { order: 3; width: 100%; padding-bottom: 8px; }
 }

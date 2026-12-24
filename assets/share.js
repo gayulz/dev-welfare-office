@@ -125,6 +125,8 @@ if (typeof document !== 'undefined') {
 	install.addEventListener('click', async () => {
 		if (embedded || ios) {
 			get('install-guide').textContent = embedded ? '이 앱 안에서는 설치할 수 없습니다. 메뉴에서 다른 브라우저로 열기를 고른 뒤, 열린 화면에서 설치해 주세요.' : '브라우저의 공유 단추를 누르고 홈 화면에 추가를 선택해 주세요.';
+			// 사파리는 눌러도 단추에 초점을 주지 않으므로, 열기 전에 주어 닫을 때 브라우저가 돌려주게 한다.
+			install.focus({ preventScroll: true });
 			get('install-dialog').showModal();
 			return;
 		}
