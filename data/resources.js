@@ -1326,7 +1326,7 @@ export const DATA = {
 			"kind": "upcoming",
 			"place": "온라인",
 			"startDate": "2027-01-30",
-			"endDate": null,
+			"endDate": "2027-02-01",
 			"applyBy": "2027-01-29"
 		},
 		{
