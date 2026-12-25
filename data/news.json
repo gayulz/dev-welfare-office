@@ -1,5 +1,137 @@
 [
 	{
+		"date": "2026-12-24",
+		"title": "Nu HTML Checker와 Grafana의 치명적 취약점, PyMilvus 악성 배포까지 먼저 확인할 보안 소식",
+		"intro": "오늘은 직접 운영하는 서버와 설치된 패키지의 버전부터 확인해 보세요. 뒤쪽에는 GitHub와 Codex의 기본값 변경, 의존성 PR 검토를 다룬 국내 기술 글을 담았습니다.",
+		"items": [
+			{
+				"kind": "보안",
+				"title": "Nu HTML Checker, 로그인 없이 서버의 파일을 읽거나 명령을 실행할 수 있는 문제 수정",
+				"body": "웹 서비스로 띄운 검사기가 요청에 담긴 임의의 스키마를 받아들이는 취약점으로, 심각도는 치명적(CVSS 9.8)입니다. 함께 묶인 Saxon 9.1이나 Saxon-PE, Saxon-EE로 동작하면 공격자가 서버에서 명령을 실행할 수 있습니다. Maven 패키지가 선언한 Saxon-HE를 쓰면 Java 호출이 거부돼 명령은 실행되지 않지만, 로컬 파일 읽기는 여전히 가능합니다. W3C는 12월 19일 이 검사기를 통해 내부 시스템에 침입당했고, 해시된 계정 비밀번호와 내부 데이터베이스 등이 노출됐다고 밝혔습니다.",
+				"who": "26.12.22 미만의 nu.validator:validator나 vnu-jar, vnu.war, Docker 이미지로 검사 서비스를 운영하는 경우입니다. vnu.jar, vnu.war, vnu-jar, Docker 이미지에는 명령 실행이 가능한 Saxon 9.1이 들어 있습니다. 명령줄 도구 자체는 해당하지 않지만, 믿을 수 없는 스키마 URL을 명령줄 도구나 SimpleDocumentValidator에 넘기는 서비스는 해당합니다.",
+				"action": "26.12.22로 올리고, 바로 어렵다면 외부 접근을 막거나 프록시에서 프리셋 파일에 없는 schema와 preset 값을 POST 본문까지 검사해 거부하세요. 외부에 공개했던 서버는 침해됐을 수 있다고 보고 로그를 확인한 뒤, 검사기 실행 계정이 읽을 수 있던 인증 정보를 교체하세요. W3C 계정이 있다면 초기화된 비밀번호를 새로 설정하고, 같은 비밀번호를 쓴 다른 계정도 바꾸세요.",
+				"sources": [
+					{
+						"name": "Nu HTML Checker 보안 권고",
+						"url": "https://github.com/validator/validator/security/advisories/GHSA-h42g-x9f9-rgvr"
+					},
+					{
+						"name": "W3C 보안 사고 공지",
+						"url": "https://www.w3.org/blog/2026/security-incident-of-19-20-december-2026/"
+					}
+				]
+			},
+			{
+				"kind": "보안",
+				"title": "Grafana, 조회 권한만으로 서버 코드 실행까지 이어질 수 있는 문제 수정",
+				"body": "Grafana가 12월 22일 SQL 표현식 기능의 경쟁 상태로 서버 메모리가 손상될 수 있는 취약점 CVE-2026-142621의 보안 권고를 공개했습니다. 조작된 SQL 표현식을 보내면 Grafana 서버가 멈출 수 있고, Grafana 프로세스 권한으로 임의 코드를 실행하는 데 쓰일 수도 있습니다. 심각도는 치명적입니다.",
+				"who": "SQL 표현식은 13.1.0부터 기본으로 켜져 있으며, 13.1.13, 13.2.9, 13.3.4, 13.4.1에서 각 버전대의 문제가 수정됐으므로 그 미만을 쓰는지 확인해야 합니다. 13.1.0 미만의 영향 버전은 sqlExpressions 기능 토글을 켠 경우에만 취약하고, CVE 기록에는 12.1.10, 12.2.8, 12.3.6, 12.4.2, 13.0.0이 영향 버전으로 올라 있습니다. 공격하려면 Viewer 역할이 있거나, Viewer 역할의 익명 접근이 켜져 있어야 합니다.",
+				"action": "쓰는 버전대에 맞춰 12.4.18, 13.0.16, 13.1.13, 13.2.9, 13.3.4, 13.4.1 중 하나로 올리세요. 바로 올리기 어렵다면 sqlExpressions 기능 토글을 끄면 이 문제를 막을 수 있습니다.",
+				"sources": [
+					{
+						"name": "Grafana 보안 권고",
+						"url": "https://grafana.com/security/security-advisories/cve-2026-142621/"
+					},
+					{
+						"name": "Grafana가 등록한 CVE 기록",
+						"url": "https://cveawg.mitre.org/api/cve/CVE-2026-142621"
+					},
+					{
+						"name": "Grafana 릴리스 노트",
+						"url": "https://github.com/grafana/grafana/releases"
+					}
+				]
+			},
+			{
+				"kind": "보안",
+				"title": "PyMilvus 3.0.6에 악성 코드, 설치했다면 인증 정보도 교체해야",
+				"body": "12월 22일 공격자가 프로젝트의 CI 계정을 이용해 악성 코드가 든 PyMilvus를 PyPI와 TestPyPI에 올렸습니다. 이 코드는 패키지를 불러올 때 인증 정보를 모으려 했지만, 버그 때문에 데이터를 보내기 전에 멈췄다고 관리자들은 설명했습니다. 두 버전은 같은 날 08:02(UTC)까지 삭제됐고, 12월 23일 3.0.7이 나왔습니다.",
+				"who": "PyPI의 pymilvus 3.0.6이나 TestPyPI의 3.1.0rc122를 설치했거나 의존성에 고정한 경우입니다. 저장해 둔 다운로드 주소와 캐시된 사본은 삭제 뒤에도 동작할 수 있습니다.",
+				"action": "PyMilvus를 불러오지 말고 python -m pip show pymilvus로 버전을 확인한 뒤, 해당 버전이면 Milvus 3.0과 Python 3.9 이상 환경에서는 --no-cache-dir 옵션으로 3.0.7을 설치하세요. 저장된 다운로드 주소를 지우고 잠금 파일과 영향받은 이미지를 다시 만들며, 내부 캐시와 프록시에서도 악성 패키지를 제거하세요. 악성 버전을 불러온 호스트나 CI 작업에서 접근할 수 있었던 인증 정보는 예방 차원에서 교체하세요.",
+				"sources": [
+					{
+						"name": "PyMilvus 3.0.7 릴리스 노트",
+						"url": "https://github.com/milvus-io/pymilvus/releases/tag/v3.0.7"
+					},
+					{
+						"name": "PyMilvus 보안 제보 이슈",
+						"url": "https://github.com/milvus-io/pymilvus/issues/4037"
+					}
+				]
+			},
+			{
+				"kind": "보안",
+				"title": "n8n, 일반 멤버가 호스트에서 코드를 실행할 수 있는 문제 등 수정",
+				"body": "n8n이 12월 23일 정기 보안 공지에서 이전 업데이트 이후 공개된 높음 등급 5건과 중간 등급 2건의 권고를 안내했습니다. Edit Image, Code, Onfleet 노드의 문제는 워크플로를 만들고 실행할 수 있는 멤버가 n8n 프로세스 권한으로 호스트에서 코드를 실행하게 할 수 있습니다. 표현식이나 Merge 노드의 SQL 쿼리에서 작은 바이너리 값을 읽을 때 암호화 키나 다른 사용자의 복호화된 인증 정보가 노출될 수 있는 문제도 고쳤습니다.",
+				"who": "수정 버전 미만의 n8n을 직접 호스팅하는 경우이며, 특히 완전히 믿기 어려운 사용자에게 워크플로 생성과 편집 권한을 준 곳입니다. Edit Image 노드 권고에는 1.123.112 미만과 2.50.19 미만만 영향 버전으로 적혀 있습니다. 클라우드 버전은 자동으로 패치됩니다.",
+				"action": "1.x는 1.123.112, 2.x는 2.50.19, 안정판은 3.7.5, 베타는 3.8.1로 올리세요. 바로 어렵다면 인스턴스 접근과 워크플로 생성, 편집 권한을 완전히 믿을 수 있는 사용자로 제한하고, 쓰지 않는 Edit Image, Code, Onfleet, Notion 노드를 NODES_EXCLUDE에 넣으세요. 이 방법은 위험을 완전히 없애지 못하는 임시 조치입니다.",
+				"sources": [
+					{
+						"name": "n8n 보안 업데이트 공지",
+						"url": "https://community.n8n.io/t/security-update-23-december-2026/339735"
+					},
+					{
+						"name": "Edit Image 노드 보안 권고",
+						"url": "https://github.com/n8n-io/n8n/security/advisories/GHSA-grmv-q83v-hvpr"
+					},
+					{
+						"name": "Code 노드 보안 권고",
+						"url": "https://github.com/n8n-io/n8n/security/advisories/GHSA-2mww-g3mx-q2gq"
+					},
+					{
+						"name": "Onfleet 노드 보안 권고",
+						"url": "https://github.com/n8n-io/n8n/security/advisories/GHSA-74cg-w924-5fhq"
+					},
+					{
+						"name": "표현식 메모리 노출 보안 권고",
+						"url": "https://github.com/n8n-io/n8n/security/advisories/GHSA-35pc-7m6h-6c56"
+					}
+				]
+			},
+			{
+				"kind": "도구와 서비스",
+				"title": "GitHub 푸시 보호, 업체 일곱 곳의 시크릿 유형을 하나씩 기본 차단에 추가",
+				"body": "GitHub이 12월 23일 푸시 보호의 기본 차단 대상에 업체별로 지정한 시크릿 유형을 한 종씩 추가했습니다. 대상은 buildkite_user_access_token, cloudflare_access_service_token, docker_swarm_unlock_key, firebase_cloud_messaging_server_key, flickr_api_key, gitlab_pipeline_trigger_token, siemens_code_token입니다. 시크릿 스캐닝에는 CrowdStrike CID, CrowdStrike Falcon 토큰, GoDaddy 개인 액세스 토큰 탐지기가 추가됐습니다.",
+				"who": "기본 차단은 푸시 보호를 켠 저장소에 적용됩니다. 공개 저장소는 무료이고, 조직이 소유한 비공개 저장소와 내부 저장소는 GitHub Secret Protection이 있어야 합니다.",
+				"action": "푸시가 막히면 해당 코드를 검토해 민감한 정보를 지운 뒤 다시 푸시하세요. 기본 설정에서는 쓰기 권한이 있는 사람이 사유를 지정해 우회할 수 있으며, 더 엄격하게 관리하려면 위임 우회를 설정하세요.",
+				"sources": [
+					{
+						"name": "GitHub Changelog",
+						"url": "https://blog.github.com/changelog/2026-12-23-secret-scanning-adds-crowdstrike-and-godaddy-detectors/"
+					},
+					{
+						"name": "GitHub 푸시 보호 문서",
+						"url": "https://docs.github.com/en/code-security/concepts/secret-security/push-protection"
+					}
+				]
+			},
+			{
+				"kind": "도구와 서비스",
+				"title": "Codex 0.180.0, 조건에 맞는 세션은 자동 승인 검토가 기본값",
+				"body": "OpenAI가 12월 23일 공개한 Codex 0.180.0에서는 조건을 충족하는 workspace-write 세션이 자동 승인 검토를 기본으로 씁니다. codex exec와 codex review에 추론 강도를 정하는 --effort가 생겼고, 오래 걸리는 MCP 작업의 진행 상황도 TUI와 codex exec에서 실시간으로 볼 수 있습니다. Linux 샌드박스에서 심볼릭 링크와 바인드 마운트에 걸친 권한 적용 문제도 고쳤습니다.",
+				"who": "Codex를 workspace-write 세션으로 쓰는 경우입니다. 릴리스 노트에는 어떤 세션이 조건을 충족하는지 자세히 나와 있지 않습니다.",
+				"action": "0.180.0으로 올린다면 승인 검토자 설정을 확인하세요. 검토자를 직접 지정했거나 관리 정책이 있으면 그 설정이 우선하며, 로컬 codex exec에서는 --approvals-reviewer로 검토자를 지정할 수 있습니다.",
+				"sources": [
+					{
+						"name": "Codex 0.180.0 릴리스 노트",
+						"url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0"
+					}
+				]
+			},
+			{
+				"kind": "기술 블로그",
+				"title": "의존성 PR, 병합해도 되는지 판단을 돕는 도구 bumplens 제작기",
+				"body": "yceffort 블로그 운영자가 의존성 PR에서 사람이 확인할 항목만 추려 주는 도구 bumplens를 만든 과정입니다. 버전 차이와 취약점, 코드 사용처 같은 근거는 LLM 없이 모으고, LLM은 해석만 맡습니다. 사용 중인 함수의 타입 선언이 바뀌는 등 규칙에 걸리면 LLM이 안전하다고 답해도 검토 필요로 남깁니다. PR 10건을 분석했을 때 안전 판정은 한 건도 없었고, 도구가 모든 사용처를 LLM에 보여 주지는 못한다는 한계도 적었습니다.",
+				"sources": [
+					{
+						"name": "yceffort 블로그",
+						"url": "https://yceffort.kr/2026/12/is-this-dependency-pr-safe-to-merge"
+					}
+				]
+			}
+		]
+	},
+	{
 		"date": "2026-12-23",
 		"title": "JWT 인증 우회와 악성 MCP 서버 문제, 버전을 확인할 라이브러리 네 가지",
 		"intro": "오늘은 먼저 확인할 보안 업데이트가 네 건 있습니다. 쓰고 있는 라이브러리가 있다면 버전부터 확인해 보세요.",
