@@ -1090,16 +1090,8 @@ export const DATA = {
 		},
 		{
 			"title": "이벤터스",
-			"subs": [
-				"컨퍼런스"
-			],
 			"provider": "이벤터스",
 			"summary": "개발자 세미나를 포함한 여러 행사를 찾고 신청하는 국내 사이트입니다.",
-			"kind": "directory",
-			"startDate": null,
-			"endDate": null,
-			"applyBy": null,
-			"place": "온라인",
 			"cost": "행사마다 다름",
 			"note": "무료 행사와 유료 행사가 함께 있습니다. 신청 전에 참가비를 확인하세요.",
 			"url": "https://event-us.kr/",
@@ -1107,7 +1099,15 @@ export const DATA = {
 				"행사 모음",
 				"국내"
 			],
-			"checkedAt": "2026-12-22"
+			"checkedAt": "2026-12-25",
+			"subs": [
+				"컨퍼런스"
+			],
+			"kind": "directory",
+			"place": "온라인과 오프라인 (행사마다 다름)",
+			"startDate": null,
+			"endDate": null,
+			"applyBy": null
 		},
 		{
 			"title": "if(kakao)",
@@ -3074,6 +3074,46 @@ export const DATA = {
 				"컨테이너"
 			],
 			"checkedAt": "2026-12-24"
+		},
+		{
+			"title": "Hugging Face AI Agents Course",
+			"provider": "Hugging Face",
+			"summary": "AI 에이전트의 개념부터 smolagents, LlamaIndex, LangGraph로 직접 만드는 실습까지 배우는 무료 과정입니다. 과제를 마치면 수료 인증서를 받을 수 있습니다.",
+			"cost": "무료",
+			"note": "인증 과정도 무료이고 기한이 없다고 안내합니다. 실습에는 Hugging Face 계정이 필요합니다.",
+			"url": "https://hf.co/learn/agents-course",
+			"tags": [
+				"AI 에이전트",
+				"LLM",
+				"인증서"
+			],
+			"checkedAt": "2026-12-25",
+			"field": "AI",
+			"language": "영어",
+			"level": "모두",
+			"subs": [
+				"학습 사이트"
+			]
+		},
+		{
+			"title": "Game Programming Patterns",
+			"provider": "Robert Nystrom",
+			"summary": "게임 코드에 쓰이는 디자인 패턴을 모아 설명한 책으로, 웹판은 전 장을 무료로 읽을 수 있습니다. 인쇄본과 전자책, PDF는 따로 판매합니다.",
+			"cost": "무료",
+			"note": "무료인 것은 웹판입니다. PDF와 전자책은 유료입니다.",
+			"url": "https://gameprogrammingpatterns.com/",
+			"tags": [
+				"디자인 패턴",
+				"게임 개발",
+				"전자책"
+			],
+			"checkedAt": "2026-12-25",
+			"field": "게임 개발",
+			"language": "영어",
+			"level": "모두",
+			"subs": [
+				"PDF와 전자책"
+			]
 		}
 	],
 	"certificates": [
