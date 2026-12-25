@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile, readdir } from 'node:fs/promises';
-import { pages, newsPage, supportPage, SITE } from '../scripts/page-list.mjs';
+import { pages, newsPage, supportPage, supportProductPage, SITE } from '../scripts/page-list.mjs';
 
 const read = path => readFile(new URL('../' + path, import.meta.url), 'utf8');
 // 손으로 쓴 페이지만 읽으므로 정규식으로 충분하다. 외부 패키지를 넣지 않는다.
@@ -39,6 +39,25 @@ test('첫 화면, 개인정보처리방침, 소개의 제목과 설명과 대표
 test('첫 화면의 분류 링크는 모든 정적 페이지와 뉴스를 가리킨다', async () => {
 	const drawers = (await read('index.html')).match(/<nav class="drawers"[\s\S]*?<\/nav>/)[0];
 	for (const { path } of [...pages, newsPage, supportPage]) assert.ok(drawers.includes(`href="${path}"`), path);
+});
+
+test('제품별 일정 주소는 목차 아래에만 만들고 제목에는 제품명과 EOL을 쓴다', () => {
+	assert.equal(supportPage.heading, '언어, 프레임워크, DB 지원 종료 일정');
+	assert.equal(supportPage.title, '언어, 프레임워크, DB 지원 종료 일정 (EOL)');
+	const product = { slug: 'example-2', name: '예제 도구', checkedAt: '2026-12-21' };
+	const page = supportProductPage(product);
+	assert.equal(page.path, 'news/end-of-support/example-2/');
+	assert.equal(page.heading, '예제 도구 버전별 지원 종료 일정');
+	assert.equal(page.title, '예제 도구 버전별 지원 종료 일정 (EOL)');
+	assert.equal(page.modified, product.checkedAt);
+	assert.throws(() => supportProductPage({ ...product, slug: '../news' }), /제품 주소/);
+});
+
+test('정적 지원 일정은 버전 이름을 한 덩어리로 두고 다른 제품 링크를 가로로 배치한다', async () => {
+	const css = await read('assets/pages.css');
+	assert.match(css, /\.support-version[^{]*\{[^}]*white-space: nowrap/);
+	assert.match(css, /\.support-links \{[^}]*display: flex;[^}]*flex-wrap: wrap/);
+	assert.match(css, /\.support-links a \{[^}]*min-height: 44px/);
 });
 
 test('404의 사이트 안 주소는 모두 도메인 루트에서 시작한다', async () => {

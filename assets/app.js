@@ -17,6 +17,8 @@ const saved = get('saved');
 const due = get('due');
 const language = get('language');
 const level = get('level');
+const supportKind = get('support-kind');
+const supportSort = get('support-sort');
 let savedUrls;
 try {
 	savedUrls = readSaved(localStorage);
@@ -101,34 +103,34 @@ function showUndo(url) {
 	return undo;
 }
 
-const { renderNews, loadNews } = setupNews({ getState: () => state, save, render });
+const { renderNews, loadNews, newsViews } = setupNews({ getState: () => state, save, render, updateCounts });
 
-function updateSubs(subs, total) {
+// 작은 분류 단추와 뉴스의 화면 단추가 같은 모양을 쓴다. key는 단추가 바꾸는 상태 이름이다.
+function updateSubs(key, items) {
 	const box = get('subs');
-	box.hidden = !subs.length;
-	if (!subs.length) return;
+	box.hidden = !items.length;
+	if (!items.length) return;
 	// 누른 단추의 초점이 사라지지 않게, 단추는 탭이 바뀔 때만 새로 만든다.
 	if (box.dataset.tab !== state.tab) {
 		box.dataset.tab = state.tab;
-		box.replaceChildren(...['', ...subs.map(sub => sub.name)].map(name => {
+		box.replaceChildren(...items.map(({ value, label }) => {
 			const button = element('button');
 			button.type = 'button';
-			button.dataset.sub = name;
-			button.append(element('span', '', subLabels[name] || name || '전체'), ' ', element('span', 'number'));
+			button.dataset.value = value;
+			button.append(element('span', '', label), ' ', element('span', 'number'));
 			button.addEventListener('click', () => {
-				if ((state.sub || '') === name) return;
-				if (name) state.sub = name;
-				else delete state.sub;
+				if ((state[key] || '') === value) return;
+				if (value) state[key] = value;
+				else delete state[key];
 				save(true);
 				render();
 			});
 			return button;
 		}));
 	}
-	const counts = [total, ...subs.map(sub => sub.count)];
 	[...box.children].forEach((button, index) => {
-		button.setAttribute('aria-pressed', String(button.dataset.sub === (state.sub || '')));
-		button.lastElementChild.textContent = counts[index];
+		button.setAttribute('aria-pressed', String(button.dataset.value === (state[key] || '')));
+		button.lastElementChild.textContent = items[index].count;
 	});
 }
 function updateCounts() {
@@ -138,7 +140,8 @@ function updateCounts() {
 		const number = button.querySelector('.number');
 		if (number) number.textContent = tabs[button.dataset.group];
 	}
-	updateSubs(subs, total);
+	if (isNews) updateSubs('view', newsViews());
+	else updateSubs('sub', subs.length ? [{ value: '', label: '전체', count: total }, ...subs.map(({ name, count }) => ({ value: name, label: subLabels[name] || name, count }))] : []);
 	if (!isNews) {
 		const found = select(rows, view());
 		get('count').textContent = found.length + '건';
@@ -161,26 +164,29 @@ function updateCounts() {
 // 좁은 화면에서는 검색칸이 건수와 한 줄을 나눠 써서 안내 글을 줄인다.
 const compact = matchMedia('(max-width: 26rem)');
 const fitPlaceholder = () => {
-	search.placeholder = state.tab === 'news'
-		? (compact.matches ? '뉴스 검색' : '뉴스 제목과 내용 검색')
-		: compact.matches ? '자료명, 기관 검색' : '자료명, 기관, 키워드 검색';
+	const [long, short] = state.tab !== 'news' ? ['자료명, 기관, 키워드 검색', '자료명, 기관 검색']
+		: state.view === 'support' ? ['제품 이름과 버전 검색', '제품, 버전 검색'] : ['뉴스 제목과 내용 검색', '뉴스 검색'];
+	search.placeholder = compact.matches ? short : long;
 };
 compact.addEventListener('change', fitPlaceholder);
 function render() {
 	get('saved-status').textContent = '';
 	removed = [];
 	narrow = media.matches;
+	// 분류는 일정 화면에만 있는 조건이라, 소식 화면에 남아 안 보이게 건수를 가리지 않도록 푼다.
+	if (state.view !== 'support') delete state.kind;
 	search.value = state.q;
 	free.checked = state.free;
 	saved.checked = state.saved;
 	due.checked = !!state.due;
-	for (const [box, value] of [[language, state.lang], [level, state.level]]) {
+	for (const [box, value] of [[language, state.lang], [level, state.level], [supportKind, state.kind], [supportSort, state.sort]]) {
 		box.value = value || '';
 		box.classList.toggle('active', !!value);
 	}
 	const isNews = state.tab === 'news';
 	get('checks').hidden = isNews;
 	get('study-selects').hidden = state.tab !== 'learning';
+	get('support-selects').hidden = !isNews || state.view !== 'support';
 	get('news-actions').hidden = true;
 	get('count-label').textContent = '검색 결과';
 	fitPlaceholder();
@@ -199,10 +205,7 @@ function render() {
 for (const button of buttons) button.addEventListener('click', () => {
 	if (state.tab === button.dataset.group) return;
 	state.tab = button.dataset.group;
-	delete state.date;
-	delete state.sub;
-	delete state.lang;
-	delete state.level;
+	for (const key of ['date', 'sub', 'lang', 'level', 'view', 'kind', 'sort']) delete state[key];
 	save(true);
 	render();
 });
@@ -243,7 +246,7 @@ due.addEventListener('change', () => {
 	save();
 	render();
 });
-for (const [key, box] of [['lang', language], ['level', level]]) box.addEventListener('change', () => {
+for (const [key, box] of [['lang', language], ['level', level], ['kind', supportKind], ['sort', supportSort]]) box.addEventListener('change', () => {
 	if (box.value) state[key] = box.value;
 	else delete state[key];
 	save();

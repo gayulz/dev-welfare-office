@@ -5,7 +5,7 @@ const KAKAO_KEY = '51ca645b461a1ae1e6ccbdee84d465ff';
 
 export function shareUrl(state = {}) {
 	const url = new URL(canonical);
-	for (const key of ['tab', 'q', 'date']) if (state[key]) url.searchParams.set(key, state[key]);
+	for (const key of ['tab', 'view', 'q', 'kind', 'sort', 'date']) if (state[key]) url.searchParams.set(key, state[key]);
 	return url.href;
 }
 

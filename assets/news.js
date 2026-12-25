@@ -1,8 +1,7 @@
-import { SUPPORT } from '../data/support.js?v=site-version';
-import { openNewsDate, selectNews, selectNewsItems, supportSchedule, validNews } from './catalog.js?v=site-version';
+import { countNews, openNewsDate, selectNews, selectNewsItems, validNews } from './catalog.js?v=site-version';
 import { element, get, icon, link } from './dom.js?v=site-version';
 import { share, shareUrl } from './share.js?v=site-version';
-import { supportDetails } from './support.js?v=site-version';
+import { findSupport, nextSupportButton, renderSupport, supportResultsButton } from './support.js?v=site-version';
 
 let news = null;
 let newsFailed = false;
@@ -166,30 +165,45 @@ function newsFailure(retry) {
 	return box;
 }
 
-function renderNews({ state, support, showNewsPost, clearSearch, retry }) {
+function renderNews({ state, next, openView, showNewsPost, clearSearch, retry }) {
 	const list = get('news-list');
 	list.replaceChildren();
-	get('news-actions').hidden = true;
-	support.hidden = !!state.q.trim();
-	get('count-label').textContent = newsFailed ? '' : state.q.trim() ? '검색 결과' : '소식';
+	const inSupport = state.view === 'support';
+	const searching = !!state.q.trim();
+	next.hidden = inSupport || searching;
+	// 일정 화면에서는 지난 글과 글 공유 대신 지금 조건을 공유하는 단추만 둔다.
+	get('news-actions').hidden = !inSupport;
+	get('news-past').hidden = get('news-share').hidden = inSupport;
+	get('support-share').hidden = !inSupport;
+	if (inSupport) {
+		const found = findSupport(state);
+		get('count-label').textContent = searching ? '검색 결과' : '제품';
+		get('count').textContent = found.length + '개';
+		renderSupport(list, found, state.q.trim(), { clearSearch, newsCount: searching && news ? countNews(news, state) : 0, showNews: () => openView('') });
+		return;
+	}
+	// 검색 중에는 일정에 맞는 제품이 있으면 소식 결과가 있어도 맨 위에서 알린다.
+	const supportCount = searching ? findSupport(state).length : 0;
+	if (supportCount) list.append(supportResultsButton(supportCount, () => openView('support')));
+	get('count-label').textContent = newsFailed ? '' : searching ? '검색 결과' : '소식';
 	if (newsFailed) {
 		list.append(newsFailure(retry));
 		get('count').textContent = '';
 		return;
 	}
 	if (!newsLoaded) {
-		list.textContent = '뉴스를 불러오는 중입니다.';
+		list.append('뉴스를 불러오는 중입니다.');
 		get('count').textContent = '';
 		return;
 	}
 	if (!news.length) {
-		list.textContent = '아직 올라온 글이 없습니다';
+		list.append('아직 올라온 글이 없습니다');
 		get('count').textContent = '0건';
 		return;
 	}
 	const posts = selectNews(news, '');
 	const current = posts.find(post => post.date === openNewsDate(posts, state.date));
-	if (state.q.trim()) {
+	if (searching) {
 		renderResults(list, state.q, showNewsPost, clearSearch);
 		return;
 	}
@@ -228,7 +242,7 @@ function sharePost(date) {
 	if (post) share(post.title, shareUrl({ tab: 'news', date: post.date }), get('news-share'));
 }
 
-function loadNews(getState, render) {
+function loadNews(getState, loaded) {
 	return fetch('data/news.json', { cache: 'no-store' })
 		.then(response => {
 			if (!response.ok) throw new Error();
@@ -243,14 +257,24 @@ function loadNews(getState, render) {
 		})
 		.finally(() => {
 			newsLoaded = true;
-			if (getState().tab === 'news') render();
+			if (getState().tab === 'news') loaded();
 		});
 }
 
-export function setupNews({ getState, save, render }) {
-	// 뉴스 목록 밖에 두어 다시 그려도 펼친 상태가 남고, 뉴스를 불러오지 못해도 보인다.
-	const support = supportDetails(supportSchedule(SUPPORT), { element, icon, link });
-	get('news').prepend(support);
+export function setupNews({ getState, save, render, updateCounts }) {
+	// 뉴스 목록 밖에 두어 뉴스를 불러오지 못해도 보인다.
+	const next = nextSupportButton(() => openView('support'));
+	get('news').prepend(next);
+
+	// 화면을 바꾸면 방문 기록에 남긴다. 누른 단추가 사라지므로 고른 화면 단추로 초점을 옮긴다.
+	function openView(view) {
+		const state = getState();
+		if (view) state.view = view;
+		else delete state.view;
+		save(true);
+		render();
+		get('subs').querySelector('[aria-pressed="true"]').focus({ preventScroll: true });
+	}
 
 	function showNewsPost(date, itemIndex) {
 		const state = getState();
@@ -272,8 +296,9 @@ export function setupNews({ getState, save, render }) {
 		render();
 		get('search').focus();
 	}
-	const draw = () => renderNews({ state: getState(), support, showNewsPost, clearSearch, retry });
-	const load = () => loadNews(getState, render);
+	const draw = () => renderNews({ state: getState(), next, openView, showNewsPost, clearSearch, retry });
+	// 일정 화면은 건수만 고쳐, 펼치던 줄과 초점을 지킨다. 결과가 없을 때는 '소식에서 N건 보기'가 빠지지 않게 다시 그린다.
+	const load = () => loadNews(getState, () => getState().view === 'support' && findSupport(getState()).length ? updateCounts() : render());
 
 	// 다시 그리면 단추가 사라지므로 초점을 새로 그린 자리로 옮긴다.
 	async function retry() {
@@ -281,7 +306,7 @@ export function setupNews({ getState, save, render }) {
 		newsLoaded = false;
 		draw();
 		await load();
-		if (getState().tab !== 'news') return;
+		if (getState().tab !== 'news' || getState().view === 'support') return;
 		const headline = get('news-headline');
 		if (headline) headline.tabIndex = -1;
 		(headline || get('news-list').querySelector('button'))?.focus({ preventScroll: true });
@@ -290,5 +315,15 @@ export function setupNews({ getState, save, render }) {
 	get('news-share').prepend(icon('share'));
 	get('news-past').addEventListener('click', () => showArchive(getState().date, showNewsPost));
 	get('news-share').addEventListener('click', () => sharePost(getState().date));
-	return { renderNews: draw, loadNews: load };
+	get('support-share').prepend(icon('share'));
+	get('support-share').addEventListener('click', () => {
+		const { q, kind, sort } = getState();
+		share('지원 종료 일정', shareUrl({ tab: 'news', view: 'support', q, kind, sort }), get('support-share'));
+	});
+	// 화면 단추의 숫자는 눌렀을 때 보이는 건수다. 뉴스를 아직 못 읽었으면 소식 숫자는 비운다.
+	const newsViews = () => [
+		{ value: '', label: '소식', count: news ? countNews(news, getState()) : '' },
+		{ value: 'support', label: '지원 종료 일정', count: findSupport(getState()).length }
+	];
+	return { renderNews: draw, loadNews: load, newsViews };
 }

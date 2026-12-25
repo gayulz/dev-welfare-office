@@ -25,6 +25,7 @@
 	<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 	<link rel="stylesheet" href="assets/style.css?v=site-version">
 	<link rel="stylesheet" href="assets/features.css?v=site-version">
+	<link rel="stylesheet" href="assets/support.css?v=site-version">
 	<script type="application/ld+json">
 	{
 		"@context": "https://schema.org",
@@ -127,8 +128,12 @@
 						<select id="language" aria-label="언어"><option value="">언어 전체</option><option>한국어</option><option>영어</option></select>
 						<select id="level" aria-label="난이도"><option value="">난이도 전체</option><option>입문</option><option>중급</option><option>고급</option></select>
 					</div>
+					<div id="support-selects" hidden>
+						<select id="support-kind" aria-label="분류"><option value="">분류 전체</option><option>언어</option><option>프레임워크</option><option>DB</option><option>도구</option><option>운영체제</option></select>
+						<select id="support-sort" aria-label="정렬"><option value="">종료 빠른 순</option><option value="name">이름순</option></select>
+					</div>
 					<p class="total" aria-live="polite"><span class="count-label" id="count-label">검색 결과</span> <strong id="count"></strong></p>
-					<div class="actions" id="news-actions" hidden><button type="button" class="button" id="news-past"><span>지난 글</span></button><button type="button" class="button" id="news-share"><span>글 공유</span></button></div>
+					<div class="actions" id="news-actions" hidden><button type="button" class="button" id="news-past"><span>지난 글</span></button><button type="button" class="button" id="news-share"><span>글 공유</span></button><button type="button" class="button" id="support-share" hidden><span>목록 공유</span></button></div>
 				</div>
 				<div class="subs" id="subs" role="group" aria-label="작은 분류" hidden></div>
 				<button type="button" id="move" class="button" aria-haspopup="dialog" hidden><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h17l-5-5M21 16H4l5 5"/></svg><span>다른 기기로 옮기기</span></button>

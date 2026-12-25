@@ -12,9 +12,11 @@ export const subLabels = { '국비 재직자': '재직자 국비', '국비 구�
 const labels = { benefits: '지원 대상', events: '일정과 장소', learning: '학습 정보', certificates: '이용 조건' };
 const languages = ['한국어', '영어'];
 const levels = ['입문', '중급', '고급'];
+// 지원 종료 일정의 분류. index.html의 분류 선택칸과 같은 순서다.
+export const supportKinds = ['언어', '프레임워크', 'DB', '도구', '운영체제'];
 export const todayKorea = () => new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Seoul' }).format(new Date());
 export const validDate = value => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value) && !Number.isNaN(Date.parse(value)) && new Date(value).toISOString().slice(0, 10) === value;
-const dateText = value => value ? value.replaceAll('-', '.') : '';
+export const dateText = value => value ? value.replaceAll('-', '.') : '';
 const daysUntil = (date, today) => (Date.parse(date) - Date.parse(today)) / 86400000;
 const eventDeadline = (applyBy, today) => applyBy && (applyBy < today ? '접수 마감 지남' : applyBy === today ? '오늘 접수 마감' : '접수 마감 ' + dateText(applyBy));
 // 이용 조건을 잇는다. 마지막이 아닌 값의 마침표는 뗀다.
@@ -162,7 +164,7 @@ function matchesLearning(row, { tab, lang, level }) {
 }
 
 // 검색어와 제목을 같은 방식으로 낱말로 나눈다.
-const searchTerms = text => text.normalize().trim().toLowerCase().split(/\s+/).filter(Boolean);
+export const searchTerms = text => text.normalize().trim().toLowerCase().split(/\s+/).filter(Boolean);
 
 export function select(rows, state) {
 	const terms = searchTerms(state.q || '');
@@ -200,7 +202,12 @@ export function parseState(search) {
 	const params = new URLSearchParams(search);
 	const tab = ['all', ...groups, 'news'].includes(params.get('tab')) ? params.get('tab') : 'all';
 	const result = { tab, q: params.get('q') || '', free: params.get('free') === '1', saved: params.get('saved') === '1', due: tab !== 'news' && params.get('due') === '1' };
-	if (tab === 'news' && validDate(params.get('date'))) result.date = params.get('date');
+	if (tab === 'news') {
+		if (validDate(params.get('date'))) result.date = params.get('date');
+		if (params.get('view') === 'support') result.view = 'support';
+		if (supportKinds.includes(params.get('kind'))) result.kind = params.get('kind');
+		if (params.get('sort') === 'name') result.sort = 'name';
+	}
 	if (subNames[tab]?.includes(params.get('sub'))) result.sub = params.get('sub');
 	if (tab === 'learning' && languages.includes(params.get('lang'))) result.lang = params.get('lang');
 	if (tab === 'learning' && levels.includes(params.get('level'))) result.level = params.get('level');
@@ -217,7 +224,12 @@ export function stateUrl(state) {
 	if (state.tab !== 'news' && state.due) params.set('due', '1');
 	if (state.tab === 'learning' && languages.includes(state.lang)) params.set('lang', state.lang);
 	if (state.tab === 'learning' && levels.includes(state.level)) params.set('level', state.level);
-	if (state.tab === 'news' && validDate(state.date)) params.set('date', state.date);
+	// 분류와 정렬은 일정 화면에서만 남긴다. 일정 화면에는 소식 날짜를 남기지 않는다.
+	if (state.tab === 'news' && state.view === 'support') {
+		params.set('view', 'support');
+		if (supportKinds.includes(state.kind)) params.set('kind', state.kind);
+		if (state.sort === 'name') params.set('sort', 'name');
+	} else if (state.tab === 'news' && validDate(state.date)) params.set('date', state.date);
 	return params.toString() ? '?' + params : './';
 }
 
@@ -247,6 +259,13 @@ export function openNewsDate(posts, date) {
 	return posts.some(post => post.date === date) ? date : posts[0]?.date;
 }
 
+// 뉴스 '소식' 단추의 숫자는 눌렀을 때 보이는 건수다. 검색 중이면 전체에서 맞는 소식 수, 아니면 지금 열린 글의 소식 수다.
+export function countNews(news, { q = '', date } = {}) {
+	const found = selectNews(news, q);
+	const shown = q.trim() ? found : found.filter(post => post.date === openNewsDate(found, date));
+	return shown.reduce((count, post) => count + selectNewsItems(post, q).length, 0);
+}
+
 // 비용 글을 금액 목록과 끝의 괄호 설명으로 나눈다. 괄호 속 쉼표에서는 나누지 않는다.
 // ponytail: 겹괄호는 다루지 않는다. 자료에 생기면 괄호 깊이를 세는 방식으로 바꾼다.
 export function costParts(text = '') {
@@ -262,35 +281,4 @@ export function costView(item, card) {
 	if (!card) return { prices, note, plain, line: null };
 	if (plain) return { prices: [], note: '', plain, line: ['비용', item.cost] };
 	return { prices, note: '', plain, line: note ? ['비용 안내', note.slice(1, -1)] : null };
-}
-
-// 지원 종료 일정. 끝나는 날 당일까지는 지원 중이고, 달까지만 나온 값은 그 달이 끝날 때까지 지원 중이다.
-const SOON_DAYS = 90;
-// 다음 달의 0일은 이번 달의 마지막 날이다.
-const lastDay = ({ end, precision }) => precision === 'month' ? new Date(Date.UTC(...end.split('-').map(Number), 0)).toISOString().slice(0, 10) : end;
-
-export function supportStatus(version, today) {
-	const last = lastDay(version);
-	// atLeast는 최소 보장 시점이라, 지난 뒤에는 끝났는지 알 수 없다.
-	if (version.atLeast) return last < today ? '확인 필요' : '지원 중';
-	if (last < today) return '지원 종료';
-	return Date.parse(last) - Date.parse(today) <= SOON_DAYS * 86400000 ? '곧 종료' : '지원 중';
-}
-
-export function supportDate({ end, atLeast }) {
-	const [year, month, day] = end.split('-').map(Number);
-	const text = `${year}년 ${month}월${day ? ` ${day}일` : ''}`;
-	return atLeast ? `최소 ${text}까지` : text;
-}
-
-const listFormat = new Intl.ListFormat('ko', { type: 'conjunction' });
-
-export function supportSchedule(data, today = todayKorea()) {
-	const products = data.products.map(product => ({ ...product, versions: product.versions.map(version => ({ ...version, label: supportDate(version), status: supportStatus(version, today) })) }));
-	const coming = products.flatMap(product => product.versions.filter(version => !version.atLeast && lastDay(version) >= today).map(version => ({ title: `${product.name} ${version.name}`, label: version.label, last: lastDay(version) })));
-	const first = coming.map(version => version.last).sort()[0];
-	const next = coming.filter(version => version.last === first);
-	// 같은 날 끝나는 버전은 모두 쓴다. 달까지만 나온 값이 섞이면 표기가 달라 나눠 잇는다.
-	const nextText = [...new Set(next.map(version => version.label))].map(label => `${listFormat.format(next.filter(version => version.label === label).map(version => version.title))}, ${label}`).join(' / ');
-	return { products, nextText, checked: dateText(data.checkedAt) };
 }

@@ -23,6 +23,11 @@ test('자료 공유 주소는 한글과 특수문자를 보존하며 모든 자�
 	assert.equal(new URL(shareUrl({ tab: 'news', date: '2026-12-23' })).searchParams.get('date'), '2026-12-23');
 });
 
+test('지원 종료 일정의 공유 주소는 화면과 검색 조건을 남긴다', () => {
+	const url = new URL(shareUrl({ tab: 'news', view: 'support', q: '스프링', kind: '프레임워크', sort: 'name' }));
+	assert.deepEqual(Object.fromEntries(url.searchParams), { tab: 'news', view: 'support', q: '스프링', kind: '프레임워크', sort: 'name' });
+});
+
 test('카카오톡 단추는 키가 있으면 SDK를, 없으면 터치 기기의 기기 공유를 쓴다', () => {
 	assert.equal(kakaoMethod('test-key', { canShare: false, touch: false }), 'sdk');
 	assert.equal(kakaoMethod('test-key', { canShare: true, touch: true }), 'sdk');

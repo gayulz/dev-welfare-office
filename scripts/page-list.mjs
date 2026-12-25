@@ -124,10 +124,16 @@ export const pages = [
 // 날짜별 뉴스(news/YYYY-MM-DD/)와 겹치지 않는 주소를 쓴다.
 export const supportPage = {
 	path: 'news/end-of-support/', name: '지원 종료 일정',
-	heading: 'Java, Node.js, Python, Spring Boot, PostgreSQL 등 지원 종료 일정',
-	title: 'Java, Node.js, Python, Spring Boot, PostgreSQL 등 지원 종료 일정',
-	about: 'Java, Node.js, Python, Spring Boot와 PostgreSQL, MySQL, MariaDB, MongoDB, Redis, Kubernetes의 지원 종료일을 버전별로 정리했습니다. 제품별 지원 기준은 각 표 위에 적었습니다.'
+	heading: '언어, 프레임워크, DB 지원 종료 일정',
+	title: '언어, 프레임워크, DB 지원 종료 일정 (EOL)',
+	about: '제품 이름을 누르면 버전별 표를 볼 수 있습니다. 종료일이 없는 제품은 목록에 지원 기준과 공식 링크를 적었습니다.'
 };
+
+export function supportProductPage({ slug, name, checkedAt }) {
+	if (!slug || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)) throw new Error('지원 종료 일정의 제품 주소가 올바르지 않습니다.');
+	const heading = `${name} 버전별 지원 종료 일정`;
+	return { path: `${supportPage.path}${slug}/`, name, heading, title: `${heading} (EOL)`, modified: checkedAt };
+}
 
 export const newsPage = {
 	path: 'news/', name: '개발자 뉴스',

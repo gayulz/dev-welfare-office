@@ -71,9 +71,16 @@
 .brief .when { color: var(--accent); font-size: var(--small); font-weight: 700; text-align: left; }
 .price { padding: 2px 8px; border-radius: var(--radius-badge); background: var(--tab-idle); font-size: var(--small); font-weight: 700; }
 .brief p { flex-basis: 100%; color: var(--body); font-size: var(--small); }
+/* 종료일이 없는 제품은 목차에서 이름 아래에 지원 기준과 공식 링크를 보인다. */
+.support-list > li > strong { flex: 1 1 14em; min-width: 0; padding-block: 10px; }
+.support-list .source a { flex: 0 1 auto; justify-content: center; text-decoration: none; }
+.support-version, .support-table tbody th { white-space: nowrap; }
+.support-table tr:target { scroll-margin-top: 16px; background: var(--tab-idle); }
+.support-links { display: flex; flex-wrap: wrap; column-gap: 16px; margin: 0; padding: 0; list-style: none; }
+.support-links a { min-height: 44px; }
 @media (max-width: 650px) {
 	.facts dd { flex-basis: auto; }
-	.brief a { flex-basis: 100%; }
+	.brief a, .support-list > li > strong { flex-basis: 100%; }
 }
 
 .posts > li { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; }

@@ -18,7 +18,13 @@
 
 `data/news.json`에는 날짜와 제목, 소개, 소식 배열을 담습니다. 각 소식에는 제목과 본문, 공식 출처 이름과 HTTPS 주소를 넣습니다. 선택 항목인 `kind`, `who`, `action`에는 각각 분류, 해당하는 경우, 할 일을 비어 있지 않은 문자열로 적습니다. 분류는 보안, 도구와 서비스, 기술 블로그를 표시하며 그 밖의 값이나 없는 경우는 일반 소식으로 표시합니다. 변경 뒤에는 `node --test`로 자료와 동작을 확인합니다.
 
-`data/support.js`는 언어와 실행 환경, 프레임워크, DB, 운영 도구의 버전별 지원 종료 일정입니다. 제품마다 `name`, `provider`, 공식 주소 `url`, 끝나는 날의 기준 설명 `basis`, 버전 목록 `versions`를 적습니다. 버전의 `end`는 `precision`이 `day`면 `YYYY-MM-DD`, `month`면 `YYYY-MM`으로 적습니다. 공식 페이지에 달까지만 나오면 `month`를 쓰고 날을 지어내지 않습니다. 최소 보장 시점만 공개한 버전에는 `atLeast: true`를 붙입니다. 공식 페이지와 다시 대조했으면 `checkedAt`을 그 날로 고치고 `node --test`를 실행합니다. 지원 중, 곧 종료(90일 이내), 지원 종료 상태는 보는 날짜로 계산하므로 적지 않습니다.
+`data/support.js`의 `SUPPORT.products`에 제품별 지원 종료 일정을 적습니다.
+
+- `slug`는 영문 소문자, 숫자, 붙임표로 만든 고유한 주소입니다. `kind`는 언어, 프레임워크, DB, 도구, 운영체제 중 하나입니다.
+- 제품 이름 `name`과 만든 곳 `provider`, 검색에 쓰는 별칭 `aliases` 2~6개를 적습니다. 공식 주소 `url`과 지원 기준 `basis`, 공식 페이지와 대조한 날짜 `checkedAt`도 제품마다 적습니다.
+- `versions`는 새 버전부터 적습니다. 각 버전에 `name`과 `end`를 넣습니다. 일까지 공개됐으면 `precision: 'day'`와 `YYYY-MM-DD`를, 월까지만 공개됐으면 `precision: 'month'`와 `YYYY-MM`을 씁니다. 최소 보장 시점에는 `atLeast: true`를 붙입니다.
+- 종료일이 없으면 `end: null`로 적고 `precision`은 생략합니다. 이미 지원이 끝난 경우에만 `ended: true`를 붙입니다.
+- 짧은 주기로 새 버전이 나오는 제품에 `rolling: true`를 붙이면 소식의 다음 종료 안내에서만 빠집니다. 자료를 고친 뒤 `node --test`를 실행합니다.
 
 ## 광고
 
@@ -39,7 +45,9 @@
 
 ## 검색용 정적 페이지
 
-배포할 때 `data/resources.js`와 `data/news.json`을 읽어 분류별 목록과 날짜별 뉴스 페이지, 사이트맵, `llms.txt`, RSS를 만듭니다. 로컬에서 확인할 때는 저장소 루트에서 다음 명령을 실행합니다.
+배포할 때 `data/resources.js`, `data/news.json`, `data/support.js`를 읽어 분류별 목록과 날짜별 뉴스, 지원 종료 일정, 사이트맵, `llms.txt`, RSS를 만듭니다. `news/end-of-support/`에는 모든 제품을 분류별로 싣습니다. 날짜가 있는 버전이 하나라도 있으면 `news/end-of-support/<slug>/`에 제품별 페이지도 만듭니다.
+
+로컬에서 확인할 때는 저장소 루트에서 다음 명령을 실행합니다.
 
 ```sh
 mkdir -p dist

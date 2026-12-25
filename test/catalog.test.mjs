@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { prepare, datePill, select, countRows, parseState, stateUrl, selectNews, selectNewsItems, openNewsDate, readSaved, toggleSaved, mergeSaved, freshUrls, costParts, costView, subLabels } from '../assets/catalog.js';
+import { prepare, datePill, select, countRows, countNews, parseState, stateUrl, selectNews, selectNewsItems, openNewsDate, readSaved, toggleSaved, mergeSaved, freshUrls, costParts, costView, subLabels } from '../assets/catalog.js';
 
 const data = {
 	benefits: [{ title: '지원 제도', provider: '기관', cost: '무료', tags: ['개발'] }],
@@ -36,6 +36,19 @@ test('주소 상태를 해석하고 잘못된 값은 기본값으로 처리한�
 	assert.deepEqual(parseState(stateUrl({ tab: 'events', q: '한글 검색', free: true })), { tab: 'events', q: '한글 검색', free: true, saved: false, due: false });
 });
 
+test('지원 종료 일정의 화면, 분류, 정렬은 뉴스 탭에서만 주소에 남기고 잘못된 값은 버린다', () => {
+	const params = search => Object.fromEntries(new URLSearchParams(search.replace(/^[^?]*/, '')));
+	const written = stateUrl(parseState('?tab=news&view=support&q=스프링&kind=프레임워크&sort=name&date=2026-12-23'));
+	// 일정 화면에서는 소식 날짜를 남기지 않는다
+	assert.deepEqual(params(written), { tab: 'news', q: '스프링', view: 'support', kind: '프레임워크', sort: 'name' });
+	for (const search of ['?tab=news&view=list&kind=게임&sort=size', '?tab=events&view=support&kind=DB&sort=name']) {
+		const { view, kind, sort } = parseState(search);
+		assert.deepEqual([view, kind, sort], [undefined, undefined, undefined], search);
+	}
+	// 소식 화면에서는 분류와 정렬 없이 날짜만 남긴다
+	assert.deepEqual(params(stateUrl({ tab: 'news', q: '', kind: 'DB', sort: 'name', date: '2026-12-23' })), { tab: 'news', date: '2026-12-23' });
+});
+
 test('자격증은 접수 중, 다음 접수, 일정 없음 순서다', () => {
 	const rows = prepare({ certificates: [
 		{ title: '미발표', rounds: [] },
@@ -56,6 +69,16 @@ test('뉴스 주소의 날짜를 보존하고 잘못된 날짜는 무시한다',
 	assert.equal(parseState('?tab=news&date=2026-02-30').date, undefined);
 });
 
+
+test('소식 단추의 숫자는 검색 중이면 전체에서 맞는 소식 수, 아니면 지금 열린 글의 소식 수다', () => {
+	const post = (date, ...titles) => ({ date, title: '소식', intro: '', items: titles.map(title => ({ title, body: '', sources: [] })) });
+	const posts = [post('2026-12-23', 'Java', 'Go', 'Rust'), post('2026-12-24', 'Java', 'Kotlin')];
+	assert.equal(countNews(posts, { q: '' }), 2);
+	assert.equal(countNews(posts, { q: ' ', date: '2026-12-23' }), 3);
+	// 없는 날짜면 최신 글이 열린다
+	assert.equal(countNews(posts, { q: '', date: '2026-01-01' }), 2);
+	assert.equal(countNews(posts, { q: 'java', date: '2026-12-23' }), 2);
+});
 
 test('뉴스는 검색어를 모두 포함한 글만 최신순으로 보인다', () => {
 	const posts = [{ date: '2026-12-22', title: '개발 소식', intro: '무료 도구', items: [] }, { date: '2026-12-24', title: '개발 뉴스', intro: '무료 행사', items: [] }, { date: '2026-12-23', title: '유료 뉴스', intro: '개발', items: [] }];

@@ -21,9 +21,14 @@ const read = (out, path) => readFileSync(join(out, path), 'utf8');
 const html = (out, path) => read(out, path === '' || path.endsWith('/') ? path + 'index.html' : path);
 const entities = { amp: '&', lt: '<', gt: '>', quot: '"', '#39': "'", apos: "'" };
 const decode = text => text.replace(/&(amp|lt|gt|quot|#39|apos);/g, (_, key) => entities[key]);
-const directAnswer = (out, path) => decode(html(out, path).match(/<p class="answer">([^<]*)<\/p>/)[1]);
+const directAnswer = (out, path) => decode(html(out, path).match(/<p class="answer">([\s\S]*?)<\/p>/)[1].replace(/<[^>]*>/g, ''));
 const metaDescription = (out, path) => decode(html(out, path).match(/<meta name="description" content="([^"]+)"/)[1]);
-const generatedPaths = posts => [...pages.map(page => page.path), newsPage.path, supportPage.path, ...posts.map(post => `news/${post.date}/`)];
+const datedProducts = support => support.products.filter(product => product.versions.some(version => version.end));
+const generatedPaths = (posts, support) => [
+	...pages.map(page => page.path), newsPage.path, supportPage.path,
+	...datedProducts(support).map(product => `${supportPage.path}${product.slug}/`),
+	...posts.map(post => `news/${post.date}/`)
+];
 const graph = text => {
 	const scripts = [...text.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
 	assert.equal(scripts.length, 1);
@@ -86,9 +91,22 @@ const syntheticNews = Array.from({ length: 31 }, (_, index) => ({
 	title: index === 30 ? hostile : '같은 제목의 뉴스', intro: '소개',
 	items: [{ title: hostile, body: '본문 <script>위험</script> & "인용"', sources: [{ name: '원문 & "제목"', url: 'https://example.com/news?a=1&b=2' }] }]
 }));
-const syntheticSupport = { checkedAt: '2026-12-21', products: [
-	{ name: hostile, provider: '기관', url: 'https://example.com/support?a=1&b=2', basis: '기준 <설명>', versions: [{ name: '1', end: '2026-12-23', precision: 'day' }, { name: '2', end: '2027-04', precision: 'month' }] },
-	{ name: '최소 보장', provider: '기관', url: 'javascript:alert(1)', basis: '최소 보장 시점입니다.', versions: [{ name: '3', end: '2029-01', precision: 'month', atLeast: true }] }
+const syntheticSupport = { products: [
+	{
+		slug: 'sample', kind: '도구', name: hostile, provider: '기관', aliases: ['예제', 'sample'],
+		url: 'https://example.com/support?a=1&b=2', basis: '기준 <설명>', checkedAt: '2026-12-19',
+		versions: [{ name: '2', end: '2027-04', precision: 'month' }, { name: '1', end: '2026-12-23', precision: 'day' }]
+	},
+	{
+		slug: 'minimum', kind: '언어', name: '최소 보장', provider: '기관', aliases: ['보장', 'minimum'],
+		url: 'javascript:alert(1)', basis: '최소 보장 시점입니다.', checkedAt: '2026-12-20',
+		versions: [{ name: '3', end: '2029-01', precision: 'month', atLeast: true }]
+	},
+	{
+		slug: 'policy', kind: '도구', name: '정책만 공개', provider: '기관', aliases: ['정책', 'policy'],
+		url: 'https://example.com/policy', basis: '최신 버전만 지원합니다.', checkedAt: '2026-12-21',
+		versions: [{ name: '4', end: null }]
+	}
 ] };
 const synthetic = fixture('synthetic', { data: syntheticData, news: syntheticNews, support: syntheticSupport });
 const longEvent = '긴 행사 이름 '.repeat(30).trim();
@@ -106,9 +124,9 @@ const copyCases = fixture('copy-cases', {
 });
 
 test('모든 정적 페이지는 고유한 머리 정보와 하나의 h1을 가진다', () => {
-	for (const [out, posts] of [[real, news], [synthetic, syntheticNews]]) {
+	for (const [out, posts, support] of [[real, news, SUPPORT], [synthetic, syntheticNews, syntheticSupport]]) {
 		const titles = new Set(), descriptions = new Set(), canonicals = new Set();
-		for (const path of generatedPaths(posts)) {
+		for (const path of generatedPaths(posts, support)) {
 			const text = html(out, path);
 			const title = decode(text.match(/<title>(.*?)<\/title>/)[1]);
 			const description = decode(text.match(/<meta name="description" content="([^"]+)"/)[1]);
@@ -121,6 +139,7 @@ test('모든 정적 페이지는 고유한 머리 정보와 하나의 h1을 가�
 			assert.equal([...text.matchAll(/<h1\b/g)].length, 1, path);
 			for (const property of ['type', 'title', 'description', 'url', 'image', 'image:width', 'image:height', 'locale', 'site_name']) assert.ok(text.includes(`property="og:${property}"`), `${path} ${property}`);
 			for (const asset of ['style.css?v=site-version', 'pages.css?v=site-version', 'favicon.svg', 'feed.xml', 'summary_large_image']) assert.ok(text.includes(asset), `${path} ${asset}`);
+			assert.equal(text.includes('assets/support.css?v=site-version'), path.startsWith(supportPage.path), path);
 			assert.doesNotMatch(text, /<(?:article|header)\b/);
 			titles.add(title); descriptions.add(description); canonicals.add(canonical);
 		}
@@ -282,8 +301,8 @@ function checkLink(out, path, href) {
 }
 
 test('첫 화면 분류 링크와 정적 페이지의 모든 내부 주소 및 앵커가 실제로 있다', () => {
-	for (const [out, posts] of [[real, news], [synthetic, syntheticNews]]) {
-		const generated = generatedPaths(posts);
+	for (const [out, posts, support] of [[real, news, SUPPORT], [synthetic, syntheticNews, syntheticSupport]]) {
+		const generated = generatedPaths(posts, support);
 		const paths = ['', 'about.html', 'privacy.html', '404.html', ...generated];
 		for (const path of paths) {
 			const text = html(out, path);
@@ -335,7 +354,8 @@ test('사이트맵은 실제 페이지와 자료 날짜를 쓰고 0건인 분류
 			if (chosen.length) expected.set(SITE + page.path, date(chosen.map(row => row.checkedAt)));
 		}
 		expected.set(SITE + 'news/', date(posts.map(post => post.date)));
-		expected.set(SITE + supportPage.path, support.checkedAt);
+		expected.set(SITE + supportPage.path, date(support.products.map(product => product.checkedAt)));
+		for (const product of datedProducts(support)) expected.set(`${SITE}${supportPage.path}${product.slug}/`, product.checkedAt);
 		for (const post of posts) expected.set(SITE + `news/${post.date}/`, post.date);
 		assert.equal(entries.length, expected.size);
 		assert.deepEqual(new Map(entries), expected);
@@ -343,16 +363,26 @@ test('사이트맵은 실제 페이지와 자료 날짜를 쓰고 0건인 분류
 	}
 });
 
-test('지원 종료 일정 페이지는 첫 문장에서 다음 종료를 답하고 버전 표, 링크, 확인일을 담는다', () => {
+test('지원 종료 목차의 다음 종료와 제품별 공식 링크, 확인일을 같은 자료에서 가져온다', () => {
 	assert.equal(directAnswer(synthetic, supportPage.path), `2026년 12월 24일 기준으로 다음 종료는 ${hostile} 2, 2027년 4월입니다.`);
-	const text = html(synthetic, supportPage.path);
-	assert.deepEqual([...text.matchAll(/data-status="([^"]+)">/g)].map(match => match[1]), ['지원 종료', '지원 중', '지원 중']);
-	assert.match(text, /<th scope="row" role="rowheader">3<\/th><td role="cell">최소 2029년 1월까지<\/td>/);
-	assert.match(text, /href="https:\/\/example\.com\/support\?a=1&amp;b=2"/);
-	assert.ok(text.includes('기준 &lt;설명&gt;') && text.includes('공식 링크 확인 필요') && !text.includes('<script>태그'));
-	assert.equal([...text.matchAll(/확인일 <time datetime="2026-12-21">/g)].length, 2);
+	const index = html(synthetic, supportPage.path);
+	const sample = html(synthetic, supportPage.path + 'sample/');
+	const minimum = html(synthetic, supportPage.path + 'minimum/');
+	assert.doesNotMatch(index, /<table|<script>태그/);
+	assert.ok(decode(index).includes(hostile));
+	const search = decode(sample.match(/href="([^"]+)"><span>앱에서 검색하기<\/span>/)[1]);
+	assert.equal(search, `../../../?tab=news&view=support&q=${encodeURIComponent(hostile)}`);
+	assert.match(sample, /href="https:\/\/example\.com\/support\?a=1&amp;b=2"/);
+	assert.ok(sample.includes('기준 &lt;설명&gt;') && !sample.includes('<script>태그'));
+	assert.match(sample, /확인일 <time datetime="2026-12-19">/);
+	assert.match(minimum, /<th scope="row" role="rowheader">3<\/th>\s*<td role="cell">최소 2029년 1월까지<\/td>/);
+	assert.match(minimum, /공식 링크 확인 필요/);
+	assert.doesNotMatch(minimum, /href="javascript:/i);
 	assert.match(html(synthetic, newsPage.path), /href="end-of-support\/"/);
-	assert.ok(read(synthetic, 'llms.txt').includes(`](${SITE}${supportPage.path}): 확인일 2026-12-21.`));
+	const llms = read(synthetic, 'llms.txt');
+	assert.ok(llms.includes(`](${SITE}${supportPage.path}): 확인일 2026-12-21.`));
+	assert.ok(llms.includes(`](${SITE}${supportPage.path}sample/): 확인일 2026-12-19.`));
+	assert.ok(!llms.includes(`${SITE}${supportPage.path}policy/`));
 });
 
 test('문자열을 이스케이프하고 안전한 공식 링크만 쓴다', () => {
@@ -402,7 +432,7 @@ test('뉴스 목록과 날짜 글, RSS와 llms 안내서에 실제 소식을 담
 });
 
 test('만든 글에 금지한 문장 부호를 넣지 않는다', () => {
-	for (const path of [...generatedPaths(syntheticNews).map(path => path + 'index.html'), 'llms.txt', 'feed.xml']) assert.doesNotMatch(read(synthetic, path), /[\u00b7\u318d\u2013\u2014]/u, path);
+	for (const path of [...generatedPaths(syntheticNews, syntheticSupport).map(path => path + 'index.html'), 'llms.txt', 'feed.xml']) assert.doesNotMatch(read(synthetic, path), /[\u00b7\u318d\u2013\u2014]/u, path);
 });
 
 test('IndexNow 주소는 사이트맵에서 실제로 달라진 주소만 중복 없이 고른다', () => {

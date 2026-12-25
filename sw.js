@@ -5,9 +5,9 @@ const scope = new URL(self.registration.scope);
 const shell = [
 	'./', 'privacy.html', 'data/news.json', 'assets/favicon.svg', 'assets/icon-192.png',
 	...[
-		'assets/style.css', 'assets/features.css',
+		'assets/style.css', 'assets/features.css', 'assets/support.css',
 		'assets/app.js', 'assets/dom.js', 'assets/record.js', 'assets/news.js',
-		'assets/catalog.js', 'assets/share.js', 'assets/support.js', 'assets/calendar.js', 'assets/links.js', 'assets/dialogs.js', 'assets/ads.js',
+		'assets/catalog.js', 'assets/share.js', 'assets/support.js', 'assets/support-data.js', 'assets/calendar.js', 'assets/links.js', 'assets/dialogs.js', 'assets/ads.js',
 		'data/resources.js', 'data/support.js'
 	].map(path => path + '?v=site-version')
 ];

@@ -3,8 +3,9 @@ import { dirname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { DATA } from '../data/resources.js';
 import { SUPPORT } from '../data/support.js';
-import { prepare, select, safeUrl, validNews, selectNews, stateUrl, todayKorea, validDate, supportSchedule } from '../assets/catalog.js';
+import { prepare, select, safeUrl, validNews, selectNews, stateUrl, todayKorea, validDate } from '../assets/catalog.js';
 import { SITE, SITE_NAME, pages, newsPage, supportPage } from './page-list.mjs';
+import { supportPages } from './support-pages.mjs';
 
 const image = SITE + 'assets/share.png?v=2';
 const newsNotice = 'AI가 자료를 모아 정리한 글입니다. 자세한 내용은 출처의 원문을 확인해 주세요.';
@@ -62,10 +63,10 @@ function uniqueId(base, used) {
 	return id;
 }
 
-function anchors(rows) {
+function anchors(rows, titleOf = row => row.title) {
 	const used = new Set(['main', 'top', 'drawers-title']);
 	return new Map(rows.map(row => {
-		const base = row.title.normalize().toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-+|-+$/g, '') || '자료';
+		const base = titleOf(row).normalize().toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-+|-+$/g, '') || '자료';
 		return [row, uniqueId(base, used)];
 	}));
 }
@@ -136,6 +137,11 @@ function officialLink(url, title) {
 	return href ? `<a class="button" target="_blank" rel="noopener noreferrer" href="${escape(href)}" aria-label="${escape(title)} 공식 링크 (새 창)"><span>공식 링크</span>${arrow}</a>` : '공식 링크 확인 필요';
 }
 
+function source({ url, checkedAt, checked }, title) {
+	const date = validDate(checkedAt) ? `<span class="checked">확인일 ${time(checkedAt, checked)}</span>` : '';
+	return `<p class="source">${officialLink(url, title)}${date}</p>`;
+}
+
 function entry(row, id, today, heading) {
 	const rounds = remainingRounds(row, today);
 	return `<section class="entry" id="${escape(id)}" data-kind="${row.group}">
@@ -145,7 +151,7 @@ function entry(row, id, today, heading) {
 		${resourceFacts(row, rounds)}
 		${roundsTable(rounds)}
 		${paragraph('note', row.note)}
-		<p class="source">${officialLink(row.url, row.title)}${validDate(row.checkedAt) ? `<span class="checked">확인일 ${time(row.checkedAt, row.checked)}</span>` : ''}</p>
+		${source(row, row.title)}
 	</section>`;
 }
 
@@ -205,8 +211,8 @@ function collectionSchema(page, items, text, modified) {
 	};
 }
 
-function breadcrumbs(page, parent) {
-	return [{ name: SITE_NAME, path: '' }, ...(parent ? [parent] : []), page];
+function breadcrumbs(page, parent = []) {
+	return [{ name: SITE_NAME, path: '' }, ...[parent].flat(), page];
 }
 
 function breadcrumbSchema(crumbs) {
@@ -257,6 +263,7 @@ function layout(page, meta, contents, chrome) {
 	<link rel="apple-touch-icon" href="${root}assets/apple-touch-icon.png">
 	<link rel="icon" href="${root}assets/favicon.svg" type="image/svg+xml">
 	<link rel="stylesheet" href="${root}assets/style.css?v=site-version">
+	${page.path.startsWith(supportPage.path) ? `<link rel="stylesheet" href="${root}assets/support.css?v=site-version">` : ''}
 	<link rel="stylesheet" href="${root}assets/pages.css?v=site-version">
 	<link rel="alternate" type="application/rss+xml" title="개발자 뉴스" href="${root}feed.xml">
 	<script type="application/ld+json">${json}</script>
@@ -307,36 +314,6 @@ function newsArticle(post, posts, index, chrome) {
 	return layout(page, meta, contents, chrome);
 }
 
-// 좁은 화면에서 행을 다시 배치해도 표로 읽히도록 역할을 직접 적는다. 첫 화면은 assets/support.js가 같은 모양으로 그린다.
-function supportTable({ name, versions }) {
-	return `<div class="support-frame"><table class="support-table" role="table" aria-label="${escape(name)} 버전별 지원 종료 일정">
-		<thead role="rowgroup"><tr role="row">${['버전', '끝나는 날', '상태'].map(label => `<th scope="col" role="columnheader">${label}</th>`).join('')}</tr></thead>
-		<tbody role="rowgroup">${versions.map(version => `<tr role="row"><th scope="row" role="rowheader">${escape(version.name)}</th><td role="cell">${escape(version.label)}</td><td role="cell"><span class="support-status" data-status="${version.status}">${version.status}</span></td></tr>`).join('\n')}</tbody>
-	</table></div>`;
-}
-
-function supportArticle(support, today, chrome) {
-	const { products, nextText } = supportSchedule(support, today);
-	const answer = `${dateText(today)} 기준으로 ${nextText ? `다음 종료는 ${nextText}입니다.` : '안내할 다음 종료 일정이 없습니다.'}`;
-	const sections = products.map(product => `<section class="entry">
-		<h2>${escape(product.name)}</h2>
-		${paragraph('summary', product.basis)}
-		${supportTable(product)}
-		<p class="source">${officialLink(product.url, product.name)}<span class="checked">확인일 ${time(support.checkedAt)}</span></p>
-	</section>`);
-	const contents = `<div class="landing-head">
-		<h1>${escape(supportPage.heading)}</h1>
-		${paragraph('answer', answer)}
-		${paragraph('about', supportPage.about)}
-	</div>
-	<div class="entries">${sections.join('\n')}</div>`;
-	const schema = {
-		'@type': 'WebPage', url: urlOf(supportPage.path), name: supportPage.heading, description: `${answer} ${supportPage.about}`,
-		isPartOf: { '@id': SITE + '#website' }, dateModified: support.checkedAt
-	};
-	return layout(supportPage, { description: description(answer, ...sentences(supportPage.about)), parent: newsPage, schema }, contents, chrome);
-}
-
 function newsList(posts, chrome) {
 	const text = posts.length ? `날짜별로 정리한 개발자 뉴스는 ${posts.length}편입니다.` : '아직 올라온 개발자 뉴스가 없습니다.';
 	const items = posts.map(post => ({ name: post.title, url: urlOf(`news/${post.date}/`) }));
@@ -362,7 +339,7 @@ export function changedUrls(previous, current) {
 }
 
 const markdown = value => value.replace(/\s+/g, ' ').replace(/[\\\[\]`*_<>]/g, '\\$&');
-function llms(plan, posts, support) {
+function llms(plan, posts, supportPlan) {
 	return `# ${SITE_NAME}
 
 > 개발자를 위한 복지 지원, 행사와 대회, 무료 학습 자료, 자격증, 날짜별 개발자 뉴스를 모은 자료실입니다.
@@ -375,7 +352,7 @@ ${plan.map(page => `- [${markdown(page.heading)}](${urlOf(page.path)}): ${page.r
 
 ## 지원 종료 일정
 
-- [${markdown(supportPage.heading)}](${urlOf(supportPage.path)}): 확인일 ${support.checkedAt}. ${supportPage.about}
+${supportPlan.map(page => `- [${markdown(page.heading)}](${urlOf(page.path)})${page.modified ? `: 확인일 ${page.modified}.` : ''} ${markdown(page.summary)}`).join('\n')}
 
 ## 최근 개발자 뉴스
 
@@ -444,15 +421,18 @@ export function build({ data = DATA, news = JSON.parse(readFileSync(new URL('../
 		write(page.path + 'index.html', layout(page, meta, contents, chrome));
 	}
 	write(newsPage.path + 'index.html', newsList(posts, chrome));
-	write(supportPage.path + 'index.html', supportArticle(support, today, chrome));
+	const supportPlan = supportPages({ support, today, posts, chrome }, {
+		anchors, collectionSchema, dateText, description, escape, latest, layout, paragraph, relativeRoot, source, time, urlOf
+	});
+	for (const page of supportPlan) write(page.path + 'index.html', page.html);
 	posts.forEach((post, index) => write(`news/${post.date}/index.html`, newsArticle(post, posts, index, chrome)));
 	write('sitemap.xml', sitemap([
 		{ path: '', modified: latest([...rows.map(row => row.checkedAt), ...posts.map(post => post.date)]) },
 		{ path: 'about.html' }, ...plan.filter(page => page.rows.length), { path: 'news/', modified: posts[0]?.date },
-		{ path: supportPage.path, modified: support.checkedAt },
+		...supportPlan,
 		...posts.map(post => ({ path: `news/${post.date}/`, modified: post.date }))
 	]));
-	write('llms.txt', llms(plan, posts, support));
+	write('llms.txt', llms(plan, posts, supportPlan));
 	write('feed.xml', feed(posts));
 }
 
