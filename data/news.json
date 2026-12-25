@@ -1,5 +1,89 @@
 [
 	{
+		"date": "2026-12-25",
+		"title": "실행 중인 에이전트에 입력을 추가하는 OpenAI Agents SDK, 편집기에서 쓰는 Crush",
+		"intro": "OpenAI Agents SDK for Python 0.30.0은 실행 중인 에이전트에 후속 입력과 정정 입력을 보낼 수 있게 했고, Crush 1.2.0은 Zed와 JetBrains IDE에서 코딩 에이전트로 쓸 수 있게 됐습니다. Qwen Code 0.31.1에는 답변을 한국어로 번역해 보여 주는 기능이 들어갔습니다. 도메인 조회 장애의 원인을 빨리 찾기 위한 당근의 모니터링 구축기와 AI 진단 리포트로 AWS 비용 개선 후보를 찾은 한화비전의 사례도 함께 소개합니다.",
+		"items": [
+			{
+				"kind": "도구와 서비스",
+				"title": "OpenAI Agents SDK for Python 0.30.0, 실행 중인 에이전트에 입력 추가",
+				"body": "12월 24일 나온 0.30.0부터 RunInputQueue로 실행 중인 에이전트에 후속 입력이나 정정 입력을 보낼 수 있습니다. 정정 입력이 들어오면 안전하게 반복할 수 있는 요청만 중단하고, 그렇지 않으면 대기열에 둡니다. 추론에 24시간 기한을 걸고 저장된 상태에서 재개하는 기능도 베타로 추가됐습니다.",
+				"who": "저장된 실행을 재개하거나 세션 압축, Redis 세션, 샌드박스 스냅샷을 쓰는 경우 호환성을 확인해야 합니다. 추론 기한은 이를 지원하는 최상위 Responses 에이전트와 openai 3.67.0처럼 ResponseReasoningDeadline이 들어 있는 클라이언트가 필요합니다.",
+				"action": "0.29.0은 RunState 스키마 1.29로 저장된 실행을 재개할 수 없으므로, 저장된 실행을 읽는 워커부터 올리고 되돌릴 때도 호환되는 워커를 남겨 두세요. 입력 대기열을 쓴다면 pending_input을 RunState와 따로 저장하세요. Redis 세션을 쓴다면 릴리스 노트에 적힌 명령 권한도 확인하세요.",
+				"sources": [
+					{
+						"name": "OpenAI Agents SDK 0.30.0 릴리스 노트",
+						"url": "https://github.com/openai/openai-agents-python/releases/tag/v0.30.0"
+					}
+				]
+			},
+			{
+				"kind": "도구와 서비스",
+				"title": "Crush 1.2.0, Zed와 JetBrains IDE에서 코딩 에이전트로 사용 가능",
+				"body": "터미널 코딩 에이전트 Crush가 12월 24일 나온 1.2.0에서 Agent Client Protocol을 지원하기 시작했습니다. Zed와 JetBrains IDE처럼 이 프로토콜을 지원하는 편집기에서 Crush를 에이전트로 쓸 수 있습니다. 대화형 세션의 시스템 프롬프트와 도구 설명은 약 21.7k 토큰에서 약 10k 토큰으로 줄었습니다.",
+				"who": "훅이나 설정에서 multiedit, download, crush_logs를 쓰거나, 스크립트로 crush dirs와 crush projects의 출력을 읽는 경우 변경의 영향을 받습니다. lsp_diagnostics를 뺀 LSP 도구 대부분도 이제 직접 켜야 합니다.",
+				"action": "훅의 multiedit는 edit로, download는 fetch로 바꾸세요. download나 crush_logs를 꺼 두었다면 그 설정은 더 이상 효과가 없으므로 fetch나 crush_info를 꺼야 합니다. crush dirs와 crush projects의 결과는 표준 오류가 아닌 표준 출력에서 읽으세요.",
+				"sources": [
+					{
+						"name": "Crush 1.2.0 릴리스 노트",
+						"url": "https://github.com/charmbracelet/crush/releases/tag/v1.2.0"
+					}
+				]
+			},
+			{
+				"kind": "도구와 서비스",
+				"title": "Qwen Code 0.31.1, 답변을 한국어로 번역해 보여 주는 기능 추가",
+				"body": "12월 24일 나온 0.31.1에서 답변을 번역해 보여 주는 표시 번역의 대상 언어에 한국어가 추가됐습니다. 화면에 보이는 내용만 바뀌고, 저장된 대화와 이후 모델에 전달되는 문맥, 복사한 텍스트는 원래 언어로 남습니다. Web Shell에서 재개할 수 있는 세션 기록을 ZIP으로 내보내고 다른 작업 공간으로 가져오는 기능도 들어갔습니다.",
+				"who": "Qwen Code의 터미널 화면이나 Web Shell에서 영어나 중국어 답변을 한국어로 보려는 경우입니다. 한국어와 영어가 섞인 문단은 번역 여부를 잘못 판단할 수 있습니다. 세션 내보내기와 가져오기 메뉴는 데몬이 해당 기능을 지원할 때만 나타납니다.",
+				"action": "0.31.1로 올린 뒤 general.displayLanguage를 ko로 설정하고, 다시 시작해 새 세션을 여세요. ko-KR은 받지 않으므로 ko로 정확히 써야 합니다. 릴리스 노트에는 알려진 호환성 깨짐이 없다고 적혀 있습니다.",
+				"sources": [
+					{
+						"name": "Qwen Code 0.31.1 릴리스 노트",
+						"url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.31.1"
+					},
+					{
+						"name": "Qwen Code 한국어 표시 번역 변경 내역",
+						"url": "https://github.com/QwenLM/qwen-code/pull/21775"
+					},
+					{
+						"name": "Qwen Code 세션 내보내기와 가져오기 변경 내역",
+						"url": "https://github.com/QwenLM/qwen-code/pull/21715"
+					}
+				]
+			},
+			{
+				"kind": "기술 블로그",
+				"title": "당근, 도메인이 조회되지 않는 원인을 빨리 찾기 위한 모니터링",
+				"body": "지난여름 karrotmarket.com이 간헐적으로 조회되지 않았을 때, DNS 위임이 중단된 clientHold 상태가 원인임을 알아내는 데 제보 뒤 약 두 시간이 걸렸습니다. 이후 Route 53의 A와 CNAME 레코드 약 1,100개를 3분마다 리졸버에 직접 조회하고, RDAP으로 도메인의 등록 상태와 만료일도 수집하게 했습니다. DNS 캐시 때문에 조회가 계속 성공하는 동안에도 등록 상태를 보면 hold를 감지할 수 있습니다. 수집이 멈춰도 이전 결과가 정상처럼 보일 수 있어, 마지막 조회 시각으로 수집 지연을 따로 확인합니다.",
+				"sources": [
+					{
+						"name": "당근 기술 블로그",
+						"url": "https://medium.com/daangn/dns-%EC%9D%91%EB%8B%B5%EB%B6%80%ED%84%B0-%EB%8F%84%EB%A9%94%EC%9D%B8-%EB%A7%8C%EB%A3%8C%EA%B9%8C%EC%A7%80-%EB%8B%B9%EA%B7%BC%EC%9D%98-%EB%8F%84%EB%A9%94%EC%9D%B8-%EB%AA%A8%EB%8B%88%ED%84%B0%EB%A7%81-%EA%B5%AC%EC%B6%95%EA%B8%B0-cb4d2d5d89dd"
+					},
+					{
+						"name": "당근 기술 블로그 RSS",
+						"url": "https://medium.com/feed/daangn"
+					}
+				]
+			},
+			{
+				"kind": "기술 블로그",
+				"title": "한화비전, AI 진단 리포트로 AWS 비용 개선 후보 찾기",
+				"body": "한화비전이 WebConnect 운영용 AWS 계정에 AWSops 대시보드를 설치하고, 2026년 4~7월 미국 동부(버지니아 북부) 리전의 환경을 점검한 사례입니다. AI 종합 진단 리포트에서 EC2 인스턴스 세대 전환, EKS 클러스터 통합, Graviton 전환 같은 후보를 찾았습니다. 진단 결과는 확정된 사실이 아니라 검토 대상으로 보고, 적용할 수 있는지는 담당자가 실제 구성과 요구 사항에 비추어 판단합니다. OpenSearch Service의 데이터 정리와 보관 정책을 조정한 뒤에는 저장량과 인스턴스 사용량, 관련 비용이 줄어든 흐름을 확인했습니다.",
+				"sources": [
+					{
+						"name": "AWS 기술 블로그",
+						"url": "https://aws.amazon.com/ko/blogs/tech/awsops-chapter3/"
+					},
+					{
+						"name": "AWS 기술 블로그 RSS",
+						"url": "https://aws.amazon.com/ko/blogs/tech/feed/"
+					}
+				]
+			}
+		]
+	},
+	{
 		"date": "2026-12-24",
 		"title": "Nu HTML Checker와 Grafana의 치명적 취약점, PyMilvus 악성 배포까지 먼저 확인할 보안 소식",
 		"intro": "오늘은 직접 운영하는 서버와 설치된 패키지의 버전부터 확인해 보세요. 뒤쪽에는 GitHub와 Codex의 기본값 변경, 의존성 PR 검토를 다룬 국내 기술 글을 담았습니다.",
