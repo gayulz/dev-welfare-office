@@ -844,6 +844,26 @@ export const DATA = {
 			],
 			"applyStart": null,
 			"applyBy": null
+		},
+		{
+			"applyBy": null,
+			"applyStart": null,
+			"checkedAt": "2026-12-27",
+			"cost": "무료",
+			"note": "무료 멤버는 1명으로 제한되고 공개 저장소의 Git 기여자는 무료이며 무제한입니다.",
+			"provider": "Netlify",
+			"summary": "웹사이트와 앱을 무료로 빌드하고 배포할 수 있는 요금제입니다. 월 300 크레딧 한도 안에서 배포 미리보기와 자체 도메인을 쓸 수 있습니다.",
+			"tags": [
+				"배포",
+				"호스팅",
+				"무료 요금제"
+			],
+			"target": "개인 개발자와 작은 웹 프로젝트",
+			"title": "Netlify 무료 요금제",
+			"url": "https://www.netlify.com/pricing/",
+			"subs": [
+				"무료 개발 도구"
+			]
 		}
 	],
 	"events": [
@@ -1154,26 +1174,26 @@ export const DATA = {
 			"checkedAt": "2026-12-22"
 		},
 		{
-			"title": "인프콘 다시 보기",
-			"subs": [
-				"컨퍼런스"
-			],
+			"title": "인프콘 2024 다시보기",
 			"provider": "인프런",
 			"summary": "인프런의 개발자 행사 인프콘 발표 영상을 무료 강의로 볼 수 있습니다.",
-			"kind": "recurring",
-			"startDate": null,
-			"endDate": null,
-			"applyBy": null,
-			"place": "온라인",
-			"cost": "영상만 무료",
-			"note": "2024년 행사 영상입니다. 인프런에서 수강 신청을 해야 볼 수 있습니다.",
+			"cost": "무료",
+			"note": "2024년 8월 2일 진행된 인프콘 2024 발표 녹화 영상입니다. 인프런에서 무료 바로 수강신청 후 시청할 수 있습니다.",
 			"url": "https://www.inflearn.com/course/%EC%9D%B8%ED%94%84%EC%BD%982024-%EB%8B%A4%EC%8B%9C%EB%B3%B4%EA%B8%B0",
 			"tags": [
 				"국내",
 				"다시 보기",
 				"커리어"
 			],
-			"checkedAt": "2026-12-22"
+			"checkedAt": "2026-12-27",
+			"subs": [
+				"컨퍼런스"
+			],
+			"kind": "recurring",
+			"place": "온라인",
+			"startDate": "2024-08-02",
+			"endDate": null,
+			"applyBy": null
 		},
 		{
 			"title": "AWS Summit Seoul",
@@ -2977,23 +2997,23 @@ export const DATA = {
 		},
 		{
 			"title": "NandGame",
-			"subs": [
-				"체험형 학습"
-			],
 			"provider": "Olav Junker Kjær",
 			"summary": "부품을 끌어다 선으로 이어 NAND 게이트부터 컴퓨터까지 만들며 컴퓨터의 구조를 이해합니다.",
-			"field": "컴퓨터 구조",
-			"language": "영어",
-			"level": "초급부터 중급",
-			"cost": "무료",
-			"note": "한국어 화면은 없고 휴대폰에서는 화면이 매우 작습니다.",
+			"cost": "참가비 안내 없음",
+			"note": "이용료 안내는 없고 후원은 선택 사항입니다. 한국어 화면은 없고 휴대폰에서는 화면이 매우 작습니다.",
 			"url": "https://nandgame.com/",
 			"tags": [
 				"논리회로",
 				"컴퓨터 구조",
 				"NAND"
 			],
-			"checkedAt": "2026-12-24"
+			"checkedAt": "2026-12-27",
+			"subs": [
+				"체험형 학습"
+			],
+			"field": "컴퓨터 구조",
+			"language": "영어",
+			"level": "초급부터 중급"
 		},
 		{
 			"title": "A Neural Network Playground",
@@ -4122,22 +4142,22 @@ export const DATA = {
 			"title": "CSTS 일반등급(SW 테스트 전문가)",
 			"provider": "한국정보통신기술협회(TTA)",
 			"summary": "소프트웨어 테스트의 계획, 설계, 실행, 종료 과정과 테스트 케이스 설계 능력을 검정합니다.",
-			"kind": "국가공인 민간자격",
-			"target": "응시 자격 제한 없음",
-			"validity": "유효기간 없음",
-			"rounds": [],
 			"cost": "70,000원",
-			"note": "한국어 시험입니다. 응시료는 2026년 회차 기준입니다. 2027년 일정은 확인일에 아직 올라오지 않았습니다. 국가공인은 일반등급만 해당합니다.",
+			"note": "응시료 70,000원은 제공된 2026년 일반등급 회차 기준입니다. 국가공인은 일반등급만 해당합니다. 목록 첫 페이지에 보이는 2026년 회차는 모두 접수가 마감되었습니다. 다음 회차 일정은 확인되지 않았습니다.",
 			"url": "https://edu.tta.or.kr/edu/contents.do?key=62",
 			"tags": [
 				"테스트",
 				"QA",
 				"자격증"
 			],
-			"checkedAt": "2026-12-25",
+			"checkedAt": "2026-12-27",
 			"subs": [
 				"국가공인"
-			]
+			],
+			"kind": "국가공인 민간자격",
+			"target": "응시 자격 제한 없음",
+			"validity": "유효기간 없음",
+			"rounds": []
 		},
 		{
 			"title": "COS Pro(코딩전문가자격시험)",
