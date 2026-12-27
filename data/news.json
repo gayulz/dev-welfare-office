@@ -1,5 +1,67 @@
 [
 	{
+		"date": "2026-12-27",
+		"title": "authentik 인증 우회 취약점 CVE 등록, fzf와 Qwen Code 새 버전 출시",
+		"intro": "authentik의 인증 우회 취약점이 CVE로 등록됐습니다. nginx forward-auth 연동이나 연합 OIDC 소스의 JWT를 쓴다면 2026.5.9 또는 2026.8.7로 올렸는지 확인하세요. fzf 0.77.0은 두 번째 미리보기 창을 추가했고, 파일 자리표시자를 따옴표로 감싼 설정은 손봐야 합니다. Qwen Code 0.32.0은 Serve의 Skills 실행 방식을 바꿔, pinSkills를 넣어 요청하는 클라이언트는 Serve를 올리기 전에 먼저 고쳐야 합니다.",
+		"items": [
+			{
+				"kind": "보안",
+				"title": "authentik 인증 우회 취약점 두 건에 CVE 등록, 수정판은 11월 배포",
+				"body": "authentik이 11월 25일 공개한 인증 우회 취약점 두 건이 12월 26일 CVE로 등록됐습니다. CVE-2026-160086은 조작한 경로로 요청을 보내 인증 없이 보호된 자원을 읽고 수정할 수 있는 문제로, CVSS 3.1 점수는 9.1입니다. CVE-2026-160087은 연합 JWT를 사용자 이름만으로 기존 사용자와 연결하는 문제로, 점수는 8.7입니다. 원하는 사용자 이름이 담긴 JWT를 연합 OIDC 소스에서 발급받을 수 있는 공격자는 기존 사용자의 권한으로 동작할 수 있고, 이때 그 사용자의 계정은 서비스 계정으로 전환됩니다.",
+				"who": "authentik 2026.5.9 미만과 2026.8.0 이상 2026.8.7 미만이 대상입니다. CVE-2026-160086은 nginx forward-auth 연동을 쓰는 경우에만, CVE-2026-160087은 OAuth2 제공자가 연합 OIDC 소스의 JWT를 받는 경우에만 해당합니다.",
+				"action": "2026.5.9 또는 2026.8.7로 올리세요. 권고에 우회책은 없으며, 올리기 전까지 nginx forward-auth 연동을 쓰지 말고 연합 OIDC 소스로 설정한 ID 제공자의 사용자가 자기 사용자 이름이나 닉네임을 정하지 못하게 하라고 권합니다.",
+				"sources": [
+					{
+						"name": "authentik 보안 권고 GHSA-55mc-jpww-xm3p",
+						"url": "https://github.com/goauthentik/authentik/security/advisories/GHSA-55mc-jpww-xm3p"
+					},
+					{
+						"name": "authentik 보안 권고 GHSA-6v2c-352p-ghmw",
+						"url": "https://github.com/goauthentik/authentik/security/advisories/GHSA-6v2c-352p-ghmw"
+					},
+					{
+						"name": "CVE-2026-160086 기록",
+						"url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/160xxx/CVE-2026-160086.json"
+					},
+					{
+						"name": "CVE-2026-160087 기록",
+						"url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/160xxx/CVE-2026-160087.json"
+					}
+				]
+			},
+			{
+				"kind": "도구와 서비스",
+				"title": "fzf 0.77.0 출시, 두 번째 미리보기 창과 제외 항목 복원 추가",
+				"body": "12월 26일 나온 fzf 0.77.0에는 --preview와 함께 두 번째 미리보기 명령을 실행하는 --preview2 옵션이 추가됐습니다. 두 창은 기본으로 미리보기 영역을 똑같이 나누며 --preview2-window로 비율을 바꿀 수 있습니다. 제외한 항목을 되돌리는 restore-excluded 동작도 생겼습니다. fzf-tmux의 임시 경로 따옴표 처리와 fzf-preview.sh의 숫자 검증을 보강한 보안 수정도 들어 있습니다.",
+				"who": "{f}, {+f} 같은 파일 자리표시자를 직접 따옴표로 감싼 설정은 fzf가 경로를 자동으로 따옴표 처리하게 되면서 영향을 받습니다. fzf-tmux 보안 수정은 TMPDIR에 공백이나 셸 메타문자가 있는 경우와 관련됩니다. Bash 3에서는 엉뚱한 명령을 지울 수 있어 SHIFT-DELETE 기록 삭제가 꺼졌습니다.",
+				"action": "0.77.0으로 올릴 때 파일 자리표시자를 감싼 따옴표를 지우거나, {+rf}처럼 r 플래그를 붙여 따옴표 없는 경로를 받으세요.",
+				"sources": [
+					{
+						"name": "fzf 0.77.0 릴리스 노트",
+						"url": "https://github.com/junegunn/fzf/releases/tag/v0.77.0"
+					}
+				]
+			},
+			{
+				"kind": "도구와 서비스",
+				"title": "Qwen Code 0.32.0 출시, Serve의 Skills 실행 방식 변경",
+				"body": "12월 26일 나온 Qwen Code 0.32.0에는 Serve의 Skills 실행 방식을 바꾸는 호환성 변경이 있습니다. Serve는 이제 Skills를 턴마다 복사하지 않고 설치된 경로에서 바로 실행합니다. 상대 경로 임포트와 일반적인 탐색, 권한, 훅 동작은 유지되지만, 턴이 실행되는 동안 Skill 파일이 바뀔 수 있습니다.",
+				"who": "Serve 요청에 pinSkills, expectedSkillDigest, requireSessionSkillEffects를 넣거나 응답의 skillDigest, sessionSkillEffectsChecked를 읽는 클라이언트가 해당합니다. pinSkills를 넣은 이전 방식의 요청은 HTTP 400으로 거부됩니다.",
+				"action": "호출하는 쪽을 먼저 고쳐 제거된 필드를 빼고 기능 지원 여부를 확인하게 한 다음, 고정된 턴이 모두 끝난 뒤 Serve를 올리세요. 확장을 고정하려면 서버가 turn_extension_store_lease와 turn_extension_lease_only를 모두 지원하고 해당 세션을 담당하는 브리지도 임대를 지원해야 하며, pinExtensions와 함께 현재 확장 카탈로그 세대를 expectedExtensionGeneration으로 넘겨야 하고 오래된 세대는 HTTP 409로 거부됩니다. 변경 불가능한 Skill 파일이 꼭 필요한 클라이언트는 스냅샷 지원이 없으면 실행을 멈춰야 합니다.",
+				"sources": [
+					{
+						"name": "Qwen Code 0.32.0 릴리스 노트",
+						"url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.32.0"
+					},
+					{
+						"name": "Qwen Code 풀리퀘스트 22323",
+						"url": "https://github.com/QwenLM/qwen-code/pull/22323"
+					}
+				]
+			}
+		]
+	},
+	{
 		"date": "2026-12-26",
 		"title": "Ruby 4.1.0 출시와 HAProxy 워커 중단 취약점 수정",
 		"intro": "Ruby 4.1.0부터 새 JIT 컴파일러 ZJIT를 운영 환경에서 쓸 수 있습니다. HAProxy 3.5에서 do-ocsp-request를 쓴다면 클라이언트 인증서로 워커를 중단시킬 수 있는 취약점이 수정된 3.5.2로 올려야 합니다. 라우트가 많은 앱의 요청 처리 속도를 높인 FastAPI 0.168.5와 Go로 다시 작성한 Distrobox 2.0.0 소식도 담았습니다.",
