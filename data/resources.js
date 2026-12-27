@@ -1893,7 +1893,7 @@ export const DATA = {
 			"field": "클라우드",
 			"language": "한국어",
 			"level": "중급",
-			"cost": "무료",
+			"cost": "참가비 안내 없음",
 			"note": "2022년에 마지막으로 고친 자료라 최신 버전과 명령이 다를 수 있습니다.",
 			"url": "https://subicura.com/k8s/",
 			"tags": [
@@ -1901,7 +1901,7 @@ export const DATA = {
 				"컨테이너",
 				"데브옵스"
 			],
-			"checkedAt": "2026-12-25"
+			"checkedAt": "2026-12-27"
 		},
 		{
 			"title": "Git / GitHub 안내서",
@@ -1913,7 +1913,7 @@ export const DATA = {
 			"field": "클라우드",
 			"language": "한국어",
 			"level": "입문",
-			"cost": "무료",
+			"cost": "참가비 안내 없음",
 			"note": "",
 			"url": "https://subicura.com/git/",
 			"tags": [
@@ -1921,7 +1921,7 @@ export const DATA = {
 				"GitHub",
 				"협업"
 			],
-			"checkedAt": "2026-12-22"
+			"checkedAt": "2026-12-27"
 		},
 		{
 			"title": "코딩테스트 연습",
@@ -2985,7 +2985,7 @@ export const DATA = {
 			"field": "JavaScript",
 			"language": "영어",
 			"level": "초급부터 중급",
-			"cost": "무료",
+			"cost": "참가비 안내 없음",
 			"note": "휴대폰에서는 쓰기 어렵습니다.",
 			"url": "https://www.jsv9000.app/",
 			"tags": [
@@ -2993,7 +2993,7 @@ export const DATA = {
 				"이벤트 루프",
 				"비동기"
 			],
-			"checkedAt": "2026-12-24"
+			"checkedAt": "2026-12-27"
 		},
 		{
 			"title": "NandGame",
