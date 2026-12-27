@@ -115,7 +115,14 @@ const story = title => ({ title, body: '본문', sources: [{ name: '출처', url
 const copyCases = fixture('copy-cases', {
 	data: {
 		benefits: [item('상시 제도', ['국비 재직자']), item('다음 지원', ['국비 구직자'], { applyStart: '2027-01-01', applyBy: '2027-01-31' })],
-		events: [item(longEvent, ['해커톤'], { startDate: '2027-01-02', applyBy: today })]
+		events: [item(longEvent, ['해커톤'], { startDate: '2027-01-02', applyBy: today })],
+		learning: [
+			item('무료 사이트', ['학습 사이트']),
+			item('일부 무료 사이트', ['학습 사이트'], { cost: '일부 무료' }),
+			item('비용 안내 없는 사이트', ['학습 사이트'], { cost: '참가비 안내 없음' }),
+			item('무료 체험', ['체험형 학습']),
+			item('비용 안내 없는 체험', ['체험형 학습'], { cost: '참가비 안내 없음' })
+		]
 	},
 	news: [
 		{ date: '2026-12-23', title: '설명 확인', intro: '오늘의 소식을 정리했습니다.', items: [story('첫 번째 소식'), story(longStory)] },
@@ -273,6 +280,11 @@ test('학습 직답은 자료 수와 전체 무료 여부를 자연스럽게 안
 	assert.equal(directAnswer(synthetic, 'learning/'), '2026년 12월 24일 기준으로 무료 학습 자료 5건을 안내합니다. 이 가운데 4건은 전부 무료이고 1건은 일부만 무료입니다.');
 	assert.equal(directAnswer(synthetic, 'learning/sites/'), '2026년 12월 24일 기준으로 학습 사이트 4건을 안내합니다. 이 가운데 3건은 전부 무료이고 1건은 일부만 무료입니다.');
 	assert.equal(directAnswer(synthetic, 'learning/university/'), '2026년 12월 24일 기준으로 대학 강의 1건을 안내합니다. 모두 무료입니다.');
+});
+
+test('비용 안내가 없는 학습 자료를 일부 무료로 세지 않는다', () => {
+	assert.equal(directAnswer(copyCases, 'learning/sites/'), '2026년 12월 24일 기준으로 학습 사이트 3건을 안내합니다. 이 가운데 1건은 전부 무료이고 1건은 일부만 무료입니다. 1건은 비용 안내가 없습니다.');
+	assert.equal(directAnswer(copyCases, 'learning/interactive/'), '2026년 12월 24일 기준으로 체험형 학습 2건을 안내합니다. 이 가운데 1건은 전부 무료입니다. 1건은 비용 안내가 없습니다.');
 });
 
 test('긴 설명은 문장과 소식 제목을 통째로 빼고 뉴스 설명을 날짜로 시작한다', () => {

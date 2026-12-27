@@ -87,7 +87,11 @@ function answer(page, today) {
 	}
 	if (tab === 'learning') {
 		const free = rows.filter(row => row.free).length;
-		return [count, free === rows.length ? '모두 무료입니다.' : `이 가운데 ${free}건은 전부 무료이고 ${rows.length - free}건은 일부만 무료입니다.`];
+		const unknown = rows.filter(row => row.cost === '참가비 안내 없음').length;
+		const partial = rows.length - free - unknown;
+		const result = [count, free === rows.length ? '모두 무료입니다.' : `이 가운데 ${free}건은 전부 무료${partial ? `이고 ${partial}건은 일부만 무료` : ''}입니다.`];
+		if (unknown) result.push(`${unknown}건은 비용 안내가 없습니다.`);
+		return result;
 	}
 	const rounds = rows.flatMap(row => remainingRounds(row, today).map(round => ({ row, round })));
 	if (!rounds.length) return [count, '응시 일정은 각 공식 페이지에서 확인해야 합니다.'];
