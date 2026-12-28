@@ -1,5 +1,109 @@
 [
 	{
+		"date": "2026-12-28",
+		"title": "Adoptium 보안 사고 조사와 Flask-CORS 취약점, Ruby 4.1.0 출시",
+		"intro": "Temurin JDK를 배포하는 Adoptium이 빌드와 배포 인프라 보안 사고를 조사하고 있어, 해당 apt 저장소를 쓴다면 신규 설치와 업그레이드를 잠시 멈추는 것이 좋습니다. Flask-CORS의 출처 검사 우회 취약점은 아직 수정판이 없어 허용 출처 설정을 직접 점검해야 하고, asdf는 폴더 삭제로 이어질 수 있는 취약점을 0.20.3에서 고쳤습니다. 권한 승인 점검 명령을 더한 pnpm 12.31.0과 ZJIT가 실사용 준비를 마친 Ruby 4.1.0 소식도 함께 전합니다.",
+		"items": [
+			{
+				"kind": "보안",
+				"title": "Temurin JDK 배포하는 Adoptium, 빌드와 배포 인프라 보안 사고 조사 중",
+				"body": "Adoptium이 빌드와 배포 인프라에 영향을 준 보안 사고를 조사하고 있으며, 영향을 받은 비밀 키를 교체하고 예방 차원에서 멈췄던 API를 복구했다고 알렸습니다. StepSecurity 분석에 따르면 12월 24일 봇 계정 두 개가 저장소 11곳에 되돌린 것을 포함해 커밋 61개를 올렸고, 여기에 CI 비밀 값을 공개 작업 로그에 출력하는 워크플로가 들어 있었습니다. Temurin 17.0.21.1+2 Linux x64의 마켓플레이스 링크를 외부 호스트로 바꾼 변경도 저장소에 4분 10초 동안 남아 있었지만, 마켓플레이스 API가 바뀐 링크를 실제로 제공했는지와 제공한 기간은 확인되지 않았습니다. StepSecurity가 확인한 JDK 8, 11, 17, 21, 25, 27의 최신 GitHub 배포 파일은 12월 8일 이후 바뀌지 않았지만, 공격자가 Temurin 배포용 GPG 키를 얻었는지는 알 수 없다고 밝혔습니다.",
+				"who": "packages.adoptium.net의 apt 저장소를 쓰는 환경이 가장 위험하다고 StepSecurity는 평가했습니다. 12월 24일에 adoptium.net 마켓플레이스 페이지나 마켓플레이스 API를 통해 Temurin 17.0.21.1+2 Linux x64를 내려받은 경우와 adoptopenjdk Docker 이미지를 쓰는 경우도 점검 대상입니다.",
+				"action": "StepSecurity는 Adoptium이 배포용 인증 정보 교체와 저장소 내용 점검을 확인해 줄 때까지 해당 apt 저장소의 신규 설치와 업그레이드를 멈추고, dnf와 yum은 gpgcheck=1을 유지하고 zypper는 pkg_gpgcheck=1도 설정하라고 권합니다. actions/setup-java v6에서는 verify-signature를 true로 켜고, adoptopenjdk 이미지는 12월 24일 이전의 정상 다이제스트로 고정한 뒤 eclipse-temurin으로 옮길 계획을 세우세요. 12월 24일에 마켓플레이스 페이지나 API를 통해 받은 Temurin 17.0.21.1+2 Linux x64 파일은 GPG 서명과 체크섬을 확인하되, 체크섬만으로는 파일이 손상되지 않았다는 점만 알 수 있습니다.",
+				"sources": [
+					{
+						"name": "Adoptium 홈페이지 공지 배너",
+						"url": "https://raw.githubusercontent.com/adoptium/adoptium.net/main/src/components/Banner/banners.ts"
+					},
+					{
+						"name": "Adoptium 공지 배너 풀리퀘스트 1606",
+						"url": "https://github.com/adoptium/adoptium.net/pull/1606"
+					},
+					{
+						"name": "StepSecurity 분석",
+						"url": "https://www.stepsecurity.io/blog/adoptium-ci-compromise-bot-accounts-release-secrets-azure-temurin"
+					}
+				]
+			},
+			{
+				"kind": "보안",
+				"title": "Flask-CORS 출처 검사 우회 취약점 CVE 등록, 수정판은 아직 없음",
+				"body": "Flask-CORS가 정규식으로 적은 허용 출처를 검사할 때 Origin 헤더의 앞부분만 맞춰 보는 문제가 12월 27일 CVE-2026-160572로 등록됐습니다. 허용한 패턴으로 시작하는 도메인을 공격자가 쓰면 출처 제한을 우회할 수 있습니다. 예를 들어 https?://example.com이라는 패턴은 https://example.com.evil.test도 허용합니다. 점수는 CVSS 4.0 기준 7.1, CVSS 3.1 기준 6.5입니다.",
+				"who": "Flask-CORS 6.0.5 이하에서 origins에 정규식을 쓰는 경우가 대상이며, http://localhost:*처럼 별표가 섞인 값도 정규식으로 처리됩니다. 공격자가 인증된 응답까지 읽을 수 있는 것은 supports_credentials를 켠 경우입니다. origins를 별표 하나로만 두었거나 일반 문자열로 적은 출처는 이 문제의 영향을 받지 않습니다.",
+				"action": "PyPI 최신 버전인 6.0.5도 영향을 받고 수정 풀리퀘스트 418은 아직 병합되지 않아 올릴 버전이 없으니, 가능하면 허용할 출처를 일반 문자열로 적으세요. 정규식이 필요하면 (?:패턴)\\Z처럼 패턴 전체를 묶은 뒤 끝을 고정해야 하며, 선택지 연산자 |가 있는 패턴은 묶지 않고 끝에 $나 \\Z만 붙이면 일부 선택지가 고정되지 않습니다. http://localhost:*의 별표는 임의의 포트가 아니라 콜론의 반복을 뜻하므로, 모든 포트를 허용하려면 http://localhost:\\d+로 고친 뒤 끝을 고정하고 일부 포트만 필요하면 그 범위에 맞게 적으세요.",
+				"sources": [
+					{
+						"name": "CVE-2026-160572 기록",
+						"url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/160xxx/CVE-2026-160572.json"
+					},
+					{
+						"name": "VulnCheck 보안 권고",
+						"url": "https://www.vulncheck.com/advisories/flask-cors-through-6.0.5-cors-origin-bypass-via-unanchored-regex-match"
+					},
+					{
+						"name": "Flask-CORS 이슈 417",
+						"url": "https://github.com/corydolphin/flask-cors/issues/417"
+					},
+					{
+						"name": "Flask-CORS 풀리퀘스트 418",
+						"url": "https://github.com/corydolphin/flask-cors/pull/418"
+					},
+					{
+						"name": "Flask-CORS PyPI 배포 정보",
+						"url": "https://pypi.org/pypi/flask-cors/json"
+					}
+				]
+			},
+			{
+				"kind": "보안",
+				"title": "asdf 0.20.3, 악성 .tool-versions로 폴더가 삭제될 수 있는 취약점 수정",
+				"body": "버전 관리 도구 asdf의 경로 조작 취약점이 12월 26일 CVE-2026-160391로 등록됐습니다. 공격자가 상위 경로를 넣은 버전 문자열을 .tool-versions 파일에 담아 커밋해 두면, asdf install이 실패할 때 asdf 데이터 디렉터리 밖의 디렉터리가 하위 내용까지 삭제될 수 있습니다. CVSS 3.1 점수는 7.1, CVSS 4.0 점수는 6.9입니다. 12월 24일 나온 0.20.3은 버전을 항상 경로 한 단계로만 다루고, 제어 문자가 든 .tool-versions 줄을 무시합니다.",
+				"who": "asdf 0.20.3 미만을 쓰면서 악성 .tool-versions 파일이 든 저장소에서 asdf install을 실행하는 경우가 해당합니다.",
+				"action": "0.20.3으로 올리세요. CVE 기록에 별도의 우회책은 없습니다.",
+				"sources": [
+					{
+						"name": "CVE-2026-160391 기록",
+						"url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/160xxx/CVE-2026-160391.json"
+					},
+					{
+						"name": "asdf 0.20.3 릴리스 노트",
+						"url": "https://github.com/asdf-vm/asdf/releases/tag/v0.20.3"
+					},
+					{
+						"name": "asdf 변경 기록",
+						"url": "https://raw.githubusercontent.com/asdf-vm/asdf/master/CHANGELOG.md"
+					}
+				]
+			},
+			{
+				"kind": "도구와 서비스",
+				"title": "pnpm 12.31.0 출시, 권한 승인 점검 명령과 보안 수정 추가",
+				"body": "12월 25일 나온 pnpm 12.31.0에 승인을 기다리는 권한이 있는 의존성이 설치돼 있으면 실패하는 pnpm permissions check 명령이 추가됐습니다. 공유 lockfile을 쓰는 워크스페이스에서는 pnpm fetch --filter가 프로젝트의 package.json 없이 pnpm-lock.yaml만으로 경로와 의존 관계 선택자를 해석해, Docker 빌드에서 lockfile만 복사한 뒤 의존성을 받을 수 있습니다. 보안 수정으로 레지스트리 URL에 든 인증 정보를 다른 컴퓨터의 일반 HTTP 레지스트리로 보내지 않게 됐고, minimumReleaseAge는 레지스트리에 날짜가 있는 모든 버전에 적용됩니다.",
+				"who": "인증 정보를 URL에 넣어 다른 컴퓨터의 일반 HTTP 레지스트리에 접속하는 환경은 영향을 받으며, HTTPS와 루프백 주소에는 인증 정보를 계속 보냅니다. workspace:* 같은 의존성이 이름과 버전이 모두 같은 워크스페이스 프로젝트 두 개와 맞으면 pnpm install이 실패하고, 필요한 lockfile이 없거나 배포 대상의 package.json과 맞지 않으면 pnpm deploy --frozen-lockfile도 실패합니다. ignoreScripts가 true이면 pnpm run과 pnpm test 같은 단축 명령이 pre와 post 스크립트를 건너뜁니다.",
+				"action": "12.31.0으로 올리기 전에 이름과 버전이 모두 같은 워크스페이스 프로젝트가 있는지, 배포에 쓰는 lockfile이 package.json과 맞는지 확인하세요. 새 권한 요청을 CI에서 잡으려면 pnpm permissions check를 추가하세요.",
+				"sources": [
+					{
+						"name": "pnpm 12.31.0 릴리스 노트",
+						"url": "https://github.com/pnpm/pnpm/releases/tag/v12.31.0"
+					}
+				]
+			},
+			{
+				"kind": "도구와 서비스",
+				"title": "Ruby 4.1.0 출시, ZJIT 실사용 준비 완료와 메모리 사용량 감소",
+				"body": "12월 25일 Ruby 4.1.0이 나왔고, JIT 컴파일러 ZJIT가 실사용 준비를 마쳤습니다. 12월 22일 기준 rubybench에서 ZJIT는 마이크로벤치마크를 뺀 49개 중 30개에서 YJIT보다 빨랐지만, 실제 애플리케이션에 가까운 16개에서는 평균 약 3% 느렸습니다. railsbench 메모리 사용량은 96MB로 Ruby 4.0보다 16% 적습니다. GC가 Ractor별로 동작하게 되어, 워커 16개로 JSON을 파싱하는 벤치마크에서 Ruby 4.0의 Ractor보다 8.6배 빨랐습니다.",
+				"who": "모든 Regexp 인스턴스와 Symbol#to_s가 반환하는 문자열이 동결되고 ObjectSpace._id2ref가 제거돼, 이를 수정하거나 호출하는 코드가 영향을 받습니다. prism, tsort, win32-registry는 번들 gem으로 바뀌었고 net-ftp와 net-pop은 더 이상 함께 제공되지 않습니다. ZJIT는 x86-64와 arm64의 macOS, Linux, BSD에서 지원되며 빌드하려면 Rust 1.85.0 이상이 필요합니다.",
+				"action": "Bundler를 쓴다면 필요한 prism, tsort, win32-registry를 Gemfile에 적고, net-ftp와 net-pop은 rubygems.org에서 따로 설치하세요. YJIT 사용자는 --zjit로 ZJIT를 켜서 비교한 뒤 자신의 애플리케이션에서 더 빠른 쪽을 쓰면 됩니다.",
+				"sources": [
+					{
+						"name": "Ruby 4.1.0 공식 발표",
+						"url": "https://www.ruby-lang.org/en/news/2026/12/25/ruby-4-1-0-released/"
+					}
+				]
+			}
+		]
+	},
+	{
 		"date": "2026-12-27",
 		"title": "authentik 인증 우회 취약점 CVE 등록, fzf와 Qwen Code 새 버전 출시",
 		"intro": "authentik의 인증 우회 취약점이 CVE로 등록됐습니다. nginx forward-auth 연동이나 연합 OIDC 소스의 JWT를 쓴다면 2026.5.9 또는 2026.8.7로 올렸는지 확인하세요. fzf 0.77.0은 두 번째 미리보기 창을 추가했고, 파일 자리표시자를 따옴표로 감싼 설정은 손봐야 합니다. Qwen Code 0.32.0은 Serve의 Skills 실행 방식을 바꿔, pinSkills를 넣어 요청하는 클라이언트는 Serve를 올리기 전에 먼저 고쳐야 합니다.",
