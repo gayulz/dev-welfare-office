@@ -1,5 +1,95 @@
 [
 	{
+		"date": "2026-12-29",
+		"title": "Cacti 관리자 계정 생성 취약점 공개, Nodemailer와 node-forge는 보안 수정",
+		"intro": "Cacti를 nginx와 PHP-FPM으로 운영한다면 아직 수정판이 없으니 nginx 설정부터 확인하세요. Nodemailer 11.4.1은 메일 비밀번호가 평문으로 노출될 수 있는 문제를, node-forge 1.5.0은 인증서 체인 검증 취약점을 고쳤습니다. top_k와 minmax를 추가한 NumPy 2.6.0 출시 소식과 토스뱅크가 서류 OCR을 직접 만들어 등록 업무 시간을 줄인 과정도 함께 전합니다.",
+		"items": [
+			{
+				"kind": "보안",
+				"title": "Cacti, 로그인 없이 관리자 계정을 만들 수 있는 취약점 공개, 수정판은 아직 없음",
+				"body": "Cacti를 nginx와 PHP-FPM으로 운영할 때 로그인하지 않은 방문자가 영구 관리자 계정을 만들 수 있는 취약점이 12월 27일 공개됐습니다. nginx가 요청받은 PHP 파일이 실제로 있는지 확인하지 않을 때 생기는 문제입니다. 계정을 만들지 않고도 기기의 SNMP community 값을 읽을 수 있습니다. CVSS 3.1 점수는 9.8이며, 권고는 nginx 조건을 공격 복잡도 높음으로 보면 8.1이라고 설명합니다.",
+				"who": "권고에 적힌 영향 범위는 Cacti 1.2.0 이상 1.2.31 이하이며, develop 브랜치도 해당합니다. Rocky 9의 패키지에 든 기본 서버 설정과 nginx가 공개한 PHP 예시가 파일 확인이 없는 설정에 해당합니다. 파일 확인을 넣은 nginx, cgi.fix_pathinfo=0 설정, 자체 nginx 파일을 쓰는 EPEL 패키지 1.2.30-2.el9에서는 공격이 막힙니다.",
+				"action": "올릴 수 있는 수정 버전이 없으니 nginx의 PHP location에 if (!-f $document_root$fastcgi_script_name) { return 404; }를 넣어 파일이 있는지 확인하게 하세요. Cacti의 nginx 안내대로 설치했다면 패키지에 딸려 온 기본 서버 설정도 제거하세요. 권고에 실린 코드 수정안은 1.2.31에서만 시험했고 develop이나 플러그인 환경에서는 시험하지 않았습니다.",
+				"sources": [
+					{
+						"name": "Cacti 보안 권고 GHSA-qpc4-4j9q-wc9g",
+						"url": "https://github.com/Cacti/cacti/security/advisories/GHSA-qpc4-4j9q-wc9g"
+					}
+				]
+			},
+			{
+				"kind": "보안",
+				"title": "Nodemailer 11.4.1, 메일 비밀번호가 평문으로 노출될 수 있는 취약점 수정",
+				"body": "Nodemailer의 일부 메일 서비스 프리셋이 STARTTLS를 강제하지 않던 문제가 12월 27일 CVE-2026-160626으로 등록됐습니다. 네트워크 경로에 있는 공격자가 서버 응답에서 STARTTLS 안내를 지우면 비밀번호나 API 키가 암호화 없이 전송되고, 메일 내용도 읽히거나 바뀔 수 있습니다. 점수는 CVSS 4.0 기준 8.3, CVSS 3.1 기준 6.5입니다. 같은 날 나온 11.4.1은 서비스 31개의 프리셋에 requireTLS를 추가했습니다.",
+				"who": "11.4.1 미만에서 requireTLS가 빠진 STARTTLS 프리셋을 service 옵션으로 고르고 auth를 함께 쓰면서, requireTLS도 직접 켜지 않은 경우가 대상입니다. Outlook365, SendGrid, iCloud, Postmark, Mailjet, Naver 등이 이런 프리셋입니다. Gmail처럼 처음부터 TLS로 연결하는 465번 포트 프리셋과 Proton, BOL처럼 requireTLS가 이미 설정된 프리셋은 영향을 받지 않습니다.",
+				"action": "11.4.1로 올리고, 바로 올리기 어렵다면 전송 옵션에 requireTLS: true를 넣으세요. 11.4.1부터 STARTTLS를 요구하는 프리셋은 서버가 STARTTLS를 제공하지 않으면 ETLS 오류로 발송이 실패하고 service 옵션과 함께 이 요구를 끌 수 없으며, 로컬 테스트 도구인 MailDev는 암호화 연결을 요구하지 않는 예외입니다. DebugMail, DynectEmail, mail.ee, Mailosaur는 개발진이 STARTTLS 지원 여부를 확인하지 못했으니 올린 뒤 발송되는지 확인하세요.",
+				"sources": [
+					{
+						"name": "Nodemailer 보안 권고 GHSA-66j7-cqp9-q65m",
+						"url": "https://github.com/nodemailer/nodemailer/security/advisories/GHSA-66j7-cqp9-q65m"
+					},
+					{
+						"name": "Nodemailer 11.4.1 릴리스 노트",
+						"url": "https://github.com/nodemailer/nodemailer/releases/tag/v11.4.1"
+					},
+					{
+						"name": "CVE-2026-160626 기록",
+						"url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/160xxx/CVE-2026-160626.json"
+					}
+				]
+			},
+			{
+				"kind": "보안",
+				"title": "node-forge 1.5.0, 인증서 체인 검증 취약점 등 보안 문제 여러 건 수정",
+				"body": "12월 27일 나온 node-forge 1.5.0이 인증서 체인을 검증할 때 서명 확인 작업량을 제한하지 않던 CVE-2026-159083을 고쳤습니다. RSA 공개 지수가 큰 인증서 47개로 만든 64 KB짜리 체인 하나가 이벤트 루프를 10초 이상 막을 수 있으며, CVSS 3.1 점수는 7.5입니다. http.createClient()의 기본 호스트 검사가 인증서의 subjectAltName을 무시하고 일반 이름만 비교하던 문제도 함께 고쳤습니다.",
+				"who": "CVE-2026-159083은 1.5.0 미만에서 외부가 보낸 인증서 체인을 pki.verifyCertificateChain()으로 검증하는 경우에 해당하며, forge.tls는 클라이언트와 verifyClient를 켠 서버가 대상입니다. 호스트 검사 문제는 forge.http나 forge.xhr를 쓰는 경우와 README의 forge.tls 클라이언트 예제에 있던 호스트 검사를 복사해 쓴 경우에 해당합니다.",
+				"action": "1.5.0으로 올리고, README 예제의 호스트 검사를 복사해 썼다면 verify 콜백도 직접 고치세요. 바로 올리기 어렵다면 pki.verifyCertificateChain()을 호출하기 전에 인증서 수와 공개 지수 크기를 제한할 수 있지만, forge.tls에는 우회책이 없습니다. 1.5.0이 허용하는 체인은 통상적인 공개 지수 65537을 쓸 때 2048비트 키로 약 480개, 4096비트 키로 약 120개까지이고 공개 지수가 더 크면 더 짧은 체인도 거부될 수 있으니, 긴 체인을 쓴다면 미리 확인하세요.",
+				"sources": [
+					{
+						"name": "node-forge 보안 권고 GHSA-6jp5-wpxx-g65c",
+						"url": "https://github.com/digitalbazaar/forge/security/advisories/GHSA-6jp5-wpxx-g65c"
+					},
+					{
+						"name": "node-forge 변경 기록",
+						"url": "https://raw.githubusercontent.com/digitalbazaar/forge/main/CHANGELOG.md"
+					},
+					{
+						"name": "CVE-2026-159083 기록",
+						"url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/159xxx/CVE-2026-159083.json"
+					}
+				]
+			},
+			{
+				"kind": "도구와 서비스",
+				"title": "NumPy 2.6.0 출시, top_k와 minmax 추가하고 오래된 기능 제거",
+				"body": "12월 28일 나온 NumPy 2.6.0에 축마다 가장 크거나 작은 값 k개를 돌려주는 top_k와, 최솟값과 최댓값을 한 번에 구하는 minmax가 추가됐습니다. 벤치마크한 작은 배열 집계의 호출 시간은 약 30~50% 줄었으며, 이 수치는 서브클래스가 아닌 ndarray를 입력했을 때의 결과입니다. Android, iOS, Emscripten/Pyodide용 wheel도 제공합니다.",
+				"who": "Python 3.12 이상에서 쓸 수 있습니다. numpy.linalg.qr의 full, f, economic, e 모드나 numpy.typing.mypy_plugin을 쓰는 코드는 해당 기능이 제거돼 영향을 받습니다. numpy.intersect1d는 부호 있는 정수 배열과 uint64 배열을 함께 넣으면 float64 대신 int64를 반환합니다.",
+				"action": "올리기 전에 코드에서 numpy.linalg.qr의 제거된 모드를 쓰는 곳이 있는지 확인하고, mypy 설정에서 numpy.typing.mypy_plugin을 빼세요.",
+				"sources": [
+					{
+						"name": "NumPy 2.6.0 릴리스 노트",
+						"url": "https://raw.githubusercontent.com/numpy/numpy/v2.6.0/doc/source/release/2.6.0-notes.rst"
+					},
+					{
+						"name": "NumPy 2.6.0 PyPI 배포 정보",
+						"url": "https://pypi.org/pypi/numpy/2.6.0/json"
+					}
+				]
+			},
+			{
+				"kind": "기술 블로그",
+				"title": "토스뱅크, 서류 OCR을 직접 만들어 등록 업무 시간을 58%와 36% 줄인 과정",
+				"body": "토스뱅크가 서류의 값을 읽어 업무 화면에 미리 채우고 담당자가 확인한 뒤 등록하는 OCR을 직접 만든 과정을 공개했습니다. 페이지 분류, 필드 검출, 글자 검출, 글자 인식, 후처리의 다섯 단계로 나누고, 처리에 길게는 수십 초가 걸려 동기 API 대신 Kafka 컨슈머 구조를 골랐으며 모델 추론은 Triton에 맡겼습니다. 등록 업무 시간은 모든 장의 양식이 정해진 업무에서 58%, 양식이 없는 장이 섞인 업무에서 36% 줄었습니다. 운영 중에는 사람이 확정한 값과 OCR 결과를 비교해 글자 오류율을 재고, 평균이 기준선을 넘으면 알람을 받아 원인을 확인합니다.",
+				"sources": [
+					{
+						"name": "토스 기술 블로그",
+						"url": "https://toss.tech/article/paper-zero-6"
+					}
+				]
+			}
+		]
+	},
+	{
 		"date": "2026-12-28",
 		"title": "Adoptium 보안 사고 조사와 Flask-CORS 취약점, Ruby 4.1.0 출시",
 		"intro": "Temurin JDK를 배포하는 Adoptium이 빌드와 배포 인프라 보안 사고를 조사하고 있어, 해당 apt 저장소를 쓴다면 신규 설치와 업그레이드를 잠시 멈추는 것이 좋습니다. Flask-CORS의 출처 검사 우회 취약점은 아직 수정판이 없어 허용 출처 설정을 직접 점검해야 하고, asdf는 폴더 삭제로 이어질 수 있는 취약점을 0.20.3에서 고쳤습니다. 권한 승인 점검 명령을 더한 pnpm 12.31.0과 ZJIT가 실사용 준비를 마친 Ruby 4.1.0 소식도 함께 전합니다.",
