@@ -75,7 +75,7 @@ export const DATA = {
 				"고용보험",
 				"급여"
 			],
-			"checkedAt": "2026-12-22"
+			"checkedAt": "2026-12-29"
 		},
 		{
 			"title": "청년도전지원사업",
@@ -93,7 +93,7 @@ export const DATA = {
 				"구직단념",
 				"참여수당"
 			],
-			"checkedAt": "2026-12-22"
+			"checkedAt": "2026-12-29"
 		},
 		{
 			"title": "AI·SW마에스트로",
@@ -111,7 +111,7 @@ export const DATA = {
 				"장학금",
 				"멘토링"
 			],
-			"checkedAt": "2026-12-22"
+			"checkedAt": "2026-12-29"
 		},
 		{
 			"title": "42경산",
@@ -165,7 +165,7 @@ export const DATA = {
 				"바우처",
 				"마음건강"
 			],
-			"checkedAt": "2026-12-22"
+			"checkedAt": "2026-12-29"
 		},
 		{
 			"title": "근로자지원프로그램(EAP) 상담",
@@ -183,7 +183,7 @@ export const DATA = {
 				"재직자",
 				"중소기업"
 			],
-			"checkedAt": "2026-12-22"
+			"checkedAt": "2026-12-29"
 		},
 		{
 			"title": "GitHub Student Developer Pack",
@@ -201,7 +201,7 @@ export const DATA = {
 				"개발도구",
 				"GitHub"
 			],
-			"checkedAt": "2026-12-22"
+			"checkedAt": "2026-12-29"
 		},
 		{
 			"title": "GitHub Copilot Free",
@@ -218,7 +218,7 @@ export const DATA = {
 				"AI도구",
 				"무료요금제"
 			],
-			"checkedAt": "2026-12-22"
+			"checkedAt": "2026-12-29"
 		},
 		{
 			"title": "JetBrains 비상업용 무료 라이선스",
@@ -236,7 +236,7 @@ export const DATA = {
 				"개인프로젝트",
 				"비상업"
 			],
-			"checkedAt": "2026-12-22"
+			"checkedAt": "2026-12-29"
 		},
 		{
 			"title": "JetBrains 오픈소스 개발 라이선스",
@@ -254,7 +254,7 @@ export const DATA = {
 				"IDE",
 				"기여자"
 			],
-			"checkedAt": "2026-12-22"
+			"checkedAt": "2026-12-29"
 		},
 		{
 			"title": "Azure for Students",
@@ -272,7 +272,7 @@ export const DATA = {
 				"대학생",
 				"크레딧"
 			],
-			"checkedAt": "2026-12-22"
+			"checkedAt": "2026-12-29"
 		},
 		{
 			"title": "Oracle Cloud Always Free",
@@ -290,7 +290,7 @@ export const DATA = {
 				"서버",
 				"상시무료"
 			],
-			"checkedAt": "2026-12-22"
+			"checkedAt": "2026-12-29"
 		},
 		{
 			"title": "Cloudflare Workers 무료 요금제",
@@ -326,25 +326,27 @@ export const DATA = {
 				"응시료",
 				"청년"
 			],
-			"checkedAt": "2026-12-22"
+			"checkedAt": "2026-12-29"
 		},
 		{
-			"title": "국가인적자원개발컨소시엄 훈련",
-			"provider": "고용노동부, 한국산업인력공단",
-			"summary": "훈련시설을 갖춘 기업과 기관이 협약을 맺은 중소기업 재직자에게 맞춤형 훈련을 제공합니다. 디지털 분야와 AI 특화 공동훈련센터도 있습니다.",
+			"title": "국가인적자원개발컨소시엄훈련",
+			"provider": "고용노동부",
+			"summary": "중소기업 재직근로자의 직업훈련 참여를 넓히기 위해 훈련 컨소시엄에 참여한 기업에 공동훈련 인프라와 훈련비를 지원합니다. 하이테크형 공동훈련은 DX 등 산업 변화에 맞춘 신기술 첨단분야 훈련을 다룹니다.",
 			"target": "공동훈련센터 협약기업의 재직근로자(채용예정자 훈련도 있음)",
 			"cost": "본인 부담 안내 없음",
-			"note": "회사가 공동훈련센터와 협약을 맺어야 합니다. 본인과 회사의 부담액은 과정마다 확인해야 합니다.",
+			"note": "훈련 컨소시엄(협약)에 참여한 기업의 근로자가 대상입니다. 본인과 회사의 부담액은 본문에 없으므로 과정별 안내에서 확인해야 합니다. 과정 목록의 2026-12-29 날짜는 개강일이며 사업 신청 접수 시작일이 아닙니다.",
 			"url": "https://www.work24.go.kr/hr/a/a/1100/trnnCrsInf7.do?pageId=11",
 			"tags": [
 				"재직자",
 				"협약기업",
 				"AI"
 			],
-			"checkedAt": "2026-12-23",
+			"checkedAt": "2026-12-29",
 			"subs": [
 				"국비 재직자"
-			]
+			],
+			"applyStart": null,
+			"applyBy": null
 		},
 		{
 			"title": "일학습병행",
@@ -933,7 +935,7 @@ export const DATA = {
 				"온라인",
 				"영어"
 			],
-			"checkedAt": "2026-12-22"
+			"checkedAt": "2026-12-29"
 		},
 		{
 			"title": "UnoConf 2027",
@@ -955,7 +957,7 @@ export const DATA = {
 				"크로스플랫폼",
 				"온라인"
 			],
-			"checkedAt": "2026-12-22"
+			"checkedAt": "2026-12-29"
 		},
 		{
 			"title": "GGJ27 HACK:ON Online",
@@ -977,7 +979,7 @@ export const DATA = {
 			],
 			"provider": "HACK:ON",
 			"kind": "upcoming",
-			"checkedAt": "2026-12-22"
+			"checkedAt": "2026-12-29"
 		},
 		{
 			"title": "FOSDEM 2027",
@@ -999,7 +1001,7 @@ export const DATA = {
 				"해외",
 				"현장"
 			],
-			"checkedAt": "2026-12-22"
+			"checkedAt": "2026-12-29"
 		},
 		{
 			"title": "Ignite //localhost - Daegu",
@@ -1043,7 +1045,7 @@ export const DATA = {
 				"데이터",
 				"서울"
 			],
-			"checkedAt": "2026-12-22"
+			"checkedAt": "2026-12-29"
 		},
 		{
 			"title": "axe-con 2027",
@@ -1065,7 +1067,7 @@ export const DATA = {
 				"프론트엔드",
 				"온라인"
 			],
-			"checkedAt": "2026-12-22"
+			"checkedAt": "2026-12-29"
 		},
 		{
 			"title": "DevConf.IN 2027",
@@ -1087,28 +1089,28 @@ export const DATA = {
 				"해외",
 				"현장"
 			],
-			"checkedAt": "2026-12-22"
+			"checkedAt": "2026-12-29"
 		},
 		{
 			"title": "Dev-Event",
-			"subs": [
-				"컨퍼런스"
-			],
 			"provider": "brave-people",
 			"summary": "국내 개발자 행사, 웨비나, 해커톤을 월별로 모은 목록입니다. 2027년 일정도 올라와 있습니다.",
-			"kind": "directory",
-			"startDate": null,
-			"endDate": null,
-			"applyBy": null,
-			"place": "온라인",
 			"cost": "행사마다 다름",
-			"note": "무료와 유료 행사가 함께 있습니다. 보기 편한 웹 화면은 devevent.app 입니다.",
+			"note": "무료와 유료 행사가 함께 있으며, 온라인과 오프라인 행사가 섞여 있습니다.",
 			"url": "https://github.com/brave-people/Dev-Event",
 			"tags": [
 				"행사 모음",
 				"국내"
 			],
-			"checkedAt": "2026-12-22"
+			"checkedAt": "2026-12-29",
+			"subs": [
+				"컨퍼런스"
+			],
+			"kind": "directory",
+			"place": "온라인과 오프라인 혼합",
+			"startDate": null,
+			"endDate": null,
+			"applyBy": null
 		},
 		{
 			"title": "이벤터스",
@@ -1151,7 +1153,7 @@ export const DATA = {
 				"AI",
 				"다시 보기"
 			],
-			"checkedAt": "2026-12-22"
+			"checkedAt": "2026-12-29"
 		},
 		{
 			"title": "DEVIEW 다시 보기",
@@ -1173,7 +1175,7 @@ export const DATA = {
 				"아카이브",
 				"다시 보기"
 			],
-			"checkedAt": "2026-12-22"
+			"checkedAt": "2026-12-29"
 		},
 		{
 			"title": "인프콘 2024 다시보기",
@@ -1217,7 +1219,7 @@ export const DATA = {
 				"국내",
 				"다시 보기"
 			],
-			"checkedAt": "2026-12-22"
+			"checkedAt": "2026-12-29"
 		},
 		{
 			"title": ".NET Conf",
@@ -1239,7 +1241,7 @@ export const DATA = {
 				"온라인",
 				"다시 보기"
 			],
-			"checkedAt": "2026-12-22"
+			"checkedAt": "2026-12-29"
 		},
 		{
 			"title": "월간 해커톤: HUMAN IN THE LOOP",
@@ -1503,7 +1505,7 @@ export const DATA = {
 				"웹 입문",
 				"동영상"
 			],
-			"checkedAt": "2026-12-22"
+			"checkedAt": "2026-12-29"
 		},
 		{
 			"title": "MySQL",
@@ -1523,7 +1525,7 @@ export const DATA = {
 				"MySQL",
 				"데이터베이스"
 			],
-			"checkedAt": "2026-12-22"
+			"checkedAt": "2026-12-29"
 		},
 		{
 			"title": "모던 JavaScript 튜토리얼",
@@ -1543,7 +1545,7 @@ export const DATA = {
 				"튜토리얼",
 				"과제"
 			],
-			"checkedAt": "2026-12-22"
+			"checkedAt": "2026-12-29"
 		},
 		{
 			"title": "Web 개발 학습하기",
@@ -1563,7 +1565,7 @@ export const DATA = {
 				"CSS",
 				"웹 기초"
 			],
-			"checkedAt": "2026-12-22"
+			"checkedAt": "2026-12-29"
 		},
 		{
 			"title": "freeCodeCamp",
@@ -1583,7 +1585,7 @@ export const DATA = {
 				"실습",
 				"인증서"
 			],
-			"checkedAt": "2026-12-22"
+			"checkedAt": "2026-12-29"
 		},
 		{
 			"title": "Full Stack Curriculum",
@@ -1603,7 +1605,7 @@ export const DATA = {
 				"프로젝트",
 				"React"
 			],
-			"checkedAt": "2026-12-22"
+			"checkedAt": "2026-12-29"
 		},
 		{
 			"title": "스프링 입문: 코드로 배우는 스프링 부트, 웹 MVC, DB 접근 기술",
@@ -1623,7 +1625,7 @@ export const DATA = {
 				"스프링",
 				"웹 서버"
 			],
-			"checkedAt": "2026-12-22"
+			"checkedAt": "2026-12-29"
 		},
 		{
 			"title": "웹 프로그래밍(풀스택)",
@@ -1643,7 +1645,7 @@ export const DATA = {
 				"스프링",
 				"풀스택"
 			],
-			"checkedAt": "2026-12-22"
+			"checkedAt": "2026-12-29"
 		},
 		{
 			"title": "Full Stack Open",
@@ -1663,7 +1665,7 @@ export const DATA = {
 				"React",
 				"대학 강의"
 			],
-			"checkedAt": "2026-12-22"
+			"checkedAt": "2026-12-29"
 		},
 		{
 			"title": "Hugging Face NLP 강의 (LLM Course 한국어판)",
@@ -1683,7 +1685,7 @@ export const DATA = {
 				"트랜스포머",
 				"파이썬"
 			],
-			"checkedAt": "2026-12-22"
+			"checkedAt": "2026-12-29"
 		},
 		{
 			"title": "생성형 AI 입문 21개 강의",
@@ -1703,7 +1705,7 @@ export const DATA = {
 				"앱 개발",
 				"GitHub"
 			],
-			"checkedAt": "2026-12-22"
+			"checkedAt": "2026-12-29"
 		},
 		{
 			"title": "Claude Academy",
@@ -1743,7 +1745,7 @@ export const DATA = {
 				"C 언어",
 				"알고리즘"
 			],
-			"checkedAt": "2026-12-22"
+			"checkedAt": "2026-12-29"
 		},
 		{
 			"title": "CS50x 2026",
@@ -1763,7 +1765,7 @@ export const DATA = {
 				"과제",
 				"수료증"
 			],
-			"checkedAt": "2026-12-22"
+			"checkedAt": "2026-12-29"
 		},
 		{
 			"title": "K-MOOC",
@@ -1783,7 +1785,7 @@ export const DATA = {
 				"이수증",
 				"온라인 강좌"
 			],
-			"checkedAt": "2026-12-22"
+			"checkedAt": "2026-12-29"
 		},
 		{
 			"title": "머신러닝을 위한 파이썬",
@@ -1803,7 +1805,7 @@ export const DATA = {
 				"머신러닝",
 				"데이터 처리"
 			],
-			"checkedAt": "2026-12-22"
+			"checkedAt": "2026-12-29"
 		},
 		{
 			"title": "Intro to SQL",
@@ -1863,7 +1865,7 @@ export const DATA = {
 				"학습 경로",
 				"자격 준비"
 			],
-			"checkedAt": "2026-12-22"
+			"checkedAt": "2026-12-29"
 		},
 		{
 			"title": "AWS Skill Builder",
@@ -1883,7 +1885,7 @@ export const DATA = {
 				"클라우드",
 				"디지털 과정"
 			],
-			"checkedAt": "2026-12-22"
+			"checkedAt": "2026-12-29"
 		},
 		{
 			"title": "쿠버네티스 안내서",
@@ -1943,7 +1945,7 @@ export const DATA = {
 				"문제 풀이",
 				"취업 준비"
 			],
-			"checkedAt": "2026-12-22"
+			"checkedAt": "2026-12-29"
 		},
 		{
 			"title": "백준 온라인 저지",
@@ -1963,7 +1965,7 @@ export const DATA = {
 				"자동 채점",
 				"문제 풀이"
 			],
-			"checkedAt": "2026-12-22"
+			"checkedAt": "2026-12-29"
 		},
 		{
 			"title": "EE415 Operating Systems (2025년 가을)",
@@ -3157,7 +3159,7 @@ export const DATA = {
 				"기사",
 				"개발자"
 			],
-			"checkedAt": "2026-12-22",
+			"checkedAt": "2026-12-29",
 			"rounds": [
 				{
 					"name": "1회 필기",
@@ -3221,7 +3223,7 @@ export const DATA = {
 				"산업기사",
 				"개발자"
 			],
-			"checkedAt": "2026-12-22",
+			"checkedAt": "2026-12-29",
 			"rounds": [
 				{
 					"name": "1회 필기",
@@ -3285,7 +3287,7 @@ export const DATA = {
 				"기능사",
 				"구 정보처리기능사"
 			],
-			"checkedAt": "2026-12-22",
+			"checkedAt": "2026-12-29",
 			"rounds": [
 				{
 					"name": "1회 필기",
@@ -3363,7 +3365,7 @@ export const DATA = {
 				"기사",
 				"보안"
 			],
-			"checkedAt": "2026-12-22",
+			"checkedAt": "2026-12-29",
 			"rounds": [
 				{
 					"name": "제1회 필기",
@@ -3427,7 +3429,7 @@ export const DATA = {
 				"산업기사",
 				"보안"
 			],
-			"checkedAt": "2026-12-22",
+			"checkedAt": "2026-12-29",
 			"rounds": [
 				{
 					"name": "제1회 필기",
@@ -3491,7 +3493,7 @@ export const DATA = {
 				"기사",
 				"데이터분석"
 			],
-			"checkedAt": "2026-12-22",
+			"checkedAt": "2026-12-29",
 			"rounds": [
 				{
 					"name": "제14회 필기",
