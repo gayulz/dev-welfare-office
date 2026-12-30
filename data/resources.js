@@ -361,7 +361,7 @@ export const DATA = {
 				"자격",
 				"신입"
 			],
-			"checkedAt": "2026-12-23",
+			"checkedAt": "2026-12-30",
 			"subs": [
 				"국비 재직자"
 			]
@@ -380,7 +380,7 @@ export const DATA = {
 				"온라인",
 				"AI"
 			],
-			"checkedAt": "2026-12-23",
+			"checkedAt": "2026-12-30",
 			"subs": [
 				"국비 재직자",
 				"국비 구직자"
@@ -399,7 +399,7 @@ export const DATA = {
 				"보안",
 				"협약기업"
 			],
-			"checkedAt": "2026-12-23",
+			"checkedAt": "2026-12-30",
 			"subs": [
 				"국비 재직자"
 			]
@@ -417,7 +417,7 @@ export const DATA = {
 				"SW",
 				"AI"
 			],
-			"checkedAt": "2026-12-23",
+			"checkedAt": "2026-12-30",
 			"subs": [
 				"국비 재직자"
 			]
@@ -436,7 +436,7 @@ export const DATA = {
 				"AI",
 				"지원금"
 			],
-			"checkedAt": "2026-12-23",
+			"checkedAt": "2026-12-30",
 			"subs": [
 				"국비 구직자"
 			]
@@ -454,7 +454,7 @@ export const DATA = {
 				"AI",
 				"훈련수당"
 			],
-			"checkedAt": "2026-12-23",
+			"checkedAt": "2026-12-30",
 			"subs": [
 				"국비 구직자"
 			]
@@ -508,7 +508,7 @@ export const DATA = {
 				"멘토링",
 				"비재직"
 			],
-			"checkedAt": "2026-12-23",
+			"checkedAt": "2026-12-30",
 			"subs": [
 				"국비 구직자"
 			]
@@ -526,7 +526,7 @@ export const DATA = {
 				"청년",
 				"비재직"
 			],
-			"checkedAt": "2026-12-23",
+			"checkedAt": "2026-12-30",
 			"subs": [
 				"국비 구직자"
 			]
@@ -564,7 +564,7 @@ export const DATA = {
 				"AI",
 				"훈련수당"
 			],
-			"checkedAt": "2026-12-23",
+			"checkedAt": "2026-12-30",
 			"subs": [
 				"국비 구직자"
 			]
@@ -1282,7 +1282,7 @@ export const DATA = {
 				"과학",
 				"에이전트"
 			],
-			"checkedAt": "2026-12-23",
+			"checkedAt": "2026-12-30",
 			"subs": [
 				"공모전"
 			]
@@ -1304,7 +1304,7 @@ export const DATA = {
 				"AI",
 				"공모전"
 			],
-			"checkedAt": "2026-12-23",
+			"checkedAt": "2026-12-30",
 			"subs": [
 				"공모전"
 			]
@@ -1326,7 +1326,7 @@ export const DATA = {
 				"AI",
 				"국제"
 			],
-			"checkedAt": "2026-12-23",
+			"checkedAt": "2026-12-30",
 			"subs": [
 				"해커톤"
 			]
@@ -1370,7 +1370,7 @@ export const DATA = {
 				"AI 에이전트",
 				"금융"
 			],
-			"checkedAt": "2026-12-23",
+			"checkedAt": "2026-12-30",
 			"subs": [
 				"해커톤"
 			]
@@ -1392,7 +1392,7 @@ export const DATA = {
 				"임베디드",
 				"NPU"
 			],
-			"checkedAt": "2026-12-23",
+			"checkedAt": "2026-12-30",
 			"subs": [
 				"공모전"
 			]
@@ -1414,7 +1414,7 @@ export const DATA = {
 				"AI",
 				"창업"
 			],
-			"checkedAt": "2026-12-23",
+			"checkedAt": "2026-12-30",
 			"subs": [
 				"공모전"
 			]
@@ -1436,7 +1436,7 @@ export const DATA = {
 				"AI",
 				"공모전"
 			],
-			"checkedAt": "2026-12-23",
+			"checkedAt": "2026-12-30",
 			"subs": [
 				"공모전"
 			]
@@ -1458,7 +1458,7 @@ export const DATA = {
 				"AI",
 				"대회 모음"
 			],
-			"checkedAt": "2026-12-23",
+			"checkedAt": "2026-12-30",
 			"subs": [
 				"공모전"
 			]
@@ -1982,7 +1982,7 @@ export const DATA = {
 				"Pintos",
 				"KAIST"
 			],
-			"checkedAt": "2026-12-23",
+			"checkedAt": "2026-12-30",
 			"subs": [
 				"대학 강의"
 			]
@@ -2002,7 +2002,7 @@ export const DATA = {
 				"Rust",
 				"KAIST"
 			],
-			"checkedAt": "2026-12-23",
+			"checkedAt": "2026-12-30",
 			"subs": [
 				"대학 강의"
 			]
@@ -2022,7 +2022,7 @@ export const DATA = {
 				"확산 모델",
 				"KAIST"
 			],
-			"checkedAt": "2026-12-23",
+			"checkedAt": "2026-12-30",
 			"subs": [
 				"대학 강의"
 			]
@@ -2042,7 +2042,7 @@ export const DATA = {
 				"3D",
 				"KAIST"
 			],
-			"checkedAt": "2026-12-23",
+			"checkedAt": "2026-12-30",
 			"subs": [
 				"대학 강의"
 			]
@@ -2062,7 +2062,7 @@ export const DATA = {
 				"컴퓨터 비전",
 				"서울대"
 			],
-			"checkedAt": "2026-12-23",
+			"checkedAt": "2026-12-30",
 			"subs": [
 				"대학 강의"
 			]
@@ -2082,7 +2082,7 @@ export const DATA = {
 				"딥러닝",
 				"서울대"
 			],
-			"checkedAt": "2026-12-23",
+			"checkedAt": "2026-12-30",
 			"subs": [
 				"대학 강의"
 			]
@@ -2102,7 +2102,7 @@ export const DATA = {
 				"통계",
 				"고려대"
 			],
-			"checkedAt": "2026-12-23",
+			"checkedAt": "2026-12-30",
 			"subs": [
 				"대학 강의"
 			]
@@ -2122,7 +2122,7 @@ export const DATA = {
 				"머신러닝",
 				"고려대"
 			],
-			"checkedAt": "2026-12-23",
+			"checkedAt": "2026-12-30",
 			"subs": [
 				"대학 강의"
 			]
@@ -2142,7 +2142,7 @@ export const DATA = {
 				"자연어 처리",
 				"고려대"
 			],
-			"checkedAt": "2026-12-23",
+			"checkedAt": "2026-12-30",
 			"subs": [
 				"대학 강의"
 			]
@@ -2162,7 +2162,7 @@ export const DATA = {
 				"자료구조",
 				"MIT"
 			],
-			"checkedAt": "2026-12-23",
+			"checkedAt": "2026-12-30",
 			"subs": [
 				"대학 강의"
 			]
@@ -2182,7 +2182,7 @@ export const DATA = {
 				"입문",
 				"MIT"
 			],
-			"checkedAt": "2026-12-23",
+			"checkedAt": "2026-12-30",
 			"subs": [
 				"대학 강의"
 			]
@@ -2202,7 +2202,7 @@ export const DATA = {
 				"시스템",
 				"MIT"
 			],
-			"checkedAt": "2026-12-23",
+			"checkedAt": "2026-12-30",
 			"subs": [
 				"대학 강의"
 			]
@@ -2222,7 +2222,7 @@ export const DATA = {
 				"Git",
 				"MIT"
 			],
-			"checkedAt": "2026-12-23",
+			"checkedAt": "2026-12-30",
 			"subs": [
 				"대학 강의"
 			]
@@ -2242,7 +2242,7 @@ export const DATA = {
 				"Go",
 				"MIT"
 			],
-			"checkedAt": "2026-12-23",
+			"checkedAt": "2026-12-30",
 			"subs": [
 				"대학 강의"
 			]
@@ -2262,7 +2262,7 @@ export const DATA = {
 				"컴퓨터 비전",
 				"Stanford"
 			],
-			"checkedAt": "2026-12-23",
+			"checkedAt": "2026-12-30",
 			"subs": [
 				"대학 강의"
 			]
@@ -2282,7 +2282,7 @@ export const DATA = {
 				"자연어 처리",
 				"Stanford"
 			],
-			"checkedAt": "2026-12-23",
+			"checkedAt": "2026-12-30",
 			"subs": [
 				"대학 강의"
 			]
@@ -2302,7 +2302,7 @@ export const DATA = {
 				"Java",
 				"Berkeley"
 			],
-			"checkedAt": "2026-12-23",
+			"checkedAt": "2026-12-30",
 			"subs": [
 				"대학 강의"
 			]
@@ -2322,7 +2322,7 @@ export const DATA = {
 				"웹",
 				"입문"
 			],
-			"checkedAt": "2026-12-23",
+			"checkedAt": "2026-12-30",
 			"subs": [
 				"학습 사이트"
 			]
@@ -2342,7 +2342,7 @@ export const DATA = {
 				"웹",
 				"접근성"
 			],
-			"checkedAt": "2026-12-23",
+			"checkedAt": "2026-12-30",
 			"subs": [
 				"학습 사이트"
 			]
@@ -2362,7 +2362,7 @@ export const DATA = {
 				"Java",
 				"백엔드"
 			],
-			"checkedAt": "2026-12-23",
+			"checkedAt": "2026-12-30",
 			"subs": [
 				"학습 사이트"
 			]
@@ -2381,7 +2381,7 @@ export const DATA = {
 				"Python",
 				"공식 문서"
 			],
-			"checkedAt": "2026-12-23",
+			"checkedAt": "2026-12-30",
 			"subs": [
 				"학습 사이트"
 			]
@@ -2401,7 +2401,7 @@ export const DATA = {
 				"멘토링",
 				"비영리"
 			],
-			"checkedAt": "2026-12-23",
+			"checkedAt": "2026-12-30",
 			"subs": [
 				"학습 사이트"
 			]
@@ -2420,7 +2420,7 @@ export const DATA = {
 				"알고리즘",
 				"자료 구조"
 			],
-			"checkedAt": "2026-12-23",
+			"checkedAt": "2026-12-30",
 			"subs": [
 				"학습 사이트"
 			]
@@ -2440,7 +2440,7 @@ export const DATA = {
 				"Python",
 				"문제 풀이"
 			],
-			"checkedAt": "2026-12-23",
+			"checkedAt": "2026-12-30",
 			"subs": [
 				"학습 사이트"
 			]
@@ -2460,7 +2460,7 @@ export const DATA = {
 				"SQL",
 				"예제"
 			],
-			"checkedAt": "2026-12-23",
+			"checkedAt": "2026-12-30",
 			"subs": [
 				"학습 사이트"
 			]
@@ -2479,7 +2479,7 @@ export const DATA = {
 				"Git",
 				"버전 관리"
 			],
-			"checkedAt": "2026-12-23",
+			"checkedAt": "2026-12-30",
 			"subs": [
 				"PDF와 전자책"
 			]
@@ -2499,7 +2499,7 @@ export const DATA = {
 				"PyTorch",
 				"AI"
 			],
-			"checkedAt": "2026-12-23",
+			"checkedAt": "2026-12-30",
 			"subs": [
 				"PDF와 전자책"
 			]
@@ -2519,7 +2519,7 @@ export const DATA = {
 				"시큐어코딩",
 				"KISA"
 			],
-			"checkedAt": "2026-12-23",
+			"checkedAt": "2026-12-30",
 			"subs": [
 				"PDF와 전자책"
 			]
@@ -2539,7 +2539,7 @@ export const DATA = {
 				"Python",
 				"시큐어코딩"
 			],
-			"checkedAt": "2026-12-23",
+			"checkedAt": "2026-12-30",
 			"subs": [
 				"PDF와 전자책"
 			]
@@ -2559,7 +2559,7 @@ export const DATA = {
 				"JavaScript",
 				"시큐어코딩"
 			],
-			"checkedAt": "2026-12-23",
+			"checkedAt": "2026-12-30",
 			"subs": [
 				"PDF와 전자책"
 			]
@@ -2578,7 +2578,7 @@ export const DATA = {
 				"Rust",
 				"시스템 프로그래밍"
 			],
-			"checkedAt": "2026-12-23",
+			"checkedAt": "2026-12-30",
 			"subs": [
 				"PDF와 전자책"
 			]
@@ -2597,7 +2597,7 @@ export const DATA = {
 				"Python",
 				"입문서"
 			],
-			"checkedAt": "2026-12-23",
+			"checkedAt": "2026-12-30",
 			"subs": [
 				"PDF와 전자책"
 			]
@@ -2616,7 +2616,7 @@ export const DATA = {
 				"JavaScript",
 				"웹"
 			],
-			"checkedAt": "2026-12-23",
+			"checkedAt": "2026-12-30",
 			"subs": [
 				"PDF와 전자책"
 			]
@@ -2635,7 +2635,7 @@ export const DATA = {
 				"운영체제",
 				"CS 기초"
 			],
-			"checkedAt": "2026-12-23",
+			"checkedAt": "2026-12-30",
 			"subs": [
 				"PDF와 전자책"
 			]
@@ -2654,7 +2654,7 @@ export const DATA = {
 				"CS 기초",
 				"프로그램 설계"
 			],
-			"checkedAt": "2026-12-23",
+			"checkedAt": "2026-12-30",
 			"subs": [
 				"PDF와 전자책"
 			]
@@ -2673,7 +2673,7 @@ export const DATA = {
 				"Python",
 				"자동화"
 			],
-			"checkedAt": "2026-12-23",
+			"checkedAt": "2026-12-30",
 			"subs": [
 				"PDF와 전자책"
 			]
@@ -2693,7 +2693,7 @@ export const DATA = {
 				"DevOps",
 				"운영"
 			],
-			"checkedAt": "2026-12-23",
+			"checkedAt": "2026-12-30",
 			"subs": [
 				"PDF와 전자책"
 			]
@@ -2712,7 +2712,7 @@ export const DATA = {
 				"알고리즘",
 				"문제 풀이"
 			],
-			"checkedAt": "2026-12-23",
+			"checkedAt": "2026-12-30",
 			"subs": [
 				"PDF와 전자책"
 			]
@@ -3138,6 +3138,26 @@ export const DATA = {
 			"subs": [
 				"PDF와 전자책"
 			]
+		},
+		{
+			"checkedAt": "2026-12-30",
+			"cost": "무료",
+			"field": "프로그래밍 입문",
+			"language": "영어",
+			"level": "입문",
+			"note": "하버드 학생이 아니어도 OpenCourseWare로 무료로 들을 수 있다고 공식 페이지가 안내합니다. 과제 피드백을 받으려면 edX 계정이 필요합니다.",
+			"provider": "Harvard University",
+			"summary": "파이썬으로 프로그래밍을 처음 배우는 사람을 위한 10주 과정입니다. 함수와 조건문과 반복문부터 예외 처리와 단위 테스트와 파일 입출력까지 다룹니다.",
+			"tags": [
+				"파이썬",
+				"프로그래밍 입문",
+				"하버드"
+			],
+			"title": "CS50P 파이썬 프로그래밍 입문",
+			"url": "https://cs50.harvard.edu/python",
+			"subs": [
+				"대학 강의"
+			]
 		}
 	],
 	"certificates": [
@@ -3541,7 +3561,7 @@ export const DATA = {
 				"데이터베이스",
 				"개발자"
 			],
-			"checkedAt": "2026-12-23",
+			"checkedAt": "2026-12-30",
 			"subs": [
 				"국가공인"
 			]
@@ -3562,7 +3582,7 @@ export const DATA = {
 				"튜닝",
 				"데이터베이스"
 			],
-			"checkedAt": "2026-12-23",
+			"checkedAt": "2026-12-30",
 			"subs": [
 				"국가공인"
 			]
@@ -3582,7 +3602,7 @@ export const DATA = {
 				"데이터분석",
 				"통계"
 			],
-			"checkedAt": "2026-12-23",
+			"checkedAt": "2026-12-30",
 			"subs": [
 				"국가공인"
 			]
@@ -3602,7 +3622,7 @@ export const DATA = {
 				"데이터분석",
 				"전문가"
 			],
-			"checkedAt": "2026-12-23",
+			"checkedAt": "2026-12-30",
 			"subs": [
 				"국가공인"
 			]
@@ -3622,7 +3642,7 @@ export const DATA = {
 				"데이터아키텍처",
 				"모델링"
 			],
-			"checkedAt": "2026-12-23",
+			"checkedAt": "2026-12-30",
 			"subs": [
 				"민간"
 			]
@@ -3643,7 +3663,7 @@ export const DATA = {
 				"모델링",
 				"전문가"
 			],
-			"checkedAt": "2026-12-23",
+			"checkedAt": "2026-12-30",
 			"subs": [
 				"국가공인"
 			]
@@ -3780,20 +3800,77 @@ export const DATA = {
 			"title": "네트워크관리사 2급",
 			"provider": "한국정보통신자격협회(ICQA)",
 			"summary": "네트워크 구축과 운영, 패킷 분석 등 기초 이론과 실무 능력을 필기와 실기로 검정합니다.",
-			"kind": "국가공인 민간자격",
-			"target": "필기는 응시 자격 제한이 없습니다. 실기는 필기 합격일부터 2년 이내에 응시합니다.",
-			"validity": "유효기간 표기 없음",
-			"rounds": [],
 			"cost": "필기 43,000원, 실기 78,000원",
-			"note": "2027년 일정은 아직 발표되지 않았습니다. 1급은 국가공인이 아닌 등록 민간자격입니다.",
+			"note": "2027년 1회부터 4회까지 일정이 공식 페이지에 게시되어 있습니다. 1급은 국가공인이 아닌 등록 민간자격입니다.",
 			"url": "https://www.icqa.or.kr/cn/page/network",
 			"tags": [
 				"네트워크",
 				"국가공인"
 			],
-			"checkedAt": "2026-12-23",
+			"checkedAt": "2026-12-30",
 			"subs": [
 				"국가공인"
+			],
+			"kind": "국가공인 민간자격",
+			"target": "필기는 응시 자격 제한이 없습니다. 실기는 필기 합격일부터 2년 이내에 응시합니다.",
+			"validity": "유효기간 표기 없음",
+			"rounds": [
+				{
+					"name": "2027-01회 2급 필기",
+					"applyStart": "2027-01-12",
+					"applyEnd": "2027-01-15",
+					"examDate": "2027-02-21",
+					"examEnd": null
+				},
+				{
+					"name": "2027-01회 2급 실기",
+					"applyStart": "2027-02-23",
+					"applyEnd": "2027-02-26",
+					"examDate": "2027-03-28",
+					"examEnd": null
+				},
+				{
+					"name": "2027-02회 2급 필기",
+					"applyStart": "2027-04-06",
+					"applyEnd": "2027-04-09",
+					"examDate": "2027-05-16",
+					"examEnd": null
+				},
+				{
+					"name": "2027-02회 2급 실기",
+					"applyStart": "2027-05-18",
+					"applyEnd": "2027-05-21",
+					"examDate": "2027-06-20",
+					"examEnd": null
+				},
+				{
+					"name": "2027-03회 2급 필기",
+					"applyStart": "2027-06-29",
+					"applyEnd": "2027-07-02",
+					"examDate": "2027-08-01",
+					"examEnd": null
+				},
+				{
+					"name": "2027-03회 2급 실기",
+					"applyStart": "2027-08-03",
+					"applyEnd": "2027-08-06",
+					"examDate": "2027-09-05",
+					"examEnd": null
+				},
+				{
+					"name": "2027-04회 2급 필기",
+					"applyStart": "2027-10-05",
+					"applyEnd": "2027-10-08",
+					"examDate": "2027-11-07",
+					"examEnd": null
+				},
+				{
+					"name": "2027-04회 2급 실기",
+					"applyStart": "2027-11-09",
+					"applyEnd": "2027-11-12",
+					"examDate": "2027-12-12",
+					"examEnd": null
+				}
 			]
 		},
 		{
@@ -3855,7 +3932,7 @@ export const DATA = {
 				"네트워크",
 				"기사"
 			],
-			"checkedAt": "2026-12-23",
+			"checkedAt": "2026-12-30",
 			"subs": [
 				"국가기술"
 			]
@@ -3918,7 +3995,7 @@ export const DATA = {
 				"사무자동화",
 				"산업기사"
 			],
-			"checkedAt": "2026-12-23",
+			"checkedAt": "2026-12-30",
 			"subs": [
 				"국가기술"
 			]
@@ -3981,7 +4058,7 @@ export const DATA = {
 				"정보관리",
 				"기술사"
 			],
-			"checkedAt": "2026-12-23",
+			"checkedAt": "2026-12-30",
 			"subs": [
 				"국가기술"
 			]
@@ -4030,7 +4107,7 @@ export const DATA = {
 				"컴퓨터시스템",
 				"기술사"
 			],
-			"checkedAt": "2026-12-23",
+			"checkedAt": "2026-12-30",
 			"subs": [
 				"국가기술"
 			]
@@ -4051,13 +4128,13 @@ export const DATA = {
 				"데이터베이스",
 				"상시"
 			],
-			"checkedAt": "2026-12-23",
+			"checkedAt": "2026-12-30",
 			"subs": [
 				"국가기술"
 			]
 		},
 		{
-			"title": "AI-POT(AI프롬프트 활용능력)",
+			"title": "AI-POT(AI프롬프트활용능력)",
 			"provider": "한국생산성본부",
 			"summary": "생성형 AI에 과제에 맞는 프롬프트를 작성하는 능력을 1급과 2급으로 평가합니다. 1급에는 프롬프트를 직접 입력하는 실습형 문항이 있습니다.",
 			"kind": "등록 민간자격",
@@ -4108,14 +4185,14 @@ export const DATA = {
 				}
 			],
 			"cost": "1급 68,000원, 2급 38,000원(부가가치세 포함, 결제대행수수료 1,000원 별도)",
-			"note": "한국어 시험입니다. 2027년에는 홀수 달에 6회 시행합니다. 1회 접수는 2026년 12월 9일에 끝났습니다.",
+			"note": "1회 접수는 2026년 12월 9일에 마감되었습니다. 현재 접수 가능한 회차는 없으며, 다음 접수는 2회 기간인 2027년 2월 4일부터 2월 10일까지입니다. 2027년 시험일은 1월, 3월, 5월, 7월, 9월, 11월입니다.",
 			"url": "https://license.kpc.or.kr/nasec/qlfint/qlfint/selectAipot.do",
 			"tags": [
 				"AI",
 				"프롬프트",
 				"자격증"
 			],
-			"checkedAt": "2026-12-23",
+			"checkedAt": "2026-12-30",
 			"subs": [
 				"민간"
 			]
@@ -4137,7 +4214,7 @@ export const DATA = {
 				"데이터",
 				"자격증"
 			],
-			"checkedAt": "2026-12-23",
+			"checkedAt": "2026-12-30",
 			"subs": [
 				"국가공인"
 			]
@@ -4264,7 +4341,7 @@ export const DATA = {
 				"프로그래밍",
 				"자격증"
 			],
-			"checkedAt": "2026-12-23",
+			"checkedAt": "2026-12-30",
 			"subs": [
 				"민간"
 			]
@@ -4285,7 +4362,7 @@ export const DATA = {
 				"클라우드",
 				"입문"
 			],
-			"checkedAt": "2026-12-23",
+			"checkedAt": "2026-12-30",
 			"subs": [
 				"해외"
 			]
@@ -4306,7 +4383,7 @@ export const DATA = {
 				"클라우드",
 				"아키텍처"
 			],
-			"checkedAt": "2026-12-23",
+			"checkedAt": "2026-12-30",
 			"subs": [
 				"해외"
 			]
@@ -4327,7 +4404,7 @@ export const DATA = {
 				"클라우드",
 				"입문"
 			],
-			"checkedAt": "2026-12-23",
+			"checkedAt": "2026-12-30",
 			"subs": [
 				"해외"
 			]
@@ -4348,7 +4425,7 @@ export const DATA = {
 				"클라우드",
 				"자격증"
 			],
-			"checkedAt": "2026-12-23",
+			"checkedAt": "2026-12-30",
 			"subs": [
 				"해외"
 			]
@@ -4369,7 +4446,7 @@ export const DATA = {
 				"DevOps",
 				"자격증"
 			],
-			"checkedAt": "2026-12-23",
+			"checkedAt": "2026-12-30",
 			"subs": [
 				"해외"
 			]
@@ -4390,7 +4467,7 @@ export const DATA = {
 				"개발",
 				"자격증"
 			],
-			"checkedAt": "2026-12-23",
+			"checkedAt": "2026-12-30",
 			"subs": [
 				"해외"
 			]
