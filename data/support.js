@@ -204,8 +204,9 @@ export const SUPPORT = {
 			"aliases": ["루비", "ruby", "루비 언어"],
 			"url": "https://www.ruby-lang.org/en/downloads/branches/",
 			"basis": "일반 유지보수 뒤 보안 수정 위주의 유지보수를 거쳐 EOL에 이르며, 그때까지 비용 없이 보안 수정을 받습니다. 4.0과 3.4의 EOL은 아직 정해지지 않았고(TBD) 3.3의 날짜는 예정일입니다.",
-			"checkedAt": "2026-12-25",
+			"checkedAt": "2026-12-30",
 			"versions": [
+				{ "name": "4.1", "end": null },
 				{ "name": "4.0", "end": null },
 				{ "name": "3.4", "end": null },
 				{ "name": "3.3", "end": "2027-03-31", "precision": "day" },
