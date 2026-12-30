@@ -13,7 +13,7 @@ export const DATA = {
 				"재직자",
 				"구직자"
 			],
-			"checkedAt": "2026-12-24",
+			"checkedAt": "2026-12-31",
 			"subs": [
 				"국비 재직자",
 				"국비 구직자"
@@ -582,7 +582,7 @@ export const DATA = {
 				"멘토링",
 				"지원금"
 			],
-			"checkedAt": "2026-12-24",
+			"checkedAt": "2026-12-31",
 			"subs": [
 				"오픈소스 참여"
 			],
@@ -602,7 +602,7 @@ export const DATA = {
 				"멘토링",
 				"국내"
 			],
-			"checkedAt": "2026-12-24",
+			"checkedAt": "2026-12-31",
 			"subs": [
 				"오픈소스 참여"
 			],
@@ -642,7 +642,7 @@ export const DATA = {
 				"클라우드",
 				"무료한도"
 			],
-			"checkedAt": "2026-12-24",
+			"checkedAt": "2026-12-31",
 			"subs": [
 				"무료 개발 도구"
 			],
@@ -662,7 +662,7 @@ export const DATA = {
 				"백엔드",
 				"무료요금제"
 			],
-			"checkedAt": "2026-12-24",
+			"checkedAt": "2026-12-31",
 			"subs": [
 				"무료 개발 도구"
 			],
@@ -682,7 +682,7 @@ export const DATA = {
 				"프런트엔드",
 				"무료요금제"
 			],
-			"checkedAt": "2026-12-24",
+			"checkedAt": "2026-12-31",
 			"subs": [
 				"무료 개발 도구"
 			],
@@ -702,7 +702,7 @@ export const DATA = {
 				"API",
 				"무료한도"
 			],
-			"checkedAt": "2026-12-24",
+			"checkedAt": "2026-12-31",
 			"subs": [
 				"무료 개발 도구"
 			],
@@ -722,7 +722,7 @@ export const DATA = {
 				"프리랜서",
 				"공표자료"
 			],
-			"checkedAt": "2026-12-24",
+			"checkedAt": "2026-12-31",
 			"subs": [
 				"계약과 임금"
 			],
@@ -742,7 +742,7 @@ export const DATA = {
 				"프리랜서",
 				"서식"
 			],
-			"checkedAt": "2026-12-24",
+			"checkedAt": "2026-12-31",
 			"subs": [
 				"계약과 임금"
 			],
@@ -762,7 +762,7 @@ export const DATA = {
 				"근로",
 				"서식"
 			],
-			"checkedAt": "2026-12-24",
+			"checkedAt": "2026-12-31",
 			"subs": [
 				"계약과 임금"
 			],
@@ -802,7 +802,7 @@ export const DATA = {
 				"정장대여",
 				"서울"
 			],
-			"checkedAt": "2026-12-24",
+			"checkedAt": "2026-12-31",
 			"subs": [
 				"그 밖의 지원"
 			],
@@ -822,7 +822,7 @@ export const DATA = {
 				"정장대여",
 				"부산"
 			],
-			"checkedAt": "2026-12-24",
+			"checkedAt": "2026-12-31",
 			"subs": [
 				"그 밖의 지원"
 			],
@@ -883,7 +883,7 @@ export const DATA = {
 				"해커톤",
 				"서울"
 			],
-			"checkedAt": "2026-12-24",
+			"checkedAt": "2026-12-31",
 			"subs": [
 				"해커톤"
 			],
@@ -905,7 +905,7 @@ export const DATA = {
 				"세미나",
 				"온라인"
 			],
-			"checkedAt": "2026-12-24",
+			"checkedAt": "2026-12-31",
 			"subs": [
 				"컨퍼런스"
 			],
@@ -1343,7 +1343,7 @@ export const DATA = {
 				"AI 에이전트",
 				"성능"
 			],
-			"checkedAt": "2026-12-24",
+			"checkedAt": "2026-12-31",
 			"subs": [
 				"해커톤"
 			],
@@ -2732,7 +2732,7 @@ export const DATA = {
 				"암호학",
 				"CS 기초"
 			],
-			"checkedAt": "2026-12-24",
+			"checkedAt": "2026-12-31",
 			"subs": [
 				"PDF와 전자책"
 			]
@@ -2756,7 +2756,7 @@ export const DATA = {
 				"TCP",
 				"DNS"
 			],
-			"checkedAt": "2026-12-24"
+			"checkedAt": "2026-12-31"
 		},
 		{
 			"title": "Learn Git Branching",
@@ -2776,7 +2776,7 @@ export const DATA = {
 				"브랜치",
 				"리베이스"
 			],
-			"checkedAt": "2026-12-24"
+			"checkedAt": "2026-12-31"
 		},
 		{
 			"title": "Flexbox Froggy",
@@ -2796,7 +2796,7 @@ export const DATA = {
 				"flexbox",
 				"레이아웃"
 			],
-			"checkedAt": "2026-12-24"
+			"checkedAt": "2026-12-31"
 		},
 		{
 			"title": "Grid Garden",
@@ -2816,7 +2816,7 @@ export const DATA = {
 				"grid",
 				"레이아웃"
 			],
-			"checkedAt": "2026-12-24"
+			"checkedAt": "2026-12-31"
 		},
 		{
 			"title": "RegexLearn",
@@ -2836,7 +2836,7 @@ export const DATA = {
 				"regex",
 				"문자열"
 			],
-			"checkedAt": "2026-12-24"
+			"checkedAt": "2026-12-31"
 		},
 		{
 			"title": "Mess With DNS",
@@ -2856,7 +2856,7 @@ export const DATA = {
 				"도메인",
 				"네트워크"
 			],
-			"checkedAt": "2026-12-24"
+			"checkedAt": "2026-12-31"
 		},
 		{
 			"title": "SQLBolt",
@@ -2876,7 +2876,7 @@ export const DATA = {
 				"데이터베이스",
 				"조인"
 			],
-			"checkedAt": "2026-12-24"
+			"checkedAt": "2026-12-31"
 		},
 		{
 			"title": "B-trees and database indexes",
@@ -2896,7 +2896,7 @@ export const DATA = {
 				"인덱스",
 				"MySQL"
 			],
-			"checkedAt": "2026-12-24"
+			"checkedAt": "2026-12-31"
 		},
 		{
 			"title": "Memory Allocation",
@@ -2916,7 +2916,7 @@ export const DATA = {
 				"malloc",
 				"운영체제"
 			],
-			"checkedAt": "2026-12-24"
+			"checkedAt": "2026-12-31"
 		},
 		{
 			"title": "Load Balancing",
@@ -2936,7 +2936,7 @@ export const DATA = {
 				"서버",
 				"시스템 설계"
 			],
-			"checkedAt": "2026-12-24"
+			"checkedAt": "2026-12-31"
 		},
 		{
 			"title": "VisuAlgo",
@@ -2956,7 +2956,7 @@ export const DATA = {
 				"자료구조",
 				"정렬"
 			],
-			"checkedAt": "2026-12-24"
+			"checkedAt": "2026-12-31"
 		},
 		{
 			"title": "Python Tutor",
@@ -2977,7 +2977,7 @@ export const DATA = {
 				"디버깅",
 				"메모리"
 			],
-			"checkedAt": "2026-12-24"
+			"checkedAt": "2026-12-31"
 		},
 		{
 			"title": "JavaScript Visualizer 9000",
@@ -3037,7 +3037,7 @@ export const DATA = {
 				"머신러닝",
 				"딥러닝"
 			],
-			"checkedAt": "2026-12-24"
+			"checkedAt": "2026-12-31"
 		},
 		{
 			"title": "Transformer Explainer",
@@ -3057,7 +3057,7 @@ export const DATA = {
 				"Transformer",
 				"어텐션"
 			],
-			"checkedAt": "2026-12-24"
+			"checkedAt": "2026-12-31"
 		},
 		{
 			"title": "The Secret Lives of Data: Raft",
@@ -3077,7 +3077,7 @@ export const DATA = {
 				"분산 합의",
 				"분산 시스템"
 			],
-			"checkedAt": "2026-12-24"
+			"checkedAt": "2026-12-31"
 		},
 		{
 			"title": "K8s Games",
@@ -3097,7 +3097,7 @@ export const DATA = {
 				"kubectl",
 				"컨테이너"
 			],
-			"checkedAt": "2026-12-24"
+			"checkedAt": "2026-12-31"
 		},
 		{
 			"title": "Hugging Face AI Agents Course",
@@ -3549,22 +3549,22 @@ export const DATA = {
 			"title": "SQL 개발자(SQLD)",
 			"provider": "한국데이터산업진흥원",
 			"summary": "데이터 모델링 이해와 SQL 작성 능력을 검정하는 필기 시험입니다.",
-			"kind": "국가공인 민간자격",
-			"target": "응시 자격 제한이 없습니다.",
-			"validity": "합격일부터 2년이며 보수교육 이수 후 영구 전환",
-			"rounds": [],
 			"cost": "50,000원",
-			"note": "2027년 일정은 아직 발표되지 않았습니다. 접수 시간은 첫날 10:00부터 마감일 17:59:59까지입니다.",
+			"note": "2026년 일정표 기준으로 2026년 제63회 시험(2026-11-14)까지 접수와 시험이 모두 지났습니다. 2027년 일정은 확인되지 않아 발표 여부를 판단할 수 없습니다. 접수 시간은 접수 시작일 10:00부터 마감일 17:59:59까지입니다.",
 			"url": "https://www.dataq.or.kr/www/sub/a_04.do",
 			"tags": [
 				"SQL",
 				"데이터베이스",
 				"개발자"
 			],
-			"checkedAt": "2026-12-30",
+			"checkedAt": "2026-12-31",
 			"subs": [
 				"국가공인"
-			]
+			],
+			"kind": "국가공인 민간자격",
+			"target": "응시 자격 제한이 없습니다.",
+			"validity": "합격일부터 2년이며 보수교육 이수 후 영구 전환",
+			"rounds": []
 		},
 		{
 			"title": "SQL 전문가(SQLP)",
@@ -4468,6 +4468,27 @@ export const DATA = {
 				"자격증"
 			],
 			"checkedAt": "2026-12-30",
+			"subs": [
+				"해외"
+			]
+		},
+		{
+			"checkedAt": "2026-12-31",
+			"cost": "150 USD",
+			"kind": "해외 민간자격",
+			"note": "한국어로 응시할 수 있고 Pearson VUE 테스트 센터나 온라인 감독 시험으로 봅니다. 환율에 따라 실제 결제 금액이 달라질 수 있습니다.",
+			"provider": "Amazon Web Services",
+			"rounds": [],
+			"summary": "AWS 클라우드 기반 애플리케이션을 개발하고 테스트하고 배포하고 디버깅하는 기술 숙련도를 검증하는 자격증입니다. 시험은 130분 동안 65개 문항으로 치러집니다.",
+			"tags": [
+				"AWS",
+				"클라우드",
+				"개발자"
+			],
+			"target": "AWS 서비스를 사용하여 애플리케이션을 개발하고 유지 관리한 실무 경력이 1년 이상 있는 사람",
+			"title": "AWS Certified Developer - Associate",
+			"url": "https://aws.amazon.com/ko/certification/certified-developer-associate/",
+			"validity": "3년",
 			"subs": [
 				"해외"
 			]
