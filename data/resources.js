@@ -129,7 +129,7 @@ export const DATA = {
 				"경산",
 				"비전공 가능"
 			],
-			"checkedAt": "2026-12-25"
+			"checkedAt": "2027-01-01"
 		},
 		{
 			"title": "청년취업사관학교 새싹(SeSAC)",
@@ -147,7 +147,7 @@ export const DATA = {
 				"교육",
 				"취업연계"
 			],
-			"checkedAt": "2026-12-25"
+			"checkedAt": "2027-01-01"
 		},
 		{
 			"title": "정신건강 심리상담 바우처",
@@ -308,7 +308,7 @@ export const DATA = {
 				"배포",
 				"상시무료"
 			],
-			"checkedAt": "2026-12-25"
+			"checkedAt": "2027-01-01"
 		},
 		{
 			"title": "청년 국가기술자격 응시료 지원",
@@ -842,7 +842,7 @@ export const DATA = {
 				"정장대여",
 				"경기"
 			],
-			"checkedAt": "2026-12-25",
+			"checkedAt": "2027-01-01",
 			"subs": [
 				"그 밖의 지원"
 			],
@@ -1725,7 +1725,7 @@ export const DATA = {
 				"Claude",
 				"단기 과정"
 			],
-			"checkedAt": "2026-12-25"
+			"checkedAt": "2027-01-01"
 		},
 		{
 			"title": "모두를 위한 컴퓨터 과학 (CS50 2019)",
@@ -1825,7 +1825,7 @@ export const DATA = {
 				"실습",
 				"수료증"
 			],
-			"checkedAt": "2026-12-25"
+			"checkedAt": "2027-01-01"
 		},
 		{
 			"title": "Data Engineering Zoomcamp",
@@ -1845,7 +1845,7 @@ export const DATA = {
 				"파이프라인",
 				"프로젝트"
 			],
-			"checkedAt": "2026-12-25"
+			"checkedAt": "2027-01-01"
 		},
 		{
 			"title": "Microsoft Learn 교육",
@@ -3111,7 +3111,7 @@ export const DATA = {
 				"LLM",
 				"인증서"
 			],
-			"checkedAt": "2026-12-25",
+			"checkedAt": "2027-01-01",
 			"field": "AI",
 			"language": "영어",
 			"level": "모두",
@@ -3131,7 +3131,7 @@ export const DATA = {
 				"게임 개발",
 				"전자책"
 			],
-			"checkedAt": "2026-12-25",
+			"checkedAt": "2027-01-01",
 			"field": "게임 개발",
 			"language": "영어",
 			"level": "모두",
@@ -3713,7 +3713,7 @@ export const DATA = {
 				"서버",
 				"국가공인"
 			],
-			"checkedAt": "2026-12-25",
+			"checkedAt": "2027-01-01",
 			"subs": [
 				"국가공인"
 			]
@@ -3791,7 +3791,7 @@ export const DATA = {
 				"입문",
 				"국가공인"
 			],
-			"checkedAt": "2026-12-25",
+			"checkedAt": "2027-01-01",
 			"subs": [
 				"국가공인"
 			]
