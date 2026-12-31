@@ -1,5 +1,54 @@
 [
 	{
+		"date": "2026-12-31",
+		"title": "Cloudflare Agents SDK 옛 경로 제거, Qwen Code SDK 권한 기본값 변경, 래블업 mir 공개",
+		"intro": "Cloudflare Agents SDK 0.39.0은 옛 import 경로와 실험용 WebMCP 진입점을 제거해, 이를 쓰던 프로젝트는 코드를 고쳐야 합니다. Qwen Code 0.35.1은 SDK stream-JSON 세션의 기본값을 권한 확인 모드로 바꿨으니 자동화 작업이 있다면 올리기 전에 설정을 확인하세요. 래블업은 처음부터 학습한 디퓨전 언어 모델 mir를 연구용 프리뷰로 공개했습니다.",
+		"items": [
+			{
+				"kind": "도구와 서비스",
+				"title": "Cloudflare Agents SDK 0.39.0, 옛 import 경로와 실험용 WebMCP 진입점 제거",
+				"body": "Cloudflare가 12월 30일 agents 0.39.0을 출시하면서 agents/schedule과 채팅 관련 옛 경로 네 개, agents/experimental/webmcp 진입점을 제거했습니다. Pi 1.12와 capnweb 0.13을 지원하고, ai.decision()에는 Clef 2와 Clef Omni를 추가했습니다. agents/models/pi-ai와 Pi 하네스로 쓰는 Workers AI의 Llama, Mistral, gpt-oss, Granite, Qwen 2.5 모델은 maxTokens를 정하지 않아도 응답이 256토큰에서 멈추지 않습니다.",
+				"who": "0.39.0으로 올리면서 agents/schedule, agents/ai-chat-agent, agents/ai-react, agents/ai-types, agents/ai-chat-v5-migration 경로나 registerWebMcp()를 쓰는 프로젝트는 코드를 고쳐야 합니다. @modelcontextprotocol/sdk를 직접 설치한 프로젝트도 버전을 확인해야 합니다.",
+				"action": "agents/schedule은 agents/schedules/parser로, 채팅 관련 경로는 @cloudflare/ai-chat과 그 하위 경로로 바꾸고, WebMCP 도구는 페이지에서 document.modelContext.registerTool()로 등록하세요. @modelcontextprotocol/sdk를 설치했다면 1.32.3으로 맞추고, Think나 AI Chat을 쓰면 @cloudflare/think 0.26.2와 @cloudflare/ai-chat 0.13.1로 함께 올리세요. Bash 스킬 스크립트가 종료 코드 126으로 실패하면 just-bash를 3.6.4로 고정하세요.",
+				"sources": [
+					{
+						"name": "Cloudflare agents 0.39.0 릴리스 노트",
+						"url": "https://github.com/cloudflare/agents/releases/tag/agents%400.39.0"
+					}
+				]
+			},
+			{
+				"kind": "도구와 서비스",
+				"title": "Qwen Code 0.35.1, SDK의 stream-JSON 세션 기본값을 권한 확인 모드로 변경",
+				"body": "Qwen Code가 12월 30일 0.35.0에 이어 31일 0.35.1을 출시했습니다. 0.35.1부터 TypeScript와 Python SDK의 stream-JSON 세션은 이를 지원하는 CLI에서 Ask Permissions 모드를 기본으로 씁니다. 0.35.0에는 대기 중인 메시지를 진행 중인 작업에 바로 전달하는 Send now와, 학습된 SKILL.md 초안을 워크스페이스에 설치하고 되돌리는 기능이 추가됐습니다. 여러 세션을 조율하는 Swarm은 실험 기능으로 들어갔습니다.",
+				"who": "기본 권한 변경은 TypeScript나 Python SDK로 stream-JSON 세션을 쓰면서 권한 모드를 따로 정하지 않은 경우에 해당합니다. Send now는 Managed Agent 세션에서 쓸 수 있고, Swarm은 experimental.swarm 설정을 켜야 하며 기본으로 꺼져 있습니다.",
+				"action": "SDK로 자동화한 작업이 있다면 올리기 전에 권한 모드를 확인하세요. 직접 지정한 모드와 설정은 새 기본값보다 우선합니다. 두 버전의 릴리스 노트는 알려진 호환성 깨짐이 없다고 밝혔습니다.",
+				"sources": [
+					{
+						"name": "Qwen Code 0.35.1 릴리스 노트",
+						"url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.35.1"
+					},
+					{
+						"name": "Qwen Code 0.35.0 릴리스 노트",
+						"url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.35.0"
+					}
+				]
+			},
+			{
+				"kind": "도구와 서비스",
+				"title": "래블업, 처음부터 학습한 디퓨전 언어 모델 mir 연구용 프리뷰 공개",
+				"body": "래블업이 직접 처음부터 학습한 디퓨전 언어 모델 mir를 12월 30일 공개했습니다. 매개변수는 약 119억 개이며, NVIDIA B200 GPU 64장으로 약 2,880억 토큰을 사전학습했습니다. 사전학습만 마친 모델과 지시를 따르도록 추가 학습한 모델 두 종을 추론 코드와 함께 Hugging Face에 올렸습니다. 래블업이 B200 GPU 한 장의 절반에서 요청을 한 건씩 처리해 측정한 결과, 같은 모델로 토큰을 하나씩 생성할 때보다 디퓨전 방식이 코드 완성에서 3.4배, 대화에서 1.8배 빨랐습니다.",
+				"who": "Hugging Face의 접근 조건에 동의한 사용자가 Apache 2.0 라이선스로 내려받아 쓸 수 있습니다. 두 모델 모두 초기 연구용 프리뷰입니다.",
+				"sources": [
+					{
+						"name": "래블업 보도자료",
+						"url": "https://www.lablup.com/press/2026-12-lablup-mir-diffusion-language-model"
+					}
+				]
+			}
+		]
+	},
+	{
 		"date": "2026-12-30",
 		"title": "Livewire 원격 코드 실행 취약점 수정, Ansible Galaxy 침해 기술 내용 공개",
 		"intro": "Livewire 4.x에서 로그인 없이 PHP 코드를 실행할 수 있는 취약점이 공개돼 4.4.14 이상으로 올려야 합니다. 12월 7일 이후 Ansible Galaxy에서 컬렉션을 받았다면 무결성을 확인하고, node-tar 8.x를 쓴다면 8.1.9 이상으로 올리세요. 프래그먼트 재사용 한도를 기본으로 검사하는 GraphQL.js 새 버전과 올리브영의 쿠폰 부하 테스트, 채널톡의 톰슨 샘플링 배포 사례도 함께 전합니다.",
