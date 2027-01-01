@@ -1,5 +1,91 @@
 [
 	{
+		"date": "2027-01-01",
+		"title": "Homebrew와 OAuth2 Proxy 보안 수정, SQLModel 호환성 변경",
+		"intro": "macOS용 Homebrew에서 설치 스크립트가 brew 실행 파일을 바꿀 수 있던 결함이 7.0.25에서 수정됐고, 10월에 7.15.5로 고쳐진 OAuth2 Proxy 인증 우회에는 CVE가 부여됐습니다. SQLModel 0.0.68은 Pydantic 2.13.0 이상을 요구하며 update 인자를 제거했고, Antigravity CLI 1.6.7은 링크 너머 파일까지 지울 수 있던 정리 문제를 바로잡았습니다. 되돌리기 어려운 에이전트 작업에 사람의 사전 승인을 받도록 한 카카오의 기준도 함께 전합니다.",
+		"items": [
+			{
+				"kind": "보안",
+				"title": "Homebrew 7.0.25, 설치 스크립트가 brew 실행 파일을 바꿀 수 있던 macOS 결함 수정",
+				"body": "Homebrew가 12월 31일 심각도 높음(CVSS 7.1)의 보안 권고를 공개했습니다. 샌드박스 안에서 실행되는 formula의 post_install이나 cask의 install_steps가 bin/brew를 덮어쓰거나 교체할 수 있는 문제입니다. 악성 코드가 bin/brew를 바꾸면 이후 brew를 실행할 때마다 샌드박스 밖에서 사용자 권한으로 코드가 실행되고, sudo로 brew를 실행하면 root 권한까지 얻을 수 있습니다.",
+				"who": "macOS에서 Homebrew 7.0.24 이하를 쓰는 경우에 해당합니다. 실제 공격이 이뤄지려면 post_install이 있는 formula나 install_steps가 있는 cask 중 악성이거나 침해된 것을 설치하거나 업그레이드해야 합니다.",
+				"action": "Homebrew를 7.0.25 이상으로 올리세요. 권고에는 바로 올리지 못할 때 쓸 임시 대안이 없습니다.",
+				"sources": [
+					{
+						"name": "Homebrew 보안 권고 GHSA-gmc8-92gf-3p4g",
+						"url": "https://github.com/Homebrew/brew/security/advisories/GHSA-gmc8-92gf-3p4g"
+					}
+				]
+			},
+			{
+				"kind": "보안",
+				"title": "OAuth2 Proxy 인증 우회에 CVE 부여, 10월에 나온 7.15.5에서 수정",
+				"body": "OAuth2 Proxy의 인증 우회 문제가 12월 31일 CVE-2026-162896으로 NVD에 등록됐습니다. 프로젝트는 10월 1일 이 문제를 심각도 치명적(CVSS 9.1)으로 공개하고 7.15.5에서 수정했습니다. 공개 경로 예외에 맞도록 조작한 경로를 하위 프록시나 앱이 다르게 해석하면, 로그인하지 않은 공격자가 보호된 리소스에 접근할 수 있습니다.",
+				"who": "7.5.1 이상 7.15.5 미만에서 --skip-auth-route나 --skip-auth-regex로 인증 예외를 둔 배포가 대상이며, 실제 영향은 예외 설정과 하위 프록시나 앱의 경로 처리 방식에 따라 달라집니다. 경로 기반 인증 예외를 쓰지 않는 배포는 이 우회의 영향을 받지 않습니다.",
+				"action": "7.15.5 이상으로 올리되, 점 구간이나 반복 슬래시, 세미콜론 등이 든 경로는 더는 예외로 처리되지 않으니 공개 경로 설정을 먼저 점검하세요. 바로 올릴 수 없다면 해당 예외를 제거해 인증을 요구하고, 공개 경로가 필요하면 보호 구간과 분리해 제공하세요. 정규식을 고정하거나 신뢰할 프록시 주소를 제한하는 것만으로는 완전히 막을 수 없습니다.",
+				"sources": [
+					{
+						"name": "OAuth2 Proxy 보안 권고 GHSA-63jm-59jj-478j",
+						"url": "https://github.com/oauth2-proxy/oauth2-proxy/security/advisories/GHSA-63jm-59jj-478j"
+					},
+					{
+						"name": "OAuth2 Proxy 7.15.5 릴리스 노트",
+						"url": "https://github.com/oauth2-proxy/oauth2-proxy/releases/tag/v7.15.5"
+					},
+					{
+						"name": "NVD CVE-2026-162896",
+						"url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-162896"
+					}
+				]
+			},
+			{
+				"kind": "도구와 서비스",
+				"title": "SQLModel 0.0.68, Pydantic 2.13.0 이상 요구하고 update 인자 제거",
+				"body": "SQLModel이 12월 31일 호환성이 깨지는 변경을 담은 0.0.68을 출시했습니다. 필요한 Pydantic 최소 버전이 2.13.0으로 올라갔고, from_orm()과 parse_obj()에서 update 인자가 빠졌습니다. 같은 날 나온 0.0.69는 관계를 설정하지 않았을 때 model_validate()가 외래 키를 보존하도록 고쳤습니다.",
+				"who": "0.0.68 이상으로 올리려는 프로젝트 가운데 Pydantic 2.13.0 미만을 쓰거나 from_orm(), parse_obj()에 update를 넘기는 코드가 있는 경우에 해당합니다.",
+				"action": "Pydantic을 2.13.0 이상으로 올리고, 두 메서드 호출은 Hero.model_validate(data, update=extra_data)처럼 model_validate()로 바꾸세요. 외래 키 보존 수정까지 받으려면 0.0.69로 올리세요.",
+				"sources": [
+					{
+						"name": "SQLModel 릴리스 노트",
+						"url": "https://sqlmodel.tiangolo.com/release-notes/"
+					},
+					{
+						"name": "SQLModel 변경 PR 2199",
+						"url": "https://github.com/fastapi/sqlmodel/pull/2199"
+					},
+					{
+						"name": "SQLModel 업그레이드 안내",
+						"url": "https://raw.githubusercontent.com/fastapi/sqlmodel/main/sqlmodel/.agents/skills/sqlmodel/references/upgrading.md"
+					}
+				]
+			},
+			{
+				"kind": "도구와 서비스",
+				"title": "Antigravity CLI 1.6.7, 링크 너머 파일까지 지우던 정리 문제 수정",
+				"body": "Antigravity CLI 1.6.7이 12월 31일 나왔습니다. 대화를 삭제하거나 서브에이전트를 종료할 때 worktree 경로 안의 심볼릭 링크나 Windows 정션을 따라가 연결된 대상의 파일을 지울 수 있던 문제를 고쳤습니다. agy conversations clean에는 숨은 대화와 특정 에이전트의 대화를 고르는 --hidden과 --agent 필터가 추가됐습니다. /swarm 구성원은 쿼터가 바닥나면 사용자가 요청했거나 현재 작업에 적용되는 스킬이 명시한 경우에만 모델을 바꾸고, 그 밖에는 소진된 모델을 보고한 뒤 기다리도록 지침이 바뀌었습니다.",
+				"who": "삭제 문제는 로컬 대화를 삭제하거나 서브에이전트, /swarm 작업자, run_workflow 에이전트를 멈출 때 해당합니다. 쿼터 동작은 강제 차단이 아닌 프롬프트 지침으로 적용되며, 이전 버전에서 이어받은 swarm에는 기존 지침이 남습니다.",
+				"action": "1.6.7로 올린 뒤 정리 스크립트를 확인하세요. 필터로 정리하면 최근 10분 안에 수정된 대화는 기본으로 건너뛰므로, 더 최근 대화까지 지우려면 --older-than 1m처럼 짧은 값을 주거나 대화 ID를 직접 지정해야 합니다. 쿼터 소진 때 swarm 구성원이 다른 모델로 바꾸게 하려면 직접 요청하거나, 작업에 적용되는 스킬에 모델 변경을 명시하세요.",
+				"sources": [
+					{
+						"name": "Antigravity CLI 1.6.7 릴리스 노트",
+						"url": "https://github.com/google-antigravity/antigravity-cli/releases/tag/1.6.7"
+					}
+				]
+			},
+			{
+				"kind": "일반 소식",
+				"title": "카카오, 되돌리기 어려운 에이전트 작업에 사람의 사전 승인을 받는 기준 공개",
+				"body": "카카오가 12월 31일 2026 카카오 그룹 AI와 기술윤리 보고서를 발간하고 새 AI 윤리 원칙 SPIRIT과 이행 체계 NORMA를 소개했습니다. 자율 에이전트는 목적과 권한, 자율성 수준 등을 미리 기록하고, 결제와 계약, 데이터 삭제처럼 되돌리기 어려운 작업에는 사람의 사전 승인을 받도록 했습니다. 이를 반영한 핵심 체크리스트는 11월부터 외부에 출시하는 AI 서비스에 적용하고 있습니다. 보고서에는 카카오를 포함한 8개 사의 활동 46건이 담겼습니다.",
+				"sources": [
+					{
+						"name": "카카오 보도자료",
+						"url": "https://www.kakaocorp.com/page/detail/12241"
+					}
+				]
+			}
+		]
+	},
+	{
 		"date": "2026-12-31",
 		"title": "Cloudflare Agents SDK 옛 경로 제거, Qwen Code SDK 권한 기본값 변경, 래블업 mir 공개",
 		"intro": "Cloudflare Agents SDK 0.39.0은 옛 import 경로와 실험용 WebMCP 진입점을 제거해, 이를 쓰던 프로젝트는 코드를 고쳐야 합니다. Qwen Code 0.35.1은 SDK stream-JSON 세션의 기본값을 권한 확인 모드로 바꿨으니 자동화 작업이 있다면 올리기 전에 설정을 확인하세요. 래블업은 처음부터 학습한 디퓨전 언어 모델 mir를 연구용 프리뷰로 공개했습니다.",
