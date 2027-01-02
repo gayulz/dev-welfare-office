@@ -1,5 +1,74 @@
 [
 	{
+		"date": "2027-01-02",
+		"title": "js-yaml 서비스 거부 취약점 수정, Google Custom Search JSON API 종료일 도래",
+		"intro": "js-yaml이 신뢰할 수 없는 YAML을 처리할 때 프로세스가 멈출 수 있는 취약점을 고쳤습니다. 5.x는 5.7.0, 4.x는 4.4.1, 3.x는 3.16.1 이상으로 올려야 합니다. Google Custom Search JSON API는 공식 문서에 적힌 종료일인 1월 1일을 맞았고, Qwen Code v0.36.0은 일회성 실행의 기본 승인 모드를 Ask Permissions로 바꿨습니다. Perplexity CLI에는 테스트를 통과할 때까지 작업을 반복하는 코딩 루프가 추가됐습니다.",
+		"items": [
+			{
+				"kind": "보안",
+				"title": "js-yaml 서비스 거부 취약점 수정, 4.x와 3.x는 4.4.1과 3.16.1까지 올려야",
+				"body": "js-yaml이 1월 1일부터 2일까지 심각도 높음(CVSS 7.5)의 보안 권고 3건을 공개했습니다. V8 환경의 load()는 띄엄띄엄한 숫자 키가 많은 매핑을 읽을 때 오래 멈출 수 있으며, 권고는 조작된 500KB 문서가 프로세스를 약 11초 막은 사례를 들었습니다. 3.x와 4.x에서는 숫자 앵커 이름으로도 서비스 거부가 생깁니다. dump()는 신뢰할 수 없는 YAML에서 읽은 데이터를 다시 직렬화할 때 CPU와 호출 스택을 소진할 수 있고, 약 18KB 입력이 이벤트 루프를 약 2초 막았습니다.",
+				"who": "5.0.0 이상 5.7.0 미만, 4.0.0 이상 4.4.1 미만, 3.0.0 이상 3.16.1 미만으로 신뢰할 수 없는 YAML을 읽거나 그 데이터를 dump()로 다시 출력하는 서비스가 대상입니다. 숫자 키 문제는 Node.js와 Chromium 같은 V8 환경에 해당하며, loadAll()과 3.x의 safeLoad(), safeLoadAll()도 영향을 받습니다.",
+				"action": "5.x는 5.7.0, 4.x는 4.4.1, 3.x는 3.16.1 이상으로 올리세요. 4.4.0과 3.16.0에는 앵커 이름 문제가 남아 있습니다. 수정판의 dump()는 기본 깊이 100이나 출력 20,000,000자를 넘으면 YAMLException을 던지므로 try/catch로 감싸고 신뢰할 수 없는 데이터에는 maxOutputLength를 더 낮게 잡으세요. dump() 문제는 임시 대안이 없고 입력 크기 제한만으로는 부족하며, load() 권고에도 대안은 적혀 있지 않습니다.",
+				"sources": [
+					{
+						"name": "js-yaml 보안 권고 GHSA-g2q5-q47w-mgwf",
+						"url": "https://github.com/nodeca/js-yaml/security/advisories/GHSA-g2q5-q47w-mgwf"
+					},
+					{
+						"name": "js-yaml 보안 권고 GHSA-82pm-4f9v-ffh7",
+						"url": "https://github.com/nodeca/js-yaml/security/advisories/GHSA-82pm-4f9v-ffh7"
+					},
+					{
+						"name": "js-yaml 보안 권고 GHSA-crgq-37j7-w85h",
+						"url": "https://github.com/nodeca/js-yaml/security/advisories/GHSA-crgq-37j7-w85h"
+					},
+					{
+						"name": "js-yaml 변경 기록",
+						"url": "https://nodeca.github.io/js-yaml/doc/documents/CHANGELOG.html"
+					}
+				]
+			},
+			{
+				"kind": "도구와 서비스",
+				"title": "Google Custom Search JSON API, 문서에 적힌 종료일 1월 1일 도래",
+				"body": "Google 공식 문서가 Custom Search JSON API의 서비스 종료일로 안내한 2027년 1월 1일이 됐습니다. 이 날짜는 기존 고객이 다른 솔루션으로 옮겨야 하는 기한이기도 합니다. 신규 고객은 이 API를 이용할 수 없습니다.",
+				"who": "Custom Search JSON API를 아직 호출하는 기존 고객이 대상입니다.",
+				"action": "아직 쓰고 있다면 다른 솔루션으로 옮기세요. Google은 최대 50개 도메인을 검색하는 용도로 Vertex AI Search를 권하며, 웹 전체 검색이 필요하면 전체 웹 검색 솔루션을 문의하도록 안내합니다.",
+				"sources": [
+					{
+						"name": "Google Custom Search JSON API 문서",
+						"url": "https://developers.google.com/custom-search/v1/overview"
+					}
+				]
+			},
+			{
+				"kind": "도구와 서비스",
+				"title": "Qwen Code v0.36.0, 일회성 실행의 기본 승인 모드를 Ask Permissions로 변경",
+				"body": "Qwen Code v0.36.0이 1월 1일 호환성이 깨지는 변경과 함께 나왔습니다. 승인 모드를 지정하지 않은 일회성 실행은 이제 Auto가 아니라 Ask Permissions로 시작합니다. 반면 Docker와 Podman 샌드박스 밖의 일회성 실행과 stream-JSON 실행은 사용자가 거부하지 않은 저장소의 MCP 서버와 훅을 사전 승인 없이 실행합니다. 읽기 전용 셸 명령도 인식되지 않는 옵션을 쓰거나 작업 공간과 제품 디렉터리 밖의 경로를 읽으면 승인을 받아야 합니다.",
+				"who": "qwen -p 같은 일회성 실행을 승인 모드 지정 없이 쓰는 스크립트는 동작이 달라집니다. 웹 가져오기처럼 승인이 필요한 호출은 허용 규칙이나 PermissionRequest 훅이 승인하지 않으면 거부됩니다.",
+				"action": "이전 동작을 유지하려면 --approval-mode auto를 넘기거나 tools.approvalMode를 auto로 설정하세요. 폴더 신뢰 기능은 기본으로 꺼져 있으니, 신뢰하지 않는 저장소에서 qwen -p를 실행하기 전에는 사용자 설정에서 security.folderTrust.enabled를 true로 바꾸거나 --safe-mode를 쓰세요.",
+				"sources": [
+					{
+						"name": "Qwen Code v0.36.0 릴리스 노트",
+						"url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.36.0"
+					}
+				]
+			},
+			{
+				"kind": "도구와 서비스",
+				"title": "Perplexity CLI, 테스트를 통과할 때까지 반복하는 코딩 루프 지원",
+				"body": "Perplexity가 1월 1일 CLI에 검증 코딩 루프를 추가했다고 발표했습니다. perplexity computer loop에 테스트나 빌드 명령을 지정하면 CLI가 매 턴이 끝날 때마다 검사를 다시 실행하고, 통과할 때까지 작업을 이어 갑니다. 실패가 반복되면 모델을 바꿀 수도 있습니다.",
+				"sources": [
+					{
+						"name": "Perplexity 개발자 포럼 공지",
+						"url": "https://community.perplexity.ai/t/perplexity-cli-now-supports-verified-coding-loops-with-model-escalation/7225"
+					}
+				]
+			}
+		]
+	},
+	{
 		"date": "2027-01-01",
 		"title": "Homebrew와 OAuth2 Proxy 보안 수정, SQLModel 호환성 변경",
 		"intro": "macOS용 Homebrew에서 설치 스크립트가 brew 실행 파일을 바꿀 수 있던 결함이 7.0.25에서 수정됐고, 10월에 7.15.5로 고쳐진 OAuth2 Proxy 인증 우회에는 CVE가 부여됐습니다. SQLModel 0.0.68은 Pydantic 2.13.0 이상을 요구하며 update 인자를 제거했고, Antigravity CLI 1.6.7은 링크 너머 파일까지 지울 수 있던 정리 문제를 바로잡았습니다. 되돌리기 어려운 에이전트 작업에 사람의 사전 승인을 받도록 한 카카오의 기준도 함께 전합니다.",
