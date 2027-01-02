@@ -250,6 +250,7 @@ function layout(page, meta, contents, chrome) {
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<meta name="text-scale" content="scale">
+	${chrome.adsense}
 	<title>${escape(title)}</title>
 	<meta name="description" content="${escape(meta.description)}">
 	<link rel="canonical" href="${escape(canonical)}">
@@ -393,7 +394,8 @@ export function build({ data = DATA, news = JSON.parse(readFileSync(new URL('../
 	const drawers = index.match(/<nav class="drawers"[^>]*>[\s\S]*?<\/nav>/)?.[0];
 	const footer = index.match(/<footer\b[^>]*>[\s\S]*?<\/footer>/)?.[0];
 	if (!drawers || !footer) throw new Error('첫 화면의 분류 링크 또는 각주를 찾을 수 없습니다.');
-	const chrome = { drawers, footer };
+	const adsense = index.match(/<meta name="google-adsense-account" content="ca-pub-\d{16}">/)?.[0] || '';
+	const chrome = { drawers, footer, adsense };
 	const rows = prepare(data, today);
 	const posts = selectNews(news, '');
 	const plan = pages.map(page => {

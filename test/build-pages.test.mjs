@@ -130,6 +130,18 @@ const copyCases = fixture('copy-cases', {
 	]
 });
 
+test('광고를 불러오지 않고 모든 공개 페이지의 머리에 같은 애드센스 확인 태그를 한 번만 넣는다', () => {
+	const tag = /<meta name="google-adsense-account" content="ca-pub-\d{16}">/g;
+	const account = html(real, '').match(tag);
+	assert.equal(account?.length, 1);
+	for (const path of ['', 'about.html', 'privacy.html', ...generatedPaths(news, SUPPORT)]) {
+		const text = html(real, path);
+		const head = text.match(/<head>([\s\S]*?)<\/head>/)[1];
+		assert.deepEqual(head.match(tag), account, path);
+		assert.doesNotMatch(text, /adsbygoogle\.js/, path);
+	}
+});
+
 test('모든 정적 페이지는 고유한 머리 정보와 하나의 h1을 가진다', () => {
 	for (const [out, posts, support] of [[real, news, SUPPORT], [synthetic, syntheticNews, syntheticSupport]]) {
 		const titles = new Set(), descriptions = new Set(), canonicals = new Set();
