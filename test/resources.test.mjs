@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { DATA } from '../data/resources.js';
-import { validDate, safeUrl, validNews } from '../assets/catalog.js';
+import { prepare, select, validDate, safeUrl, validNews } from '../assets/catalog.js';
 
 // 작은 분류 표는 화면 코드에서 가져오지 않고 따로 적어 대조한다.
 const subTable = {
@@ -55,6 +55,17 @@ function checkData(data) {
 	}
 }
 test('자료의 필수 값과 주소, 날짜, 중복, 표기 오류를 확인한다', () => checkData(DATA));
+
+test('평균임금 검색에서 2027년 공표를 2026년 자료보다 먼저 보여 준다', () => {
+	const rows = prepare(DATA, '2027-01-02');
+	const results = select(rows, { tab: 'benefits', sub: '계약과 임금', q: '평균임금' });
+	const current = results.findIndex(row => row.title === '2027년 적용 SW기술자 평균임금');
+	const previous = results.findIndex(row => row.title === '2026년 적용 SW기술자 평균임금');
+	assert.ok(current >= 0 && previous > current);
+	assert.match(results[current].summary, /2027년 1월 1일부터 12월 31일까지/);
+	assert.equal(results[current].url, 'https://www.sw.or.kr/site/sw/ex/board/View.do?cbIdx=304&bcIdx=67342');
+});
+
 // 매일 자료를 고치는 자동화가 태그를 2개에서 4개까지만 받는다
 test('태그는 자료마다 2개에서 4개다', () => {
 	for (const item of Object.values(DATA).flat()) assert.ok(item.tags.length >= 2 && item.tags.length <= 4, item.title);

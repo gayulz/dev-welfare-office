@@ -36,6 +36,14 @@ test('첫 화면, 개인정보처리방침, 소개의 제목과 설명과 대표
 	}
 });
 
+test('개인정보처리방침에서 광고 쿠키와 맞춤 광고 거부 방법을 안내한다', async () => {
+	const privacy = await read('privacy.html');
+	const ads = privacy.match(/<h2>광고<\/h2>([\s\S]*?)<\/section>/)[1];
+	assert.match(plain(ads), /Google과 제3자 광고 사업자는 광고 쿠키를 사용해 .*이전 방문 기록/);
+	assert.match(ads, /href="https:\/\/www\.google\.com\/settings\/ads">Google 광고 설정<\/a>/);
+	assert.match(ads, /href="https:\/\/optout\.aboutads\.info\/">WebChoices<\/a>/);
+});
+
 test('첫 화면의 분류 링크는 모든 정적 페이지와 뉴스를 가리킨다', async () => {
 	const drawers = (await read('index.html')).match(/<nav class="drawers"[\s\S]*?<\/nav>/)[0];
 	for (const { path } of [...pages, newsPage, supportPage]) assert.ok(drawers.includes(`href="${path}"`), path);
